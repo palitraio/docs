@@ -1,6 +1,6 @@
 ---
 title: Desktop app
-description: How to install Palitra on macOS or Windows, sign in, and connect to your company's own server.
+description: How to install Palitra on macOS or Windows, sign in, connect to your company's own server, and let the agent work in a browser.
 editions: [saas, byoc]
 sources:
   - palitra-desktop/src/main/app-menu.ts
@@ -14,9 +14,40 @@ sources:
   - palitra-desktop/src/pages/error.html
   - palitra-desktop/src/pages/update-required.html
   - palitra-desktop/src/pages/signin-bar.html
+  - palitra-desktop/src/pages/site-prompt.html
+  - palitra-desktop/src/pages/browser-settings.html
+  - palitra-desktop/src/pages/browser-settings.js
+  - palitra-desktop/src/main/browser-settings.ts
+  - palitra-desktop/src/main/browser/site-prompt.ts
+  - palitra-desktop/src/main/browser/site-gate.ts
+  - palitra-desktop/src/main/browser/sites.ts
+  - palitra-desktop/src/main/browser/pane.ts
+  - palitra-desktop/src/main/browser/tabs.ts
+  - palitra-desktop/src/main/browser/profile.ts
+  - palitra-desktop/src/main/browser/user-browser.ts
+  - palitra-desktop/src/main/browser/masking.ts
+  - palitra-desktop/src/main/browser/actions.ts
+  - palitra-desktop/src/main/browser/view-factory.ts
+  - palitra-desktop/src/main/device-session.ts
+  - palitra-desktop/package.json
   - palitra-desktop/electron-builder.yml
   - palitra-frontend/app/oauth/callback/callback-client.tsx
   - palitra-frontend/components/auth/oauth-button.tsx
+  - palitra-frontend/components/chat/browser/BrowserPane.tsx
+  - palitra-frontend/components/chat/browser/BrowserPaneButton.tsx
+  - palitra-frontend/components/chat/browser/BrowserHoldBar.tsx
+  - palitra-frontend/components/chat/browser/BrowserCallDetails.tsx
+  - palitra-frontend/components/chat/browser/browser-pane.en.messages.json
+  - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/use-can-decide-tool-call.ts
+  - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
+  - palitra-backend/src/modules/chat/domain/services/device_owner_approval.py
+  - palitra-backend/src/modules/identity/application/services/auth_service.py
+  - palitra-backend/src/modules/identity/api/auth.py
+  - palitra-frontend/components/chat/chat-agent.en.messages.json
+  - palitra-frontend/components/profile/devices-section.tsx
+  - palitra-frontend/components/profile/devices-section.en.messages.json
+  - palitra-frontend/components/profile/change-password-dialog.en.messages.json
 ---
 
 The Palitra desktop app opens the same Palitra as your browser: the same chats, projects and
@@ -31,6 +62,8 @@ quoted as the app shows them, with a translation. What it adds:
 - **Runs in the background.** Closing the window keeps the app running and sending
   notifications: on macOS it stays in the Dock, on Windows in the notification area next to
   the clock. «Выйти» (Quit) closes it completely.
+- **The agent's browser.** The agent can open sites in a built-in browser next to the chat and
+  work in them under your sign-ins. See [The agent's browser](#the-agents-browser).
 
 ## Install
 
@@ -81,6 +114,10 @@ You sign in the same ways as in the browser:
 If your organization requires SSO, Google sign-in is not available: the browser says so, and
 you sign in with SSO in the app.
 
+When you change your password, you are signed out of every other browser and device, including
+the app if you changed the password somewhere else: sign in again. Where you changed it, you
+stay signed in.
+
 ## Server
 
 By default the app connects to Palitra in the cloud. The server's name and address are in the
@@ -97,6 +134,92 @@ Enter the server address (for example `palitra.example.com`) and click «Под�
 (Connect). The app checks that Palitra runs at that address and remembers your choice. Only
 secure (`https`) addresses are accepted. To go back to the cloud, use «Вернуться к Палитре RU»
 (Back to Palitra RU) in the same place. Each server has its own sign-in.
+
+## The agent's browser
+
+In the desktop app only, the agent can work in a browser: open sites, read pages, click
+buttons, type text and choose options in lists. The browser shows in the chat's side pane, so
+you see everything the agent does. This needs app version 0.2.0 or later; see
+[Updates](#updates) for how to update.
+
+It is the app's own browser, not your Chrome or another browser. Sign-ins you make to sites in
+it are kept, and the agent works under them. Each user and each server has a browser of its
+own, so sign-ins never mix.
+
+### Connecting to your account
+
+Once you sign in, the app connects to your account by itself; there is nothing to set up.
+Connected computers are listed under "Profile" → "Devices" (in the account menu at the bottom
+of the sidebar), each under the computer's own name. Each shows "Online" or "Offline" and has
+two buttons:
+
+- "Check connection" shows whether the app answers, for example "Connected, 120 ms".
+- "Disconnect": the agent can no longer work in a browser on that computer. If the app is open
+  there and you are signed in, it connects again.
+
+With no computer connected, the section shows "Install the Palitra app so the agent can work in
+a browser" and a "Download" link.
+
+The browser runs on the computer of the person who wrote to the agent. If your app is closed or
+the computer is off, the agent says it cannot reach the browser.
+
+### Allowing a site
+
+Before it works on a site for the first time, the agent asks your permission. A bar appears at
+the top of the app window, «Агент хочет работать на …» (The agent wants to work on …) with the
+site's address and these buttons:
+
+- «Разрешить один раз» (Allow once): for the agent's current reply only;
+- «Всегда» (Always): the agent won't ask about this site again;
+- «Запретить» (Deny): the agent won't work on this site.
+
+If the app window is hidden or not in focus, its Dock icon bounces (macOS) or its taskbar button
+flashes (Windows). The buttons become active a second after the bar appears, so it can't be
+answered by an accidental click.
+
+«Всегда» and «Запретить» answers are remembered. To see and remove them, open «Настройки
+браузера…» (Browser settings), in the same menus as «Подключиться к другому серверу». Its
+«Сайты агента» (Agent's sites) section has two lists, «Разрешены всегда» (Always allowed) and
+«Запрещены» (Denied). «Удалить» (Remove) takes a site off the list, and the agent asks again
+next time.
+
+In scheduled chats nobody is there to answer, so the agent works only on sites allowed with
+«Всегда».
+
+### Approving browser actions
+
+The agent opens, reads and scrolls pages and goes back on its own. Before it clicks an element,
+types text, chooses an option in a list or presses a key, it asks you: an
+[action card](/chat/#approve-an-agent-action) appears in the chat, for example "Browser:
+click". The card shows what the agent is about to do and why ("Reason"). Text the agent wants to
+type is folded: click "Show text" to see it.
+
+Only the person whose computer the browser is open on can approve such an action. Other members
+of a shared chat see the card without buttons and the note "Only the owner of the computer where
+the browser is open can approve this".
+
+### Taking control
+
+To use the browser yourself, for example to sign in to a site, click "Take control" in the
+browser's header. While you control the browser, the agent waits. To let it continue, click
+"Return to agent". If the browser is hidden, the same button is on the "You control the
+browser. The agent waits until you return it." bar above the chat. After 10 minutes with no
+input from you in the browser, control returns to the agent by itself.
+
+### Showing and hiding the browser
+
+The browser opens by itself when the agent starts using it in the open chat. To show or hide
+it, use the "Browser" button (a globe icon) in the chat header. In a narrow window the browser
+opens in a window of its own instead: click "Open browser".
+
+### Good to know
+
+- **Passwords and cards are hidden from the agent.** The agent doesn't see passwords, bank card
+  numbers or one-time codes, and doesn't type into password or code fields. When a site asks
+  you to sign in, the agent asks you to take control and sign in yourself.
+- **Downloads** are saved to the Downloads folder on your computer.
+- **Tabs close by themselves.** A chat's tabs close after 2 hours when the agent isn't using
+  them and the chat isn't open, and when you quit the app. Your sign-ins to sites are kept.
 
 ## Updates
 

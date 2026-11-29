@@ -24,6 +24,10 @@ sources:
   - palitra-frontend/components/chat/chat-composer.ru.messages.json
   - palitra-frontend/components/chat/command-reference.ru.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/browser/BrowserCallDetails.tsx
+  - palitra-frontend/components/chat/use-can-decide-tool-call.ts
+  - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
+  - palitra-backend/src/modules/chat/domain/services/device_owner_approval.py
   - palitra-frontend/components/chat/ChatToolGrantsDialog.tsx
   - palitra-frontend/components/chat/chat-agent.ru.messages.json
   - palitra-frontend/components/chat/ChatHeader.tsx
@@ -291,9 +295,18 @@ import Screenshot from "@/components/Screenshot.astro";
 «Одобрено» или «Отклонено». Решение, принятое без вопроса, помечается «разрешено в чате» или
 «авто-режим».
 
-Одобрять действия могут менеджер проекта, владелец и администратор организации. Если на карточку
-никто не ответит, действие отклонится само: по умолчанию через 5 минут в обычном чате и через
-24 часа в чате по расписанию.
+Одобрять действия могут менеджер проекта, владелец и администратор организации. Действия в
+браузере — исключение, о нём ниже. Если на карточку никто не ответит, действие отклонится само:
+по умолчанию через 5 минут в обычном чате и через 24 часа в чате по расписанию.
+
+**Действия в браузере.** В [приложении для
+компьютера](/getting-started/desktop-app/#браузер-агента) агент спрашивает перед каждым
+нажатием, вводом текста, выбором в списке и нажатием клавиши в браузере, даже в режиме «Авто».
+Карточка такого действия называется, например, «Браузер: нажать» и показывает, что агент
+собирается сделать и почему («Причина»). Текст для ввода свёрнут под «Показать текст». На этой
+карточке нет кнопок «Изменить», «Разрешать в этом чате» и «Разрешать всегда». Одобрить её может
+только тот, на чьём компьютере открыт браузер. Остальные видят карточку без кнопок и надпись
+«Подтвердить может только владелец компьютера, на котором открыт браузер».
 
 Возможные ошибки:
 
