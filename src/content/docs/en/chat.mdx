@@ -24,6 +24,10 @@ sources:
   - palitra-frontend/components/chat/chat-composer.en.messages.json
   - palitra-frontend/components/chat/command-reference.en.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/browser/BrowserCallDetails.tsx
+  - palitra-frontend/components/chat/use-can-decide-tool-call.ts
+  - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
+  - palitra-backend/src/modules/chat/domain/services/device_owner_approval.py
   - palitra-frontend/components/chat/ChatToolGrantsDialog.tsx
   - palitra-frontend/components/chat/chat-agent.en.messages.json
   - palitra-frontend/components/chat/ChatHeader.tsx
@@ -290,9 +294,18 @@ The last two buttons are not offered for every action. After a decision the card
 "Approved" or "Rejected". A decision made without asking is labelled "allowed in chat" or
 "auto mode".
 
-A project manager and the organization's owner and admins can approve actions. If nobody answers
-a card, the action is rejected automatically: by default after 5 minutes in a regular chat and
-after 24 hours in a scheduled chat.
+A project manager and the organization's owner and admins can approve actions; browser actions
+are the exception described below. If nobody answers a card, the action is rejected
+automatically: by default after 5 minutes in a regular chat and after 24 hours in a scheduled
+chat.
+
+**Browser actions.** In the [desktop app](/getting-started/desktop-app/#the-agents-browser) the
+agent asks before every click, typed text, choice in a list and key press in the browser, even
+in "Auto" mode. Such a card is titled, for example, "Browser: click" and shows what the agent is
+about to do and why ("Reason"). Text to be typed is folded under "Show text". The card has no
+"Edit", "Allow in this chat" or "Always allow" buttons. Only the person whose computer the
+browser is open on can approve it. Everyone else sees the card without buttons and the note
+"Only the owner of the computer where the browser is open can approve this".
 
 Possible errors:
 

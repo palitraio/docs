@@ -11,6 +11,8 @@ sources:
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/settings/layout.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/settings/project-settings.ru.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/use-can-decide-tool-call.ts
+  - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
   - palitra-frontend/components/chat/chat-agent.ru.messages.json
   - palitra-frontend/components/chat/chat-composer.ru.messages.json
   - palitra-frontend/components/project-settings/project-add-member-dialog.tsx
@@ -76,6 +78,11 @@ sources:
 - «Спрашивать» — агент спрашивает перед каждым изменением в кабинетах;
 - «Авто» — агент сам выполняет изменения, которые соответствуют вашим просьбам. Про удаления он
   спрашивает всегда.
+
+Перед действиями в браузере [приложения для
+компьютера](/getting-started/desktop-app/#браузер-агента) агент спрашивает всегда, даже в режиме
+«Авто». На такой карточке нет «Изменить» и кнопок «Разрешать…», а одобрить её может только тот, на
+чьём компьютере открыт браузер.
 
 ## Настройки проекта
 
