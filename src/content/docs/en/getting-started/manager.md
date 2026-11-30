@@ -13,6 +13,8 @@ sources:
   - palitra-frontend/components/chat/ApprovalCard.tsx
   - palitra-frontend/components/chat/use-can-decide-tool-call.ts
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/browser_guard.py
+  - palitra-backend/src/modules/chat/domain/services/device_owner_approval.py
   - palitra-frontend/components/chat/chat-agent.en.messages.json
   - palitra-frontend/components/chat/chat-composer.en.messages.json
   - palitra-frontend/components/project-settings/project-add-member-dialog.tsx
@@ -79,9 +81,13 @@ If you can approve actions, you can choose the "Approval mode" in the input box:
 - "Auto" — the agent carries out changes that match your requests on its own. It always asks
   about deletions.
 
-For browser actions in the [desktop app](/getting-started/desktop-app/#the-agents-browser) the
-agent always asks, even in "Auto" mode. Such a card has no "Edit" or "Allow…" buttons, and only
-the person whose computer the browser is open on can approve it.
+Browser actions in the
+[desktop app](/getting-started/desktop-app/#approving-browser-actions) work differently. The
+agent carries out ordinary ones at once; important ones (spending, deleting, launching, changing
+bids, budgets or settings) wait for approval in every mode. "Auto" mode and the "Allow in this
+chat" and "Always allow" permissions don't apply to them. The card and the notification for such
+an action go only to the person whose computer the browser is open on, and only they can approve
+or reject it, even if you are a project manager. The card has only "Approve" and "Reject".
 
 ## Project settings
 

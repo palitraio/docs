@@ -21,6 +21,7 @@ sources:
   - palitra-frontend/components/layout/project-switcher.tsx
   - palitra-frontend/components/layout/project-switcher.ru.messages.json
   - palitra-frontend/lib/types/notifications.ts
+  - palitra-backend/src/composition/devices/offline_notifier.py
   - palitra-frontend/lib/auth/use-can-mutate-project.ts
   - palitra-frontend/lib/api/use-mutation-error.ts
   - palitra-backend/src/modules/notifications/application/services/notification_routing_service.py
@@ -124,6 +125,12 @@ Slack или на почту. Уведомления внутри самой П�
 - «Монитор сработал»
 - «Монитор истёк»
 - «Монитор остановлен»
+- «Компьютер не в сети» — задача по расписанию, фоновая задача или монитор не смогли открыть
+  браузер, потому что [приложение Палитры](/getting-started/desktop-app/#если-компьютер-не-в-сети)
+  на вашем компьютере закрыто
+
+События о мониторах и «Компьютер не в сети» приходят только вам, поэтому для групп их выбрать
+нельзя.
 
 ## Привязать группу Telegram
 
@@ -151,7 +158,8 @@ Slack или на почту. Уведомления внутри самой П�
 
 ### Выбрать события для группы
 
-В карточке группы есть список «События, публикуемые в эту группу».
+В карточке группы есть список «События, публикуемые в эту группу». В нём нет событий о
+мониторах и «Компьютер не в сети»: они личные и в группы не приходят.
 
 1. Отметьте нужные события.
 2. Нажмите «Сохранить маршрутизацию».

@@ -21,6 +21,7 @@ sources:
   - palitra-frontend/components/layout/project-switcher.tsx
   - palitra-frontend/components/layout/project-switcher.en.messages.json
   - palitra-frontend/lib/types/notifications.ts
+  - palitra-backend/src/composition/devices/offline_notifier.py
   - palitra-frontend/lib/auth/use-can-mutate-project.ts
   - palitra-frontend/lib/api/use-mutation-error.ts
   - palitra-backend/src/modules/notifications/application/services/notification_routing_service.py
@@ -121,6 +122,11 @@ The events you can pick:
 - "Monitor fired"
 - "Monitor expired"
 - "Monitor stopped"
+- "Computer offline": a scheduled task, background task or monitor could not open the browser
+  because the [Palitra app](/getting-started/desktop-app/#when-the-computer-is-offline) on your
+  computer is closed
+
+Monitor events and "Computer offline" go to you alone, so they can't be picked for groups.
 
 ## Bind a Telegram group
 
@@ -148,7 +154,8 @@ routing."
 
 ### Choose events for a group
 
-A group's card lists "Events posted to this group".
+A group's card lists "Events posted to this group". Monitor events and "Computer offline" are
+not on it: they are personal and never reach a group.
 
 1. Tick the events you want.
 2. Click "Save routing".

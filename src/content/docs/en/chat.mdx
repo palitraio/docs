@@ -27,6 +27,9 @@ sources:
   - palitra-frontend/components/chat/browser/BrowserCallDetails.tsx
   - palitra-frontend/components/chat/use-can-decide-tool-call.ts
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/browser_guard.py
+  - palitra-backend/src/modules/chat/application/services/approval_service.py
+  - palitra-frontend/components/chat/chat-step-presentation.ts
   - palitra-backend/src/modules/chat/domain/services/device_owner_approval.py
   - palitra-frontend/components/chat/ChatToolGrantsDialog.tsx
   - palitra-frontend/components/chat/chat-agent.en.messages.json
@@ -299,13 +302,18 @@ are the exception described below. If nobody answers a card, the action is rejec
 automatically: by default after 5 minutes in a regular chat and after 24 hours in a scheduled
 chat.
 
-**Browser actions.** In the [desktop app](/getting-started/desktop-app/#the-agents-browser) the
-agent asks before every click, typed text, choice in a list and key press in the browser, even
-in "Auto" mode. Such a card is titled, for example, "Browser: click" and shows what the agent is
-about to do and why ("Reason"). Text to be typed is folded under "Show text". The card has no
-"Edit", "Allow in this chat" or "Always allow" buttons. Only the person whose computer the
-browser is open on can approve it. Everyone else sees the card without buttons and the note
-"Only the owner of the computer where the browser is open can approve this".
+**Browser actions.** In the
+[desktop app](/getting-started/desktop-app/#approving-browser-actions) Palitra checks every
+click, choice in a list, form submission and Enter key press. The agent carries out ordinary
+actions at once; important ones, such as spending, deleting, launching, or changing bids and
+budgets, wait for approval in every mode, "Auto" included. Such a card is titled, for example,
+"Browser: click" and shows what the app saw on the page, not the agent's words: the site, the
+element and its name, the form, the text to be typed and the field values. Below that, it says
+why Palitra is asking. The card has only "Approve" and "Reject": no "Edit", "Respond", "Allow in
+this chat" or "Always allow". Only the person whose computer the browser is open on can approve
+it. Everyone else sees the card without buttons and the note "Only the owner of the computer
+where the browser is open can approve this". If the page has changed by the time of the action,
+nothing is done.
 
 Possible errors:
 
