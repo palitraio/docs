@@ -13,6 +13,8 @@ sources:
   - palitra-frontend/components/chat/ApprovalCard.tsx
   - palitra-frontend/components/chat/use-can-decide-tool-call.ts
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/browser_guard.py
+  - palitra-backend/src/modules/chat/domain/services/device_owner_approval.py
   - palitra-frontend/components/chat/chat-agent.ru.messages.json
   - palitra-frontend/components/chat/chat-composer.ru.messages.json
   - palitra-frontend/components/project-settings/project-add-member-dialog.tsx
@@ -79,10 +81,13 @@ sources:
 - «Авто» — агент сам выполняет изменения, которые соответствуют вашим просьбам. Про удаления он
   спрашивает всегда.
 
-Перед действиями в браузере [приложения для
-компьютера](/getting-started/desktop-app/#браузер-агента) агент спрашивает всегда, даже в режиме
-«Авто». На такой карточке нет «Изменить» и кнопок «Разрешать…», а одобрить её может только тот, на
-чьём компьютере открыт браузер.
+Действия в браузере [приложения для
+компьютера](/getting-started/desktop-app/#подтверждение-действий-в-браузере) устроены иначе.
+Обычные действия агент выполняет сразу, а важные (траты, удаления, запуск, изменение ставок,
+бюджетов и настроек) ждут подтверждения в любом режиме. Режим «Авто» и разрешения «Разрешать в
+этом чате» и «Разрешать всегда» на них не действуют. Карточка и уведомление о таком действии
+приходят только тому, на чьём компьютере открыт браузер, и только он может его одобрить или
+отклонить — даже если вы менеджер проекта. На карточке только «Одобрить» и «Отклонить».
 
 ## Настройки проекта
 

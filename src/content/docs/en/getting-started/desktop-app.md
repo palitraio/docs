@@ -27,6 +27,7 @@ sources:
   - palitra-desktop/src/main/browser/user-browser.ts
   - palitra-desktop/src/main/browser/masking.ts
   - palitra-desktop/src/main/browser/actions.ts
+  - palitra-desktop/src/main/browser/observed.ts
   - palitra-desktop/src/main/browser/view-factory.ts
   - palitra-desktop/src/main/device-session.ts
   - palitra-desktop/package.json
@@ -39,8 +40,16 @@ sources:
   - palitra-frontend/components/chat/browser/BrowserCallDetails.tsx
   - palitra-frontend/components/chat/browser/browser-pane.en.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/chat-step-presentation.ts
+  - palitra-frontend/components/notifications/CompactApprovalCard.tsx
+  - palitra-frontend/components/project-settings/project-notifications-form.en.messages.json
   - palitra-frontend/components/chat/use-can-decide-tool-call.ts
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/browser_guard.py
+  - palitra-backend/src/modules/chat/application/services/browser_action_classifier.py
+  - palitra-backend/src/modules/chat/application/services/approval_service.py
+  - palitra-backend/src/composition/devices/offline_notifier.py
+  - palitra-backend/src/modules/notifications/infrastructure/i18n/catalog/en.json
   - palitra-backend/src/modules/chat/domain/services/device_owner_approval.py
   - palitra-backend/src/modules/identity/application/services/auth_service.py
   - palitra-backend/src/modules/identity/api/auth.py
@@ -139,8 +148,10 @@ secure (`https`) addresses are accepted. To go back to the cloud, use «Верн
 
 In the desktop app only, the agent can work in a browser: open sites, read pages, click
 buttons, type text and choose options in lists. The browser shows in the chat's side pane, so
-you see everything the agent does. This needs app version 0.2.0 or later; see
-[Updates](#updates) for how to update.
+you see everything the agent does. This needs app version 0.2.2 or later; see
+[Updates](#updates) for how to update. With versions 0.2.0 and 0.2.1 the agent can open and read
+pages, but it does not click elements, choose options in lists, submit forms or press Enter;
+it asks you to update the app instead.
 
 It is the app's own browser, not your Chrome or another browser. Sign-ins you make to sites in
 it are kept, and the agent works under them. Each user and each server has a browser of its
@@ -162,6 +173,18 @@ a browser" and a "Download" link.
 
 The browser runs on the computer of the person who wrote to the agent. If your app is closed or
 the computer is off, the agent says it cannot reach the browser.
+
+### When the computer is offline
+
+When a task runs without you (a scheduled chat, a background task, or a monitor that fired) and
+the app on your computer is closed, the agent carries on without the browser. You get a
+notification "Your computer with Palitra is offline": "Open Palitra on your computer so the
+task «…» can work in the browser". For one chat it comes at most once a day.
+
+The notification appears under the "Notifications" bell. To get it in a messenger or by email,
+tick the "Computer offline" event in the "Event routing" table under "My notifications"; see
+[Notifications](/project-settings/notifications/). It goes to you alone: it can't be sent to the
+project's group channels.
 
 ### Allowing a site
 
@@ -188,15 +211,51 @@ In scheduled chats nobody is there to answer, so the agent works only on sites a
 
 ### Approving browser actions
 
-The agent opens, reads and scrolls pages and goes back on its own. Before it clicks an element,
-types text, chooses an option in a list or presses a key, it asks you: an
-[action card](/chat/#approve-an-agent-action) appears in the chat, for example "Browser:
-click". The card shows what the agent is about to do and why ("Reason"). Text the agent wants to
-type is folded: click "Show text" to see it.
+The agent opens, reads and scrolls pages, goes back, and types text into a field without
+submitting the form on its own. Before it clicks an element, types text and submits a form,
+chooses an option in a list or presses Enter, Palitra checks the action. The app describes the
+element as it appears on the page: the site, what kind of element it is and its name, the form or
+dialog it sits in, the text around it, the form's fields and the text to be typed. Passwords and
+card numbers are hidden in this description. From it, Palitra decides whether the action is
+important. The check counts against your organization's AI spending limit.
+
+- **An ordinary action**, such as opening a menu or going to the next page of a list, runs at
+  once, without asking.
+- **An important action** waits for your approval. An action is important when it spends money,
+  deletes something, publishes or launches something, changes bids, budgets, targeting or
+  account settings, sends a message, or submits personal data. When a button's name is harmless
+  but the form around it is not (for example "Next" in a payment form), the form decides. If
+  Palitra could not assess the action, it asks as well.
+
+This holds in every chat, including "Auto" mode, scheduled chats and background tasks. "Auto"
+mode does not approve these actions, and they have no "Allow in this chat" or "Always allow"
+buttons. If nobody answers the card, the action is rejected automatically, like other actions:
+after 24 hours in a scheduled chat.
+
+An [action card](/chat/#approve-an-agent-action) appears in the chat, for example "Browser:
+click". It shows what the app saw on the page, not the agent's words: the site, the element and
+its name, such as `button «Launch campaign»`, the form, the text to be typed ("Text: «…»") and
+the values of the form's fields. Below that, the card says why Palitra is asking. It has two
+buttons: "Approve" and "Reject". The same card arrives under the "Notifications" bell, and you
+can decide from there.
 
 Only the person whose computer the browser is open on can approve such an action. Other members
 of a shared chat see the card without buttons and the note "Only the owner of the computer where
-the browser is open can approve this".
+the browser is open can approve this". Only the computer's owner gets the notification about it.
+
+**If the page changed.** Right before acting, the app checks the site, the element and its name
+again. If anything differs (say, while the card was waiting, a "Launch campaign" button turned
+into "Stop campaign"), nothing is done, and the agent learns that the page changed and looks at
+it again. So an approval given in the morning won't press a different button.
+
+**One action per step.** In one step the agent carries out only one action that changes the
+page: a click, typed text, a choice in a list or a key press. It does the next one in its next
+step, once it has seen the result of the first.
+
+**If the element can't be checked** (the page changed, the tab is closed, the computer is
+offline, or the app is too old), the action is cancelled at once, with no card. The agent learns
+why and can look at the page again; if the app is too old, it asks you to
+[update](#updates) it.
 
 ### Taking control
 
