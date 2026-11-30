@@ -36,7 +36,6 @@ sources:
   - palitra-frontend/components/auth/oauth-button.tsx
   - palitra-frontend/components/chat/browser/BrowserPane.tsx
   - palitra-frontend/components/chat/browser/BrowserPaneButton.tsx
-  - palitra-frontend/components/chat/browser/BrowserHoldBar.tsx
   - palitra-frontend/components/chat/browser/BrowserCallDetails.tsx
   - palitra-frontend/components/chat/browser/browser-pane.en.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
@@ -257,13 +256,11 @@ offline, or the app is too old), the action is cancelled at once, with no card. 
 why and can look at the page again; if the app is too old, it asks you to
 [update](#updates) it.
 
-### Taking control
+### Using the browser yourself
 
-To use the browser yourself, for example to sign in to a site, click "Take control" in the
-browser's header. While you control the browser, the agent waits. To let it continue, click
-"Return to agent". If the browser is hidden, the same button is on the "You control the
-browser. The agent waits until you return it." bar above the chat. After 10 minutes with no
-input from you in the browser, control returns to the agent by itself.
+You can use the page in the pane at any time, for example to sign in to a site; there is no need
+to stop the agent. If you change something on the page, the agent notices before its next action
+and reads the page again first.
 
 ### Showing and hiding the browser
 
@@ -275,7 +272,7 @@ opens in a window of its own instead: click "Open browser".
 
 - **Passwords and cards are hidden from the agent.** The agent doesn't see passwords, bank card
   numbers or one-time codes, and doesn't type into password or code fields. When a site asks
-  you to sign in, the agent asks you to take control and sign in yourself.
+  you to sign in, the agent asks you to sign in yourself, right on the page in the pane.
 - **Downloads** are saved to the Downloads folder on your computer.
 - **Tabs close by themselves.** A chat's tabs close after 2 hours when the agent isn't using
   them and the chat isn't open, and when you quit the app. Your sign-ins to sites are kept.
