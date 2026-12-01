@@ -244,7 +244,8 @@ Typing `!` again returns to project scope. The scope resets after sending.
 
 While the agent answers, the chat shows what it is doing: "Working", "Writing the answer",
 "Compacting conversation". If the model is slow, you'll see "The model is taking longer than
-usual" or "The model didn't respond, retrying".
+usual" or "The model didn't respond, retrying". While the agent waits for a decision on an
+approval card, it reads "Waiting for approval".
 
 - The "Reasoning" block ("Thought for Ns" once the answer is done) reveals the agent's thinking
   and its steps: which commands it ran, what it searched for and read, which skills it loaded.
@@ -293,8 +294,9 @@ What you can do:
      "Applies to the whole project, including background tasks. You can revoke it in the
      connector settings."
 
-The last two buttons are not offered for every action. After a decision the card is marked
-"Approved" or "Rejected". A decision made without asking is labelled "allowed in chat" or
+The last two buttons are not offered for every action. Right after you click, the buttons give
+way to "Approving…", "Rejecting…" or "Passing to the agent…" until the agent goes on. After a
+decision the card is marked "Approved" or "Rejected"; a rejected step stays in the agent's answer. A decision made without asking is labelled "allowed in chat" or
 "auto mode".
 
 A project manager and the organization's owner and admins can approve actions; browser actions
