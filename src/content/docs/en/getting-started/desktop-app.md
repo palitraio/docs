@@ -3,6 +3,9 @@ title: Desktop app
 description: How to install Palitra on macOS or Windows, sign in, connect to your company's own server, and let the agent work in a browser.
 editions: [saas, byoc]
 sources:
+  - palitra-desktop/src/main/cookie-import/window.ts
+  - palitra-desktop/src/pages/cookie-import.html
+  - palitra-desktop/src/pages/cookie-import.js
   - palitra-desktop/src/main/app-menu.ts
   - palitra-desktop/src/main/menus.ts
   - palitra-desktop/src/main/tray.ts
@@ -261,6 +264,34 @@ why and can look at the page again; if the app is too old, it asks you to
 You can use the page in the pane at any time, for example to sign in to a site; there is no need
 to stop the agent. If you change something on the page, the agent notices before its next action
 and reads the page again first.
+
+### Bringing sign-ins from another browser
+
+To let the agent open sites you are already signed in to without signing in again, bring your
+sign-ins over from your own browser. Palitra offers this the first time the browser opens in the
+pane; later, use «Настройки браузера…» (Browser settings…) in the app menu, button «Перенести
+входы из другого браузера» (Bring sign-ins from another browser).
+
+1. At «Откуда» (From), pick the browser and profile.
+2. On macOS, for Chrome, Edge and Brave, the app warns that macOS will ask for access to that
+   browser's storage: click "Allow". If you click "Deny", nothing is brought over; click
+   «Попробовать снова» (Try again).
+3. At «Какие сайты» (Which sites), tick the sites you need. Banks and mail are not ticked: tick them if the
+   agent needs them. Sign-in sites (Yandex, Google, VK and others) are ticked, since ad accounts
+   work through them.
+4. Click «Перенести» (Bring over). The result shows how many sites were brought over and what was not.
+
+Where you can bring sign-ins from:
+
+| System  | Browsers                                      |
+| ------- | --------------------------------------------- |
+| macOS   | Google Chrome, Microsoft Edge, Brave, Firefox |
+| Windows | Firefox                                       |
+
+Chrome and Edge on Windows can't be used: they encrypt their data so that only they can read it.
+Sign in to sites right in the pane, or bring sign-ins over from Firefox.
+
+Sign-ins go only into the agent's browser on this computer and are not sent to the Palitra server.
 
 ### Showing and hiding the browser
 
