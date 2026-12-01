@@ -53,6 +53,9 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.CLOUDRU_DOCS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.CLOUDRU_DOCS_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: ru-central-1
+          # s3.cloud.ru's certificate (since 2026-11-29) chains to GlobalSign Root R46, which the
+          # AWS CLI's own CA bundle lacks; the runner's system store has it.
+          AWS_CA_BUNDLE: /etc/ssl/certs/ca-certificates.crt
         run: |
           set -euo pipefail
           aws configure set default.s3.addressing_style path
