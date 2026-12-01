@@ -265,6 +265,12 @@ You can use the page in the pane at any time, for example to sign in to a site; 
 to stop the agent. If you change something on the page, the agent notices before its next action
 and reads the page again first.
 
+To open a site yourself, type its address in the field above the page («Enter a site address»)
+and press Enter, for example `direct.yandex.ru`. The site opens in the chat's current tab. This is
+handy for opening an account and signing in before you give the agent a task. Only website
+addresses (`http` and `https`) open. For a site you opened yourself, the agent asks for
+permission when it first starts working there.
+
 ### Bringing sign-ins from another browser
 
 To let the agent open sites you are already signed in to without signing in again, bring your
