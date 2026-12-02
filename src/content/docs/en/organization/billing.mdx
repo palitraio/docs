@@ -48,6 +48,12 @@ sources:
   - palitra-backend/src/modules/billing/application/services/promo_redemption_service.py
   - palitra-backend/src/modules/billing/domain/services/first_month_discount.py
   - palitra-frontend/components/billing/promo-code-form.en.messages.json
+  - palitra-frontend/components/billing/invoice-request-button.tsx
+  - palitra-frontend/components/billing/invoice-request-button.en.messages.json
+  - palitra-frontend/components/billing/invoice-request-dialog.tsx
+  - palitra-frontend/components/billing/invoice-request-dialog.en.messages.json
+  - palitra-frontend/lib/billing/use-late-trial-start.ts
+  - palitra-backend/src/modules/billing/application/services/invoice_request_service.py
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -88,16 +94,22 @@ opening the right dialog straight away.
 
 At the top of the tab Palitra shows a banner when the subscription needs attention:
 
-| Banner                      | What it means and what to do                                       |
-| --------------------------- | ------------------------------------------------------------------ |
-| "Start your free trial"     | Click "Add card to start". Nothing is charged.                     |
-| "… days left in your trial" | The trial is running; below is the AI budget spent.                |
-| "Trial AI budget used up"   | No AI; everything else works until the trial ends.                 |
-| "Your trial has ended"      | Click "Choose a plan" to keep using Palitra.                       |
-| "Payment failed"            | The last payment didn't go through. Click "Update payment method". |
+| Banner                                | What it means and what to do                                                                                |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| "Your domain has already had a trial" | An organization with the same e-mail domain has had the trial. Click "Choose a plan" or enter a promo code. |
+| "Starting your trial"                 | The trial starts by itself, no card needed. Refresh in a few seconds.                                       |
+| "N% off your first month"             | You entered a discount code. See [below](#promo-code-with-a-first-month-discount).                          |
+| "… days left in your trial"           | The trial is running; below is the AI budget spent.                                                         |
+| "Trial AI budget used up"             | No AI; everything else works until the trial ends.                                                          |
+| "Your trial has ended"                | Click "Choose a plan" to keep using Palitra.                                                                |
+| "Payment failed"                      | The last payment didn't go through. Click "Update payment method".                                          |
 
-While the subscription is active and paid, there is no banner. Adding a card during your first
-sign-in is covered in [First steps](/getting-started/first-steps/).
+While the subscription is active and paid, there is no banner.
+
+The 7-day trial on the Scale plan starts by itself when you create the organization — no card
+needed. There is one trial per owner's e-mail domain (all `@acme.com` addresses, for example);
+for personal mail — Gmail, Yandex, Mail.ru — per address. See
+[First steps](/getting-started/first-steps/).
 
 ## Current plan
 
@@ -175,14 +187,12 @@ What can get in the way:
 ## Promo code with a first-month discount
 
 A Palitra manager can issue a promo code for a discount on the first month, for example 50%.
-It is the alternative to the free week: either a week free, or a discount on the first month.
 
-- Enter the promo code before a trial starts, in the promo code field on this tab or at first
-  sign-in (see [First steps](/getting-started/first-steps/)). If you have already had a trial,
-  you see "The discount is only available before the trial starts".
+- Enter the promo code in the promo code field on this tab or at first sign-in (see
+  [First steps](/getting-started/first-steps/)) — before, during or after the trial, as long
+  as you have not paid for a plan.
 - After you enter the code, the top of the tab shows "N% off your first month" with the date
-  the discount is valid until. This discount comes without a free trial: adding a card does not
-  start one.
+  the discount is valid until. A running trial continues until it ends.
 - Click "Pay for the first month", choose a plan and confirm. Next to the price you see
   "… — first month": that is what is charged now. Add-ons that are already enabled are charged
   at full price.
@@ -241,13 +251,25 @@ What can go wrong:
 
 - "We couldn't save this card. Check the details or try a different card."
 - "Couldn't load the payment form. Please try again."
-- "Your card was saved, but this organization already used its free trial. Choose a plan to
-  continue." — click "View plans".
 - "This card is on a payment provider we no longer use." — click "Update payment method" and
   add the card again.
 
+A saved card does not start the trial and is not charged until you pay for a plan yourself.
+
 Organizations on a contract Enterprise plan don't have the "Payment method" section: they are
 invoiced instead.
+
+### Invoice for a company
+
+Paying by invoice is for the Enterprise plan only: a manager agrees the price and the contract.
+To send a request, the owner or an admin clicks "Invoice for a company" under the payment method
+(or on the payment step at first sign-in) and fills in the company name, tax ID (INN), e-mail
+for the invoice, and optionally a phone and a comment. After "Send request" you see "Request
+sent — a manager will contact you within one business day.".
+
+- "Check the tax ID" — the INN has 10 or 12 digits and its checksum must match.
+- "Too many requests, try again in an hour" — an organization can send 3 requests an hour.
+- "We couldn't send the request. Write to us:" — write to the address shown.
 
 ## Invoices
 
