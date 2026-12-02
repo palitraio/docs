@@ -12,6 +12,7 @@ sources:
   - palitra-frontend/components/onboarding/steps/step-org.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-payment.tsx
   - palitra-frontend/components/onboarding/steps/step-payment.en.messages.json
+  - palitra-frontend/components/billing/invoice-request-button.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-project.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-connectors.tsx
   - palitra-frontend/components/onboarding/steps/step-connectors.en.messages.json
@@ -58,21 +59,26 @@ new one. Ask its administrator to send you an invitation.
 
 ## Payment method
 
-Once the organization is created, the wizard shows the payment step. Its "Continue" button
-becomes available once a trial has started or a plan is already active.
+Once the organization is created, the wizard shows the "Payment method" step. Its "Continue"
+button is available while a trial is running or a plan is active.
 
-In the cloud version of Palitra:
+In the cloud version of Palitra the 7-day trial on the Scale plan starts by itself when you
+create the organization — no card needed. The step shows "Trial active — you're all set.": click
+"Continue". There is one trial per owner's e-mail domain, and per address for personal mail
+(Gmail, Yandex, Mail.ru).
 
-1. Click "Add card" and enter your card details.
-2. When "Trial active — you're all set." appears, click "Continue".
+You can add a card ahead of time with "Add card". It is never charged automatically — not when
+you add it, and not when the trial ends. To verify it, a 1 RUB hold is placed on the card and
+released right away. You pay only once you choose a plan yourself.
 
-The card is never charged automatically — not when you add it, and not when the trial ends. To
-verify it, a 1 RUB hold is placed on the card and released right away. You pay only once you
-choose a plan yourself.
+If your domain has already had a trial, the step shows "Your e-mail domain has already had a
+trial. Choose a plan or enter a promo code." Click "Choose a plan" or "Set up later".
 
-If you have a promo code, click "I have a promo code" and enter it. A promo code with a
-first-month discount replaces the trial: the step shows "Add a card and pay the first month at a
-N% discount". Add a card, click "Pay the first month", choose a plan and confirm the payment. See
+The "Invoice for a company" button is for paying by invoice on the Enterprise plan, see
+[Billing](/organization/billing/#invoice-for-a-company).
+
+If you have a promo code, click "I have a promo code" and enter it. With a first-month discount
+code the step shows "Add a card and pay the first month at a N% discount". Add a card, click "Pay the first month", choose a plan and confirm the payment. See
 [Billing](/organization/billing/#promo-code-with-a-first-month-discount) for details.
 
 If Palitra is installed on your company's servers, the plan comes from the license and no card
