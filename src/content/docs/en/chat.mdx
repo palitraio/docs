@@ -20,6 +20,7 @@ sources:
   - palitra-frontend/components/chat/composer-editor/input-rules.ts
   - palitra-frontend/lib/chat/client-commands.ts
   - palitra-frontend/components/chat/ModelSelector.tsx
+  - palitra-backend/src/modules/chat/infrastructure/runtime_tools/generate_image.py
   - palitra-frontend/components/chat/QuickActions.tsx
   - palitra-frontend/components/chat/chat-composer.en.messages.json
   - palitra-frontend/components/chat/command-reference.en.messages.json
@@ -174,11 +175,12 @@ The Palitra desktop app has no voice input yet: the microphone icon appears only
 
 The button with the model name at the bottom right opens the "Models" list. Models are grouped
 into "Fast and cost-efficient", "Versatile and highly intelligent", "Most powerful at complex
-tasks", "Images" and "Other models". Until you pick one, the "Default model" is used.
+tasks" and "Other models". Until you pick one, the "Default model" is used.
 
-A model from the "Images" group answers with a picture: the first message draws one from your
-description, and each later message changes the last picture drawn. To start a new picture from
-scratch, open a new chat.
+Pictures are drawn by the agent itself, whichever model you pick: ask, for example, "make a
+240×320 banner for our sale". The agent takes the project and the whole conversation into
+account, and can first suggest the copy for your approval and then draw. You can give the size
+in pixels. To change the last picture, just say what to change.
 
 In the same panel, the "Thinking" row offers "Low", "Medium" or "High": the higher the level,
 the longer the agent thinks before answering. Clicking the selected level again turns thinking
