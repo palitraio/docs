@@ -62,8 +62,8 @@ section.
    "Save at organization level" if you need the same access in other projects.
 4. **"Select account".** If you signed in with an agency account, pick the client in the
    "Choose sub-account" list. If Direct lists no clients for the login, the step is called
-   "Which account to connect?": leave "Managed account login" empty to connect the account you
-   signed in with, or type a managed account's login — see "Manager account" below.
+   "Which account to connect?": choose "Advertiser account" to connect the account you signed
+   in with, or "Manager account" — see "Manager account" below.
 5. **"Permissions".** For each agent tool, choose "Always Allow", "Needs Approval" or
    "Blocked".
 6. **"Guardrails".** Set limits for the agent's actions — see below.
@@ -89,8 +89,8 @@ its login:
 
 1. Connect Yandex.Direct from the "Connectors" section and sign in to Yandex with the manager
    account.
-2. On the "Which account to connect?" step, type the managed account's login in "Managed
-   account login". The logins are in Yandex.Direct: click your login in the menu on the left,
+2. On the "Which account to connect?" step, choose "Manager account" and type the login in
+   "Managed account login". The logins are in Yandex.Direct: click your login in the menu on the left,
    under "Available accounts".
 3. Finish the other steps. On connect, Palitra checks that the manager account can work with
    this login. If it can't, the account step shows "Yandex Direct says this login cannot work
