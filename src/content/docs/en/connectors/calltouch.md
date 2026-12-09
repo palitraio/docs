@@ -125,7 +125,7 @@ Calls, requests and deals become project events:
 
 Visits do not become events; they are stored for analysis only.
 
-Palitra syncs every 4 hours. CallTouch keeps revising calls and requests for weeks: it changes
+Palitra syncs every 6 hours. CallTouch keeps revising calls and requests for weeks: it changes
 tags and the target flag and links deals later. So every sync re-reads the last 30 days.
 
 ### Linking to ads
