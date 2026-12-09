@@ -60,8 +60,10 @@ section.
 3. **"Auth".** Click "Connect with OAuth" and sign in to Yandex in the pop-up window. If access
    to Yandex is already saved in Palitra, you can pick the existing credentials instead. Tick
    "Save at organization level" if you need the same access in other projects.
-4. **"Select account".** This step appears if you signed in with an agency account. In the
-   "Choose sub-account" list, pick the client.
+4. **"Select account".** If you signed in with an agency account, pick the client in the
+   "Choose sub-account" list. If Direct lists no clients for the login, the step is called
+   "Which account to connect?": leave "Managed account login" empty to connect the account you
+   signed in with, or type a managed account's login — see "Manager account" below.
 5. **"Permissions".** For each agent tool, choose "Always Allow", "Needs Approval" or
    "Blocked".
 6. **"Guardrails".** Set limits for the agent's actions — see below.
@@ -78,6 +80,25 @@ Palitra loads from Yandex.Direct:
 - campaigns, ad groups, ads and keywords;
 - impressions, clicks and spend by day — by campaign, ad group and ad, by keyword, by region and
   by device.
+
+## Manager account
+
+A Yandex.Direct manager account gets access to other accounts, including other agencies'
+clients, but Yandex.Direct does not return their list. So a managed account is connected by
+its login:
+
+1. Connect Yandex.Direct from the "Connectors" section and sign in to Yandex with the manager
+   account.
+2. On the "Which account to connect?" step, type the managed account's login in "Managed
+   account login". The logins are in Yandex.Direct: click your login in the menu on the left,
+   under "Available accounts".
+3. Finish the other steps. On connect, Palitra checks that the manager account can work with
+   this login. If it can't, the account step shows "Yandex Direct says this login cannot work
+   with this account".
+
+One connector reads one account. For each further managed account, connect another connector —
+no need to sign in to Yandex again, pick the saved credentials. The setup wizard after sign-up
+does not ask for a login and connects the account you signed in with.
 
 ## What the agent can do
 
