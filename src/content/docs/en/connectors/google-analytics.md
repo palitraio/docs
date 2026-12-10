@@ -176,9 +176,13 @@ A warning appears on the connector's card when:
 - the property's BigQuery link has the daily export off;
 - there has been no new daily table for more than two days: the text gives the last table's
   date;
-- BigQuery did not answer: events load on the next sync.
+- BigQuery did not answer when Palitra checked the export tables, after a few attempts: events
+  load on the next sync.
 
-Daily totals keep loading in all these cases.
+Daily totals keep loading in all these cases. If BigQuery fails later in the sync, while
+events are being read, the sync stops with an error after the daily totals are loaded and the
+next sync reads the events again; when BigQuery keeps failing, the connector shows an error
+until it answers.
 
 ### What to know
 
