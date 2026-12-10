@@ -1,6 +1,6 @@
 ---
 title: Google Analytics 4
-description: How to connect Google Analytics 4, which daily totals Palitra loads, what the agent can do, and how to turn on the BigQuery export.
+description: How to connect Google Analytics 4, which daily totals and events Palitra loads, what the agent can do, and how to turn on the BigQuery export.
 editions: [saas, byoc]
 sources:
   - palitra-backend/src/connectors/google/vendor_manifest.yaml
@@ -9,6 +9,10 @@ sources:
   - palitra-backend/src/connectors/google/google_analytics/_daily.py
   - palitra-backend/src/connectors/google/google_analytics/_quota.py
   - palitra-backend/src/connectors/google/google_analytics/_bigquery_export.py
+  - palitra-backend/src/connectors/google/google_analytics/_bigquery.py
+  - palitra-backend/src/connectors/google/google_analytics/_export_sync.py
+  - palitra-backend/src/connectors/google/google_analytics/_projection.py
+  - palitra-backend/src/connectors/google/google_analytics/_events_raw.py
   - palitra-backend/src/connectors/google/google_analytics/tools/get_bigquery_export_status.py
   - palitra-backend/src/connectors/_base/raw_table_contract.py
   - palitra-frontend/components/connectors/catalog-connector-card.en.messages.json
@@ -20,13 +24,13 @@ sources:
   - palitra-frontend/components/connectors/credentials-list.en.messages.json
 ---
 
-The Google Analytics 4 (GA4) connector loads daily totals of your site's or app's events into
-Palitra and gives the agent tools to read GA4 reports. One connector works with one GA4
+The Google Analytics 4 (GA4) connector loads daily totals and, through the BigQuery export, individual
+events of your site or app into Palitra and gives the agent tools to read GA4 reports. One connector works with one GA4
 property.
 
 The connector is in preview: its marketplace card is marked "Coming soon", and only
-organizations with early access can connect it. Loading events from the BigQuery export is not
-available yet; see [BigQuery export](#bigquery-export).
+organizations with early access can connect it. Events from the BigQuery export are described in
+[BigQuery export](#bigquery-export).
 
 ## Connecting
 
@@ -81,8 +85,8 @@ fills in data after the fact. The totals are kept for 400 days.
 "(other)" rows are stored as they are. This is how Google Analytics folds rare combinations when
 there are too many, and those rows keep a day's sum equal to GA4's total.
 
-These totals do not become project events: mapping Google Analytics 4 events to project events
-is not available yet.
+These totals do not become project events. Individual events come from the BigQuery export
+(see [BigQuery export](#bigquery-export)).
 
 ### Google quotas
 
@@ -117,26 +121,76 @@ refusal with the remaining quota and retries later.
 
 ## BigQuery export
 
-GA4's daily export of events to BigQuery is what would let Palitra load individual events, not
-only daily totals. **Loading events from the BigQuery export is not available yet**: today
-Palitra loads daily totals only, and the agent can read the export's status. Turn the export on
-in advance, for the reasons below.
+GA4's daily export of events to BigQuery lets Palitra load individual events, not only daily
+totals. Palitra reads the export's `events_YYYYMMDD` tables directly, without BigQuery queries,
+so reading costs you nothing: Palitra adds no query charges to your BigQuery bill.
 
 How to turn it on:
 
 1. In GA4 open "Admin" → "Product links" → "BigQuery links" and click "Link".
 2. Choose a Google Cloud project you have rights in, and the dataset region.
-3. Choose the data streams and turn on the daily export.
+3. Choose the data streams and turn on the daily export. Palitra does not read the streaming
+   (intraday) export: the daily one is required.
 
-What to know:
+### Permissions
+
+The Google account that connected the connector needs the BigQuery Data Viewer role on the
+export dataset, and the BigQuery permission must have been ticked when connecting. The BigQuery
+Job User role is not needed: Palitra runs no queries. When a permission is missing, the
+connector keeps working for daily totals and shows a warning that names the Google Cloud
+project.
+
+### Which events are loaded
+
+Palitra keeps every export row raw for 90 days. These become project events:
+
+- the property's key events (the list is refreshed on every sync);
+- GA4 ecommerce events: `view_item_list`, `select_item`, `view_item`, `add_to_wishlist`,
+  `add_to_cart`, `remove_from_cart`, `view_cart`, `begin_checkout`, `add_shipping_info`,
+  `add_payment_info`, `purchase`, `refund`, `view_promotion`, `select_promotion`;
+- events you mapped to project events in the wizard.
+
+`page_view`, `scroll`, `user_engagement` and the like stay raw-only until you map them. Mapping
+rule: once the mapping has at least one entry, a key or ecommerce event without an entry is not
+loaded. If you map a custom event and `purchase` has no entry, add it in the wizard.
+
+Each event gets a traffic source (in order: the Palitra tag in the page URL, UTM parameters,
+`gclid` as google / cpc, GA4's session source, the referrer, otherwise direct), a country, a
+device type and its items. Events have no region or city. Personal data is not kept: a `user_id`
+that looks like an e-mail address or a phone number is replaced by a hash, personal event
+parameters are dropped, and personal query parameters are removed from page URLs.
+
+### How a visitor joins an event
+
+For a website, the visitor identifier in the export is the `_ga` cookie value. The Palitra Tag
+collects `_ga` in projects that have a GA4 connector, so a purchase from GA4 lands in the
+journey of the same visitor. When an event carries a `user_id`, it takes part in joining too.
+App events join by the Firebase app instance ID and `user_id`.
+
+### States and warnings
+
+A warning appears on the connector's card when:
+
+- Google did not grant BigQuery access, or the account lacks BigQuery Data Viewer on the
+  dataset: the text names the Google Cloud project and the role;
+- the property's BigQuery link has the daily export off;
+- there has been no new daily table for more than two days: the text gives the last table's
+  date;
+- BigQuery did not answer: events load on the next sync.
+
+Daily totals keep loading in all these cases.
+
+### What to know
 
 - **The export does not backfill.** BigQuery only receives data from the moment the export is
-  turned on. Turn it on now, so that by the time Palitra can read events the history has
-  accumulated.
+  turned on. If you turn it on later, Palitra loads every table that exists, up to 90 days.
 - **BigQuery sandbox.** If the Google Cloud project has no billing account, BigQuery runs in the
-  sandbox and tables expire after 60 days. History older than 60 days is gone.
+  sandbox and tables expire after 60 days. Events already loaded into Palitra are not deleted.
 - **The 1 million events a day cap.** Standard properties export at most one million events a
-  day to BigQuery. When a property goes over, Google pauses the export.
+  day to BigQuery. When a property goes over, Google pauses the export, and the export tables
+  for those days lack events.
+- **Late changes.** Google can change a table for the last few days. Palitra re-reads a day when
+  its table changed.
 
 ## Common problems
 
