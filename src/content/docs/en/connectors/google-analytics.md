@@ -67,6 +67,10 @@ campaign, one country and one device. A row has:
   country, device category;
 - metrics: event count, key events, users, event value and revenue.
 
+Users are counted per row: a user is counted in every row they appear in, so the rows must not be
+added up to get a day's users. The agent takes a day's users from a GA4 report through its tool.
+The other metrics add up across rows to the day's total.
+
 Dates are the property's own days: GA4 counts them in the property's time zone. Event value
 and revenue come in the property's currency.
 
@@ -85,8 +89,9 @@ is not available yet.
 The Data API has its own limits per property, and the agent's tools use them too. So a sync keeps
 half of the property's hourly limits and a fifth of its daily limits free. When a sync is about
 to cross that line, or Google answers "too many requests", it is postponed: to the next UTC hour,
-or, for the daily limit, to midnight Pacific time, when Google resets daily limits. A partial
-day is never recorded. The size of the limits depends on the property type: Analytics 360 has
+or, for the daily limit, to midnight Pacific time, when Google resets daily limits. If a day has more than
+100,000 rows, the pages loaded before the postponement are already recorded, and the rest of the
+day is loaded when the sync resumes. The size of the limits depends on the property type: Analytics 360 has
 ten times the standard limits, and Palitra reads the property type when connecting and on every
 sync.
 
