@@ -84,6 +84,7 @@ export const SIDEBAR = [
       "connectors/yandex-direct",
       "connectors/vk-ads",
       "connectors/yandex-metrika",
+      "connectors/google-analytics",
       "connectors/yandex-appmetrica",
       "connectors/appsflyer",
       "connectors/adjust",
