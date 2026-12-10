@@ -155,7 +155,7 @@ rule: once the mapping has at least one entry, a key or ecommerce event without 
 loaded. If you map a custom event and `purchase` has no entry, add it in the wizard.
 
 Each event gets a traffic source (in order: the Palitra tag in the page URL, UTM parameters,
-`gclid` as google / cpc, GA4's session source, the referrer, otherwise direct), a country, a
+`gclid` as google / cpc, the Palitra tag in the session's `utm_content`, GA4's session source, the referrer, otherwise direct), a country, a
 device type and its items. Events have no region or city. Personal data is not kept: a `user_id`
 that looks like an e-mail address or a phone number is replaced by a hash, personal event
 parameters are dropped, and personal query parameters are removed from page URLs.
