@@ -17,6 +17,7 @@ sources:
   - palitra-frontend/components/connector-setup/steps/select-account-step.ru.messages.json
   - palitra-frontend/components/connector-setup/steps/tool-permissions-step.ru.messages.json
   - palitra-frontend/components/connector-setup/steps/review-step.ru.messages.json
+  - palitra-frontend/components/connectors/credentials-list.ru.messages.json
 ---
 
 Коннектор Google Analytics 4 (GA4) загружает в Палитру дневные итоги по событиям сайта или

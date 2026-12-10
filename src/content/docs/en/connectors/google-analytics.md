@@ -17,6 +17,7 @@ sources:
   - palitra-frontend/components/connector-setup/steps/select-account-step.en.messages.json
   - palitra-frontend/components/connector-setup/steps/tool-permissions-step.en.messages.json
   - palitra-frontend/components/connector-setup/steps/review-step.en.messages.json
+  - palitra-frontend/components/connectors/credentials-list.en.messages.json
 ---
 
 The Google Analytics 4 (GA4) connector loads daily totals of your site's or app's events into
