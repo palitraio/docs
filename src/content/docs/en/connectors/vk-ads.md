@@ -14,6 +14,7 @@ sources:
   - palitra-backend/src/connectors/vk/vk_ads/tagger.py
   - palitra-backend/src/connectors/vk/vk_ads/_utm_linker.py
   - palitra-backend/src/connectors/vk/vk_ads/tools/_generic.py
+  - palitra-backend/src/connectors/vk/vk_ads/_cabinet.py
   - palitra-frontend/components/onboarding/connect-dialog.tsx
   - palitra-frontend/components/onboarding/connect-dialog.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-connectors.tsx
@@ -51,6 +52,11 @@ the ads that drove them.
 If you are an agency or a manager, you choose which client cabinet to connect. One connector
 works with one cabinet; for another client, connect one more connector.
 
+An agency can also connect its own agency cabinet. It is needed to transfer funds to clients and
+to manage the agency's clients: VK allows these actions only on behalf of the agency cabinet. The
+agency cabinet has no campaigns of its own, so such a connector loads no data and tags no links.
+Clients' campaigns and statistics are loaded through the connectors of their cabinets.
+
 ## Connect in the setup wizard
 
 If you are going through the setup wizard after signing up:
@@ -59,7 +65,8 @@ If you are going through the setup wizard after signing up:
 2. In the "Connect VK Ads" window, click "Authorize".
 3. Sign in to VK Ads in the pop-up window and allow access.
 4. If you signed in with an agency or manager cabinet, Palitra shows a list of its clients.
-   Pick a client and click "Connect".
+   Pick a client and click "Connect". For an agency, the agency cabinet itself comes first in
+   the list, marked "(агентский кабинет)".
 
 The connector is set up with default settings. You can change them later in the "Connectors"
 section. This window cannot connect through your own API client; use the "Connectors" section
@@ -77,8 +84,9 @@ for that.
    Tick "Save at organization level" if you need the same access in other projects.
 
 4. **"Select account".** This step appears if you signed in with an agency or manager cabinet.
-   In the "Choose sub-account" list, pick the client cabinet. A plain advertiser cabinet skips
-   this step.
+   In the "Choose sub-account" list, pick the client cabinet. An agency can also pick its own
+   agency cabinet: it comes first, marked "(агентский кабинет)". A plain advertiser cabinet
+   skips this step.
 5. **"Permissions".** For each agent tool, choose "Always Allow", "Needs Approval" or
    "Blocked".
 6. **"Guardrails".** Set limits for the agent's actions — see below.
@@ -99,8 +107,8 @@ your cabinet. In the "Connect with your own API client" block:
 3. Click "Connect with client id and secret". When it is done, the wizard shows "Connected. You
    can continue."
 
-An agency's or manager's API client works too: you pick the client cabinet on the "Select
-account" step. If this API client is already connected, Palitra issues no new token and uses
+An agency's or manager's API client works too: you pick the cabinet on the "Select account"
+step. If this API client is already connected, Palitra issues no new token and uses
 the existing one. To enter a different one, click "Use a different API client".
 
 If you later revoke such a credential in Palitra, the token stays active at VK: revoke it in the
@@ -142,8 +150,10 @@ the guardrails. Deletion is off by default.
 Archiving is off by default.
 
 **Fund transfers.** "Transfer funds between agency and client" moves money from the agency
-cabinet to a client cabinet or back. The tool works only if "Allow fund transfers" is on in the
-guardrails; transfers are off by default. The tool's default permission is "Needs Approval", and
+cabinet to a client cabinet or back. The tool works only in a connector bound to the agency
+cabinet, and only if "Allow fund transfers" is on in its guardrails; transfers are off by
+default. From a client cabinet's connector VK refuses the transfer, and the agent says so. The
+same applies to creating, changing and deleting the agency's clients. The tool's default permission is "Needs Approval", and
 you can change it on the "Permissions" step.
 
 ## Guardrails
@@ -188,6 +198,12 @@ in again. See the [connectors overview](/connectors/overview/).
 
 **"The connector has no access to this account."** Check the rights of the cabinet the
 connector uses, then reconnect the connector.
+
+**A fund transfer or a change to the agency's clients fails, and the agent says the connector
+is not bound to the agency cabinet.** The connector is bound to a client
+cabinet, and VK allows these actions only to the agency cabinet. Connect one more VK Ads
+connector, on the "Select account" step pick the cabinet marked "(агентский кабинет)", turn on
+"Allow fund transfers" in its guardrails and repeat the action through it.
 
 **"The last sync failed."** Palitra retries on the next sync. If it keeps failing, click "Sync
 now" on the connector card or contact support.
