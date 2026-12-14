@@ -199,8 +199,8 @@ in again. See the [connectors overview](/connectors/overview/).
 **"The connector has no access to this account."** Check the rights of the cabinet the
 connector uses, then reconnect the connector.
 
-**A fund transfer or a change to the agency's clients fails with "This VK Реклама connection is
-bound to cabinet …, not to the agency's own cabinet".** The connector is bound to a client
+**A fund transfer or a change to the agency's clients fails, and the agent says the connector
+is not bound to the agency cabinet.** The connector is bound to a client
 cabinet, and VK allows these actions only to the agency cabinet. Connect one more VK Ads
 connector, on the "Select account" step pick the cabinet marked "(агентский кабинет)", turn on
 "Allow fund transfers" in its guardrails and repeat the action through it.
