@@ -8,6 +8,7 @@
     "build": "./scripts/build-en.sh && ./scripts/build-ru.sh",
     "check:content": "node scripts/check-content.mjs",
     "build:help-index": "node scripts/build-help-index.mjs",
+    "build:release-notes": "node scripts/build-release-notes.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "oxlint",
