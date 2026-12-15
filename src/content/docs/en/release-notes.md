@@ -42,10 +42,20 @@ sources:
   - palitra-frontend/components/profile/browser-notifications-section.tsx
   - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
   - palitra-frontend/components/org-settings/ai-config-dialog.en.messages.json
+  - palitra-frontend/app/[locale]/(auth)/oauth/consent/page.tsx
+  - palitra-frontend/components/workflows/recent-runs-table.en.messages.json
+  - palitra-frontend/components/notifications/compact-approval-card.en.messages.json
+  - palitra-frontend/components/org-settings/sso/sso-card.en.messages.json
+  - palitra-frontend/components/onboarding/connect-dialog.en.messages.json
+  - palitra-frontend/components/jobs/clear-finished-jobs-dialog.en.messages.json
+  - palitra-frontend/components/media-plans/connector-select.en.messages.json
+  - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
+  - palitra-backend/src/connectors/yandex/yandex_metrika/manifest.yaml
 ---
 
 Notable changes to Palitra by month, newest first. The month matches the start of the version
-number: version `2026.12.3` belongs to 2026.12.
+number: version `2026.12.3` belongs to 2026.12. Version numbers started in August 2026; the earlier months
+tell how Palitra was built.
 
 In Palitra, open these notes with "What's new" in the user menu at the bottom of the sidebar, or
 in your profile under "About this system". The month of your version is marked "Your version".
@@ -129,7 +139,59 @@ so some of the latest ones may not be available yet.
 
 ## 2026.08
 
-- **The first version of Palitra.** It already had [chats with the agent](/chat/), the
-  [Yandex.Direct](/connectors/yandex-direct/) and [Yandex.Metrika](/connectors/yandex-metrika/)
-  connectors, the [Palitra tag](/data/pixel/), [attribution](/data/attribution/),
-  [media plans](/media-plans/), [skills](/skills/) and [workflows](/workflows/).
+- **Launch.** Palitra started running for customers, and every version now has a number.
+- **Access from AI assistants.** An external AI assistant can connect to Palitra over MCP. It gets
+  access to the organization only after you approve it.
+- **The site tag snippet.** Palitra fills in your installation's addresses in the tag snippet.
+  [Learn more](/data/pixel/#install-the-tag-on-your-site)
+
+## 2026.07
+
+- **Workflows.** Chains of steps that start on a schedule, an event or a webhook, with approvals
+  and run history. [Learn more](/workflows/)
+- **Telegram and Slack notifications.** Link a messenger and choose which project events to hear
+  about. [Learn more](/project-settings/notifications/)
+- **Shared chats.** A project chat shows which member wrote each message.
+- **Subscription and billing.** Plans, add-ons, invoices and a trial on the Scale plan. AI spending
+  is paid with credits. [Learn more](/organization/billing/)
+
+## 2026.06
+
+- **Chat with the agent.** The agent answers as it works, reads the project's data and asks for
+  approval before changing your ad accounts. [Learn more](/chat/)
+- **Scheduled chats.** The agent can run a task regularly, for example every morning.
+  [Learn more](/chat/#scheduled-chats)
+- **Skills.** Instructions and files for recurring tasks that the agent picks up on its own.
+  [Learn more](/skills/)
+- **Media plans.** A monthly budget plan by channel that the agent works from.
+  [Learn more](/media-plans/)
+- **Action log.** Every change the agent makes in your ad accounts, with its outcome.
+  [Learn more](/action-log/)
+- **Attribution settings.** The attribution window and the default model and conversion event.
+  [Learn more](/data/attribution/)
+
+## 2026.05
+
+- **Yandex.Direct and Yandex.Metrika connectors.** A wizard takes you from authorization to a
+  connection check. [Learn more](/connectors/overview/)
+- **Jobs.** Syncs and uploads appear under "Jobs", and a failed one can be retried.
+  [Learn more](/jobs/)
+- **Project data.** The [data overview](/data/overview/), the [event registry](/data/events/) and
+  the [data explorer](/data/explorer/).
+- **CSV upload.** Upload your own data from a file that follows a template.
+  [Learn more](/data/uploads/)
+- **Palitra tag and webhooks.** Events from your site and other systems reach Palitra through the
+  [tag](/data/pixel/) and [webhooks](/data/webhooks/).
+
+## 2026.04
+
+- **Sign-up and sign-in.** An account with email verification and password recovery.
+- **Organizations and projects.** Settings, members, invitations and roles.
+  [Learn more](/organization/members/)
+- **Single sign-on.** Sign in through SAML 2.0 or OIDC. [Learn more](/organization/sso/)
+- **First steps.** A setup wizard takes you from creating an organization to a ready project.
+  [Learn more](/getting-started/first-steps/)
+
+## 2026.03
+
+- **Getting started.** The first mockups of Palitra's interface, including the media plan editor.
