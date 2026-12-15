@@ -203,7 +203,10 @@ connector uses, then reconnect the connector.
 is not bound to the agency cabinet.** The connector is bound to a client
 cabinet, and VK allows these actions only to the agency cabinet. Connect one more VK Ads
 connector, on the "Select account" step pick the cabinet marked "(агентский кабинет)", turn on
-"Allow fund transfers" in its guardrails and repeat the action through it.
+"Allow fund transfers" in its guardrails and repeat the action through it. If such a
+connector already exists, ask the agent to run the action through the connector marked
+"(агентский кабинет)": in a chat started before it was connected, the agent may keep
+calling the old connector.
 
 **"The last sync failed."** Palitra retries on the next sync. If it keeps failing, click "Sync
 now" on the connector card or contact support.
