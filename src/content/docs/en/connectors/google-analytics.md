@@ -173,6 +173,8 @@ A warning appears on the connector's card when:
 
 - Google did not grant BigQuery access, or the account lacks BigQuery Data Viewer on the
   dataset: the text names the Google Cloud project and the role;
+- the BigQuery API or billing is off in the Google Cloud project, or the export dataset is
+  gone: the text names the project and the dataset;
 - the property's BigQuery link has the daily export off;
 - the dataset has no daily table yet: the first one appears about a day after the export is
   linked;
