@@ -168,4 +168,18 @@ describe("checkContent", () => {
     const errors = checkContent(root, { sidebarSlugs: ["release-2.0"] });
     expect(errors).toContain("slug segment contains a dot: release-2.0");
   });
+
+  it("accepts release notes whose sections are YEAR.MM lines", () => {
+    const notes = VALID.replace("Body", "## 2026.12\n\n- New.");
+    const root = makeRoot({ "ru/release-notes.md": notes, "en/release-notes.md": notes });
+    expect(checkContent(root, { sidebarSlugs: ["release-notes"] })).toEqual([]);
+  });
+
+  it("reports release notes whose sections do not parse", () => {
+    const notes = VALID.replace("Body", "## December\n\n- New.");
+    const root = makeRoot({ "ru/release-notes.md": notes, "en/release-notes.md": notes });
+    expect(checkContent(root, { sidebarSlugs: ["release-notes"] })).toEqual([
+      'en/release-notes: heading "December" must be a YEAR.MM line such as 2026.12',
+    ]);
+  });
 });

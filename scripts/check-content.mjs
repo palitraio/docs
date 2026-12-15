@@ -6,6 +6,8 @@ import matter from "gray-matter";
 
 import { sidebarSlugs as configuredSidebarSlugs } from "../src/locales.mjs";
 
+import { buildReleaseNotes } from "./build-release-notes.mjs";
+
 const EDITIONS = ["saas", "byoc"];
 const ARTICLE = /\.mdx?$/;
 const REPOS = [
@@ -109,6 +111,23 @@ function structureErrors(docsDir, byLocale, slugsInSidebar) {
 }
 
 /**
+ * The release notes article feeds the app's release notes page, so its sections must parse.
+ *
+ * @param {string} docsDir
+ * @param {string[]} articles
+ * @returns {string[]}
+ */
+function releaseNotesErrors(docsDir, articles) {
+  if (!articles.some((path) => stem(path) === "ru/release-notes")) return [];
+  try {
+    buildReleaseNotes(docsDir, "check");
+    return [];
+  } catch (error) {
+    return [error.message];
+  }
+}
+
+/**
  * Validates content under `<rootDir>/src/content/docs`.
  *
  * Russian articles live in `ru/`, English in `en/`. Every `ru/<path>` needs an `en/<path>`
@@ -148,6 +167,7 @@ export function checkContent(rootDir, { sidebarSlugs = configuredSidebarSlugs() 
     errors.push(...frontmatterErrors(rootDir, docsDir, path));
   }
   errors.push(...structureErrors(docsDir, byLocale, sidebarSlugs));
+  errors.push(...releaseNotesErrors(docsDir, articles));
   return errors;
 }
 

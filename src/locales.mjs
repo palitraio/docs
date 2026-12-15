@@ -129,6 +129,7 @@ export const SIDEBAR = [
     ],
   },
   "faq",
+  "release-notes",
 ];
 
 /**
