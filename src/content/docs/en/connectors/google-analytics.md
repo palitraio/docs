@@ -178,6 +178,8 @@ A warning appears on the connector's card when:
 - the property's BigQuery link has the daily export off;
 - the dataset has no daily table yet: the first one appears about a day after the export is
   linked;
+- days are missing between the export's first and last tables: the text names the first and
+  last missing day, whose events are not loaded;
 - there has been no new daily table for more than two days: the text gives the last table's
   date;
 - BigQuery did not answer when Palitra checked the export tables, after a few attempts: events
