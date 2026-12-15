@@ -20,6 +20,28 @@ sources:
   - palitra-frontend/components/billing/invoice-request-button.en.messages.json
   - palitra-frontend/components/billing/invoice-request-dialog.en.messages.json
   - palitra-frontend/components/billing/status-banner.en.messages.json
+  - palitra-frontend/components/artifacts/artifact-sheet.en.messages.json
+  - palitra-desktop/src/main/browser/actions.ts
+  - palitra-frontend/components/chat/composer/ApprovalModeSelector.tsx
+  - palitra-frontend/components/chat/incognito-icon.tsx
+  - palitra-frontend/components/chat/sources/SourceLink.tsx
+  - palitra-frontend/components/action-logs/action-log-card.en.messages.json
+  - palitra-backend/src/connectors/adjust/adjust/manifest.yaml
+  - palitra-backend/src/connectors/yandex/yandex_appmetrica/manifest.yaml
+  - palitra-frontend/components/billing/promo-code-form.en.messages.json
+  - palitra-frontend/components/chat/chat-actions-menu.en.messages.json
+  - palitra-frontend/components/chat/message-feedback.en.messages.json
+  - palitra-frontend/components/event-mapping/event-mapping-editor.en.messages.json
+  - palitra-backend/src/connectors/calltouch/calltouch/manifest.yaml
+  - palitra-backend/src/connectors/uis/uis/manifest.yaml
+  - palitra-backend/src/connectors/appsflyer/appsflyer/manifest.yaml
+  - palitra-backend/src/connectors/yandex_wordstat/yandex_wordstat/manifest.yaml
+  - palitra-frontend/components/chat/composer/attachments.ts
+  - palitra-frontend/components/chat/annotations/AnnotationChip.tsx
+  - palitra-frontend/components/chat/background/BackgroundIndicator.tsx
+  - palitra-frontend/components/profile/browser-notifications-section.tsx
+  - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
+  - palitra-frontend/components/org-settings/ai-config-dialog.en.messages.json
 ---
 
 Notable changes to Palitra by month, newest first. The month matches the start of the version
@@ -47,3 +69,67 @@ so some of the latest ones may not be available yet.
 - **Invoice for a company.** Billing has an "Invoice for a company" button: leave your company
   details and a manager will prepare the contract and invoice. Paying by invoice is available
   on the Enterprise plan. [Learn more](/organization/billing/#invoice-for-a-company)
+
+## 2026.11
+
+- **Artifacts.** Pages, dashboards, presentations and documents the agent builds in chat are kept
+  in "Artifacts" with all their versions. You can publish them by link, and a dashboard can refresh
+  its data on a schedule. [Learn more](/artifacts/)
+- **The desktop app.** Palitra installs on macOS and Windows. In the app the agent has its own
+  browser: it opens sites in the chat's side pane and asks before important actions.
+  [Learn more](/getting-started/desktop-app/#the-agents-browser)
+- **Approval mode.** At the bottom of the composer pick "Ask" or "Auto". In "Auto" the agent makes
+  the changes you asked for on its own and always asks before deleting. An approved action can be
+  allowed for the whole chat. [Learn more](/chat/#approval-mode)
+- **Incognito chat.** Only its author sees such a chat until they make it visible to the project.
+  [Learn more](/chat/#incognito-chat)
+- **Answers with source links.** The agent checks the claims in an answer against the data and
+  pages it relied on. Source links appear next to each claim, and anything unconfirmed is marked
+  with a warning.
+- **External changes in the log.** The action log shows changes made directly in Yandex.Direct and
+  VK Ads accounts, not through Palitra. [Learn more](/action-log/#external-changes)
+- **Adjust and AppMetrica connectors.** Mobile app data can now come from
+  [Adjust](/connectors/adjust/) and [AppMetrica](/connectors/yandex-appmetrica/).
+- **Promo codes.** Enter a first-month discount promo code in billing or when you first sign in.
+  [Learn more](/organization/billing/#promo-code-with-a-first-month-discount)
+
+## 2026.10
+
+- **Skills from chat.** Ask the agent to create, improve or copy a skill, and it writes one from
+  the conversation. [Learn more](/skills/#create-or-change-a-skill-through-chat)
+- **Chat actions.** The chat's "⋮" menu can mark it read or unread and move it to another project.
+  [Learn more](/chat/#chat-actions)
+- **Rate answers.** Mark the agent's answer "Good response" or "Bad response" and say what went
+  wrong. [Learn more](/chat/#working-with-messages)
+- **New event mapping.** The mapping editor can transform fields, set conditions and preview the
+  result on the source's data before you save. [Learn more](/data/events/#event-mapping)
+- **New connectors.** Calls from [CallTouch](/connectors/calltouch/) and [UIS](/connectors/uis/),
+  mobile app data from [AppsFlyer](/connectors/appsflyer/) and search volumes from
+  [Yandex Wordstat](/connectors/yandex-wordstat/).
+
+## 2026.09
+
+- **Files in chat.** Drag files into the composer or paste a picture from the clipboard.
+  [Learn more](/chat/#attach-files)
+- **See what the agent is doing.** While the agent answers, the chat shows what it is doing now
+  and which steps it has taken. [Learn more](/chat/#how-the-agent-works-on-an-answer)
+- **Follow up on part of an answer.** Select text in an answer to add it to your next message or
+  to explore it in a side branch without cluttering the main chat.
+  [Learn more](/chat/#follow-up-on-part-of-an-answer)
+- **Background work.** The agent runs long operations in the background: it waits for a
+  condition, carries out an action or hands a task to a background agent while you keep talking.
+  [Learn more](/chat/#background-work)
+- **Browser notifications.** Palitra notifications can reach you in the browser: turn them on in
+  your profile.
+- **VK Ads connector.** VK Ads connects through OAuth or through your own API client.
+  [Learn more](/connectors/vk-ads/)
+- **Custom models and the utility model.** In "AI model keys" you can add a model with an
+  OpenAI-compatible API and pick the utility model.
+  [Learn more](/organization/billing/#ai-model-keys)
+
+## 2026.08
+
+- **The first version of Palitra.** It already had [chats with the agent](/chat/), the
+  [Yandex.Direct](/connectors/yandex-direct/) and [Yandex.Metrika](/connectors/yandex-metrika/)
+  connectors, the [Palitra tag](/data/pixel/), [attribution](/data/attribution/),
+  [media plans](/media-plans/), [skills](/skills/) and [workflows](/workflows/).
