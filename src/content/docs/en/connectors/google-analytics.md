@@ -174,6 +174,8 @@ A warning appears on the connector's card when:
 - Google did not grant BigQuery access, or the account lacks BigQuery Data Viewer on the
   dataset: the text names the Google Cloud project and the role;
 - the property's BigQuery link has the daily export off;
+- the dataset has no daily table yet: the first one appears about a day after the export is
+  linked;
 - there has been no new daily table for more than two days: the text gives the last table's
   date;
 - BigQuery did not answer when Palitra checked the export tables, after a few attempts: events
