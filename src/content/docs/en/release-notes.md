@@ -191,7 +191,3 @@ so some of the latest ones may not be available yet.
 - **Single sign-on.** Sign in through SAML 2.0 or OIDC. [Learn more](/organization/sso/)
 - **First steps.** A setup wizard takes you from creating an organization to a ready project.
   [Learn more](/getting-started/first-steps/)
-
-## 2026.03
-
-- **Getting started.** The first mockups of Palitra's interface, including the media plan editor.
