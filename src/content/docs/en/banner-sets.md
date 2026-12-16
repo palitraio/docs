@@ -5,7 +5,9 @@ editions: [saas, byoc]
 sources:
   - palitra-backend/src/capabilities/declarations/banner_sets.py
   - palitra-backend/src/capabilities/domain/toolsets.py
+  - palitra-backend/src/modules/artifacts/application/services/banner_baker.py
   - palitra-backend/src/modules/artifacts/application/services/banner_set_service.py
+  - palitra-backend/src/modules/artifacts/application/services/artifact_service.py
   - palitra-backend/src/modules/artifacts/application/services/publication_service.py
   - palitra-backend/src/modules/artifacts/domain/models/banner_build.py
   - palitra-backend/src/modules/artifacts/domain/models/banner_sizes.py
@@ -106,7 +108,7 @@ A banner set is a working asset, not a page for visitors: it can't be published.
 
 ## Limits and errors
 
-One version of a set holds at most 100 files and 50 MB. A set has at most 21 backgrounds, shared
+One version of a set holds at most 100 files and 50 MB. A set has at most 18 backgrounds, shared
 and own ones together, so that one build can redraw all of them. A request that would pass either
 limit is refused before anything is built; the agent suggests fewer sizes or fewer own
 backgrounds.

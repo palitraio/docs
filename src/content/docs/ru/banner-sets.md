@@ -5,7 +5,9 @@ editions: [saas, byoc]
 sources:
   - palitra-backend/src/capabilities/declarations/banner_sets.py
   - palitra-backend/src/capabilities/domain/toolsets.py
+  - palitra-backend/src/modules/artifacts/application/services/banner_baker.py
   - palitra-backend/src/modules/artifacts/application/services/banner_set_service.py
+  - palitra-backend/src/modules/artifacts/application/services/artifact_service.py
   - palitra-backend/src/modules/artifacts/application/services/publication_service.py
   - palitra-backend/src/modules/artifacts/domain/models/banner_build.py
   - palitra-backend/src/modules/artifacts/domain/models/banner_sizes.py
@@ -105,7 +107,7 @@ sources:
 
 ## Ограничения и ошибки
 
-Одна версия набора — не больше 100 файлов и 50 МБ. У набора не больше 21 фона, общих и
+Одна версия набора — не больше 100 файлов и 50 МБ. У набора не больше 18 фонов, общих и
 собственных вместе, чтобы одна сборка могла перерисовать их все. Запрос, который превысил бы
 любое из этих ограничений, отклоняется до начала сборки — агент предложит меньше размеров или
 меньше собственных фонов.
