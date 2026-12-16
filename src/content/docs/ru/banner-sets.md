@@ -6,6 +6,8 @@ sources:
   - palitra-backend/src/capabilities/declarations/banner_sets.py
   - palitra-backend/src/capabilities/domain/toolsets.py
   - palitra-backend/src/modules/artifacts/application/services/banner_set_service.py
+  - palitra-backend/src/modules/artifacts/application/services/publication_service.py
+  - palitra-backend/src/modules/artifacts/domain/models/banner_build.py
   - palitra-backend/src/modules/artifacts/domain/models/banner_sizes.py
   - palitra-backend/src/modules/artifacts/domain/services/banner_plan.py
   - palitra-backend/src/modules/artifacts/domain/services/banner_render.py
@@ -89,8 +91,10 @@ sources:
 
 Попросите агента загрузить готовые баннеры. Он передаст файлы инструментами коннектора:
 «Загрузить изображения для объявлений» в [Яндекс Директе](/connectors/yandex-direct/),
-«Загрузить креатив» в [VK Рекламе](/connectors/vk-ads/). Загрузка подчиняется разрешениям
-коннектора: по умолчанию агент сначала спросит вас.
+«Загрузить креатив» в [VK Рекламе](/connectors/vk-ads/). Загрузка подчиняется настройкам
+разрешений коннектора, как любое [действие в кабинете](/chat/#подтвердить-действие-агента).
+
+Набор баннеров — рабочий материал, а не страница для посетителей: опубликовать его нельзя.
 
 ## Кто может
 
@@ -101,7 +105,10 @@ sources:
 
 ## Ограничения и ошибки
 
-Одна версия набора — не больше 100 файлов и 50 МБ.
+Одна версия набора — не больше 100 файлов и 50 МБ. У набора не больше 21 фона, общих и
+собственных вместе, чтобы одна сборка могла перерисовать их все. Запрос, который превысил бы
+любое из этих ограничений, отклоняется до начала сборки — агент предложит меньше размеров или
+меньше собственных фонов.
 
 Если размер не удалось собрать, агент видит причину и предложит исправление:
 

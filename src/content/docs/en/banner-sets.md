@@ -6,6 +6,8 @@ sources:
   - palitra-backend/src/capabilities/declarations/banner_sets.py
   - palitra-backend/src/capabilities/domain/toolsets.py
   - palitra-backend/src/modules/artifacts/application/services/banner_set_service.py
+  - palitra-backend/src/modules/artifacts/application/services/publication_service.py
+  - palitra-backend/src/modules/artifacts/domain/models/banner_build.py
   - palitra-backend/src/modules/artifacts/domain/models/banner_sizes.py
   - palitra-backend/src/modules/artifacts/domain/services/banner_plan.py
   - palitra-backend/src/modules/artifacts/domain/services/banner_render.py
@@ -90,8 +92,10 @@ Every change is saved as a new version of the set. You can bring an older versio
 
 Ask the agent to upload the finished banners. It sends the files with the connector's tools:
 "Upload ad images" in [Yandex.Direct](/connectors/yandex-direct/), "Upload creative" in
-[VK Ads](/connectors/vk-ads/). Uploading follows the connector's permissions: by default the
-agent asks you first.
+[VK Ads](/connectors/vk-ads/). Uploading follows the connector's permission settings, like any
+other [action in an ad account](/chat/#approve-an-agent-action).
+
+A banner set is a working asset, not a page for visitors: it can't be published.
 
 ## Who can
 
@@ -102,7 +106,10 @@ agent asks you first.
 
 ## Limits and errors
 
-One version of a set holds at most 100 files and 50 MB.
+One version of a set holds at most 100 files and 50 MB. A set has at most 21 backgrounds, shared
+and own ones together, so that one build can redraw all of them. A request that would pass either
+limit is refused before anything is built; the agent suggests fewer sizes or fewer own
+backgrounds.
 
 When a size can't be built, the agent sees why and offers a fix:
 
