@@ -1,6 +1,6 @@
 ---
 title: Artifacts
-description: Pages, dashboards, presentations and documents the agent builds — the list, viewing, versions, publishing, data refresh and deleting.
+description: Pages, dashboards, presentations, documents and banner sets the agent builds — the list, viewing, versions, publishing, data refresh and deleting.
 editions: [saas, byoc]
 sources:
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/artifacts/page.tsx
@@ -46,10 +46,10 @@ sources:
 
 import Screenshot from "@/components/Screenshot.astro";
 
-Artifacts are what the agent builds for you in chat: pages, dashboards, presentations and
-documents. Each artifact is kept in the project with all its versions. You can open it, print it,
-publish it by link — for everyone or for project members only — and refresh a dashboard with
-fresh data on a schedule.
+Artifacts are what the agent builds for you in chat: pages, dashboards, presentations,
+documents and [banner sets](/banner-sets/). Each artifact is kept in the project with all its
+versions. You can open it, print it, publish it by link — for everyone or for project members
+only — and refresh a dashboard with fresh data on a schedule.
 
 Every project member sees the "Artifacts" section. What else you can do depends on your role:
 
@@ -86,8 +86,8 @@ Palitra opens a new chat with a ready-made request for a simple dashboard from t
 
 The table has four columns:
 
-- "Name" — the artifact's name and an icon for its type: "Page", "Dashboard", "Presentation" or
-  "Document".
+- "Name" — the artifact's name and an icon for its type: "Page", "Dashboard", "Presentation",
+  "Document" or "Banner set".
 - "Updated" — when the artifact last changed.
 - "Publication" — "Public", "Members", "Not published" or "Taken down". A published artifact has
   icons next to it that open its page on the Palitra address and, if it is published on a custom
@@ -97,7 +97,7 @@ The table has four columns:
 
 Above the table are the "Search by name" box and filters:
 
-- "Type" — one of the four types or "All types";
+- "Type" — one of the five types or "All types";
 - "Publication" — "Published", "Not published" or "Any status";
 - "Audience" — "Public", "Members only" or "Any audience";
 - sorting by "Last updated" or "Name", in "Descending" or "Ascending" order.
