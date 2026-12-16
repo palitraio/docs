@@ -7,6 +7,14 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/extractor.py
   - palitra-backend/src/connectors/yandex/yandex_direct/error_mapping.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/_campaign_fields.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/_ad_batch.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/update_ads.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/search_audience_interests.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/add_retargeting_list.py
+  - palitra-backend/src/modules/chat/application/services/auto_approval_service.py
   - palitra-frontend/components/onboarding/connect-dialog.tsx
   - palitra-frontend/components/onboarding/connect-dialog.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-connectors.en.messages.json
@@ -114,6 +122,51 @@ campaign".
 
 **Deletion.** Tools such as "Delete campaign" or "Delete ad" work only if "Allow deletion" is
 on in the guardrails. Deletion is off by default.
+
+### Many ads with one approval
+
+To create or change many ads at once (say, upload 20 banners into every ad group of 100
+campaigns), the agent uses "Create ads in bulk" and "Update ads in bulk". That's one action and
+one approval for the whole batch, up to 10,000 ads:
+
+- each creative is created in every listed ad group;
+- an identical image is uploaded to Direct only once;
+- after the run the chat shows how many ads were created or updated, which ones Direct rejected
+  and why, and which have an unknown outcome. Check the ones with an unknown outcome in the
+  account before you retry.
+
+For a single ad, "Create ad" and "Edit ad" remain. What the batch card looks like is described
+in [Chats](/chat/#a-batch-of-ads).
+
+### Lists of negative keywords, excluded sites and callouts
+
+Direct stores negative keywords, excluded sites and other lists whole: write three sites into
+the list and the rest of it is gone. So the agent changes such lists with operations:
+
+- add — new entries go after the current ones;
+- remove — only the named entries are taken out;
+- replace the whole list — only when you explicitly ask for it.
+
+This applies to negative keywords, excluded sites, blocked IP addresses, Metrika counters,
+negative keyword sets and priority goals in "Edit campaign"; negative keywords, negative keyword
+sets and regions in "Update ad group"; the phrases in "Update negative keyword set"; and callouts
+in "Edit ad" and "Update ads in bulk".
+
+Before writing, the agent reads the current list and checks Direct's limits, such as at most
+1,000 excluded sites and at most 25 blocked IP addresses.
+
+In chat, an action that takes entries out of a list always waits for a person's approval, even
+in "Auto", with "Allow in this chat" or when the tool is set to "Always Allow". The card shows
+what is removed and how many entries there were and will be. See
+[Chats](/chat/#removing-entries-from-lists).
+
+### Audience interests
+
+The agent takes targeting interests only from Direct's dictionary: it looks them up with "Find
+audience interests" by their Russian or English name. If Direct has no such interest, the agent
+says so and doesn't suggest it. "Create retargeting list" and "Update retargeting list" with an
+interest missing from the dictionary don't run: the agent gets an error before any approval
+card.
 
 ## Guardrails
 

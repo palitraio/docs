@@ -51,6 +51,14 @@ sources:
   - palitra-frontend/components/media-plans/connector-select.ru.messages.json
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_metrika/manifest.yaml
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/search_audience_interests.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
+  - palitra-backend/src/modules/chat/domain/archive_limits.py
+  - palitra-frontend/components/chat/chat-archive.ru.messages.json
+  - palitra-frontend/components/scheduling/scheduled-task-dialog.ru.messages.json
+  - palitra-frontend/components/scheduling/allowed-actions-field.ru.messages.json
+  - palitra-frontend/components/workflow-editor/config-forms/config-forms.ru.messages.json
 ---
 
 Здесь собраны заметные изменения Палитры по месяцам, от новых к старым. Месяц совпадает с
@@ -66,6 +74,23 @@ sources:
 
 ## 2026.12
 
+- **Пакет объявлений за одно подтверждение.** Агент создаёт или меняет много объявлений Яндекс
+  Директа одним действием: одна карточка на весь пакет, а в результате видно, сколько объявлений
+  записано и какие отклонены. [Подробнее](/connectors/yandex-direct/#много-объявлений-за-одно-подтверждение)
+- **Разовые задачи.** Задачу по расписанию можно запустить один раз в заданное время и заранее
+  разрешить ей действия без подтверждения. Если задача пропущена или не запустилась, придёт
+  уведомление. [Подробнее](/chat/#разовая-задача)
+- **ZIP-архивы в чате.** Приложите архив с баннерами или документами: Палитра распакует его, и
+  агент получит каждый файл. [Подробнее](/chat/#архивы-zip)
+- **Списки в Директе не перезаписываются.** Минус-фразы, площадки и другие списки агент меняет
+  операциями «добавить», «удалить» или «заменить весь список», а удаление из списка в чате
+  всегда подтверждает человек. В воркфлоу операция выбирается в шаге «Действие коннектора».
+  [Подробнее](/connectors/yandex-direct/#списки-минус-фраз-площадок-и-уточнений)
+- **Интересы аудитории только из Директа.** Агент берёт интересы для таргетинга из справочника
+  Директа и не предлагает несуществующие.
+- **Режим «Авто» после лимита времени.** Если агент продолжает ход после лимита времени, «Авто»
+  продолжает работать. Когда действие всё же ждёт подтверждения, карточка объясняет почему.
+  [Подробнее](/chat/#почему-агент-спрашивает)
 - **Картинки рисует агент.** Попросите в чате нарисовать картинку: агент сделает это при любой
   выбранной модели и учтёт проект и переписку. Можно назвать размер, например 240×320, и
   картинка будет ровно такого размера. Модели изображений из списка моделей чата убраны.

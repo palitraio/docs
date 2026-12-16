@@ -51,6 +51,14 @@ sources:
   - palitra-frontend/components/media-plans/connector-select.en.messages.json
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_metrika/manifest.yaml
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/search_audience_interests.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
+  - palitra-backend/src/modules/chat/domain/archive_limits.py
+  - palitra-frontend/components/chat/chat-archive.en.messages.json
+  - palitra-frontend/components/scheduling/scheduled-task-dialog.en.messages.json
+  - palitra-frontend/components/scheduling/allowed-actions-field.en.messages.json
+  - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
 ---
 
 Notable changes to Palitra by month, newest first. The month matches the start of the version
@@ -65,6 +73,24 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **A batch of ads with one approval.** The agent creates or changes many Yandex Direct ads in
+  one action: one card for the whole batch, and the result shows how many ads were written and
+  which were rejected. [Learn more](/connectors/yandex-direct/#many-ads-with-one-approval)
+- **One-off tasks.** A scheduled task can run once at a set time, with actions you allow in
+  advance to run without confirmation. If the task is missed or fails to start, you get a
+  notification. [Learn more](/chat/#one-off-task)
+- **ZIP archives in chat.** Attach an archive of banners or documents: Palitra unpacks it and the
+  agent gets every file. [Learn more](/chat/#zip-archives)
+- **Direct lists are no longer overwritten.** The agent changes negative keywords, excluded sites
+  and other lists with add, remove or replace-the-whole-list operations, and in chat a person
+  always approves removing entries from a list. In workflows the operation is chosen in the "Connector
+  Action" step.
+  [Learn more](/connectors/yandex-direct/#lists-of-negative-keywords-excluded-sites-and-callouts)
+- **Audience interests only from Direct.** The agent takes targeting interests from Direct's
+  dictionary and doesn't suggest ones that don't exist.
+- **"Auto" after the time limit.** When the agent continues a turn after the time limit, "Auto"
+  keeps working. When an action still waits for approval, the card says why.
+  [Learn more](/chat/#why-the-agent-asks)
 - **The agent draws pictures.** Ask for a picture in chat: the agent draws it whichever model is
   picked, taking the project and the conversation into account. You can name a size, such as
   240×320, and the picture comes out exactly that size. Image models are no longer in the chat's
