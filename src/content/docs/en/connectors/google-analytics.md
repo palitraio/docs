@@ -125,6 +125,11 @@ GA4's daily export of events to BigQuery lets Palitra load individual events, no
 totals. Palitra reads the export's `events_YYYYMMDD` tables directly, without BigQuery queries,
 so reading costs you nothing: Palitra adds no query charges to your BigQuery bill.
 
+**Not available in the Russian installation.** Palitra at `app.ru.palitra.io` cannot read the BigQuery export: Google does not serve BigQuery
+to the network that installation runs in and turns every request to it away. No permission or
+Google Cloud setting changes that. Daily totals and the agent's tools work as usual, and there
+is no need to link the property to BigQuery for Palitra.
+
 How to turn it on:
 
 1. In GA4 open "Admin" → "Product links" → "BigQuery links" and click "Link".
@@ -182,6 +187,8 @@ A warning appears on the connector's card when:
   last missing day, whose events are not loaded;
 - there has been no new daily table for more than two days: the text gives the last table's
   date;
+- Google does not serve BigQuery to the network Palitra runs in (as at `app.ru.palitra.io`):
+  the text says that no permission or setting helps here;
 - BigQuery did not answer when Palitra checked the export tables, after a few attempts: events
   load on the next sync.
 
