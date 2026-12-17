@@ -83,7 +83,8 @@ so some of the latest ones may not be available yet.
   agent gets every file. [Learn more](/chat/#zip-archives)
 - **Direct lists are no longer overwritten.** The agent changes negative keywords, excluded sites
   and other lists with add, remove or replace-the-whole-list operations, and in chat a person
-  always approves removing entries from a list. A workflow can only add values to these lists.
+  always approves removing entries from a list. In workflows the operation is chosen in the "Connector
+  Action" step.
   [Learn more](/connectors/yandex-direct/#lists-of-negative-keywords-excluded-sites-and-callouts)
 - **Audience interests only from Direct.** The agent takes targeting interests from Direct's
   dictionary and doesn't suggest ones that don't exist.
