@@ -15,15 +15,30 @@ sources:
   - palitra-frontend/components/chat/composer/ComposerToolbar.tsx
   - palitra-frontend/components/chat/composer/ApprovalModeSelector.tsx
   - palitra-frontend/components/chat/composer/attachments.ts
+  - palitra-frontend/components/chat/composer/attachment-files.ts
+  - palitra-frontend/components/chat/ArchiveAttachment.tsx
+  - palitra-frontend/components/chat/chat-archive.en.messages.json
+  - palitra-backend/src/modules/chat/domain/archive_limits.py
+  - palitra-backend/src/modules/chat/domain/services/archive_unpack.py
   - palitra-frontend/components/chat/composer/use-client-commands.ts
   - palitra-frontend/components/chat/composer-editor/keymap.ts
   - palitra-frontend/components/chat/composer-editor/input-rules.ts
   - palitra-frontend/lib/chat/client-commands.ts
   - palitra-frontend/components/chat/ModelSelector.tsx
+  - palitra-backend/src/modules/chat/infrastructure/runtime_tools/generate_image.py
   - palitra-frontend/components/chat/QuickActions.tsx
   - palitra-frontend/components/chat/chat-composer.en.messages.json
   - palitra-frontend/components/chat/command-reference.en.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/ApprovalReason.tsx
+  - palitra-frontend/components/chat/approval-reason.en.messages.json
+  - palitra-frontend/components/chat/ApprovalBatchSummary.tsx
+  - palitra-frontend/components/chat/approval-batch-summary.en.messages.json
+  - palitra-frontend/components/chat/BatchAdsResult.tsx
+  - palitra-frontend/components/chat/batch-ads-result.en.messages.json
+  - palitra-frontend/components/chat/list-removal-tools.ts
+  - palitra-backend/src/modules/chat/application/services/auto_approval_service.py
+  - palitra-backend/src/modules/chat/domain/services/auto_approval.py
   - palitra-frontend/components/chat/browser/BrowserCallDetails.tsx
   - palitra-frontend/components/chat/use-can-decide-tool-call.ts
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
@@ -71,6 +86,14 @@ sources:
   - palitra-frontend/components/scheduling/scheduled-task-detail.tsx
   - palitra-frontend/components/scheduling/scheduled-task-dialog.en.messages.json
   - palitra-frontend/components/scheduling/scheduled-task-detail.en.messages.json
+  - palitra-frontend/components/scheduling/allowed-actions-field.tsx
+  - palitra-frontend/components/scheduling/allowed-actions-field.en.messages.json
+  - palitra-frontend/components/scheduling/once-schedule-fields.tsx
+  - palitra-frontend/components/scheduling/once-task-fields.tsx
+  - palitra-frontend/components/scheduling/once-outcome-badge.tsx
+  - palitra-frontend/components/scheduling/once-outcome-badge.en.messages.json
+  - palitra-backend/src/modules/chat/domain/services/once_schedule.py
+  - palitra-backend/src/capabilities/declarations/scheduled_tasks.py
   - palitra-frontend/lib/scheduling/cron-presets.ts
   - palitra-backend/src/core/config.py
   - palitra-backend/src/modules/chat/application/services/attachment_service.py
@@ -157,13 +180,34 @@ visible". Only the chat's author can do this, and it can't be undone.
 Click "+" ("Attach files"), drag files onto the composer or paste an image from the clipboard.
 You can attach:
 
-| Type      | Formats                             | Size        |
-| --------- | ----------------------------------- | ----------- |
-| Images    | PNG, JPEG, WebP, GIF                | up to 10 MB |
-| Documents | PDF, TXT, CSV, Markdown, DOCX, XLSX | up to 25 MB |
+| Type      | Formats                             | Size                         |
+| --------- | ----------------------------------- | ---------------------------- |
+| Images    | PNG, JPEG, WebP, GIF                | up to 10 MB                  |
+| Documents | PDF, TXT, CSV, Markdown, DOCX, XLSX | up to 25 MB                  |
+| Archives  | ZIP                                 | up to 25 MB, up to 100 files |
 
 If a file fails to upload, its chip shows the reason: "File too large", "Unsupported type" or
 "Upload failed".
+
+### ZIP archives
+
+A set of banners or documents can be attached as one ZIP archive. Palitra unpacks it, and the
+agent gets each file separately, with its path inside the archive.
+
+- While the archive unpacks, its chip says "Unpacking…" and the message can't be sent: "You can
+  send the message once the archive is unpacked."
+- When unpacking ends, the chip shows, for example, "12 files unpacked, 2 skipped". The "Files in
+  the archive" list shows the unpacked files and the skipped ones with a reason, such as
+  "Password-protected", "Archive inside the archive" or "Unsupported file type".
+- Files are taken from the archive in the same formats and sizes as a regular upload. macOS and
+  Windows system files are skipped silently.
+- The archive is not unpacked if it has more than 500 entries or more than 100 files, or if its
+  files add up to more than 200 MB unpacked. The chip then says "Not unpacked: … It will be sent
+  as a plain file."
+- Only ZIP is supported. RAR, 7z, tar, gz, bz2 and xz are not uploaded: "Only ZIP archives are
+  supported — re-save the archive as ZIP".
+- If you see "Couldn't confirm the archive was unpacked. Remove it and attach it again.", remove
+  the archive from the message and attach it again.
 
 ### Voice input
 
@@ -180,6 +224,12 @@ The button with the model name at the bottom right opens the "Models" list. Mode
 into "Fast and cost-efficient", "Versatile and highly intelligent", "Most powerful at complex
 tasks" and "Other models". Until you pick one, the "Default model" is used.
 
+Pictures are drawn by the agent itself, whichever model you pick: ask, for example, "make a 240×320
+banner for our sale". The agent takes the project and the whole conversation into account, and can
+first suggest the copy for your approval and then draw. You can name a size, such as 240×320: the
+picture comes out at exactly that size, trimmed at the edges if needed. To change the last picture,
+just say what to change.
+
 In the same panel, the "Thinking" row offers "Low", "Medium" or "High": the higher the level,
 the longer the agent thinks before answering. Clicking the selected level again turns thinking
 off.
@@ -191,11 +241,20 @@ If the button says "Model unavailable", click "Retry loading models".
 If you can approve actions, the composer shows "Approval mode" at the bottom left:
 
 - "Ask" — "The agent asks before each change in your accounts."
-- "Auto" — "The agent carries out changes that match your requests on its own. Deletions are
-  always asked about."
+- "Auto" — "The agent carries out changes that match your requests on its own. Deletions,
+  including removing entries from lists, are always asked about."
 
 A new chat starts in "Auto". You can switch the mode at any time; it applies to the whole chat.
 In an incognito chat only its author can switch it.
+
+"Auto" applies in a turn started by a member's message, including when the agent continues the
+turn on its own after the time limit. "Auto" doesn't apply in scheduled runs, turns from a messenger,
+monitors or background tasks.
+
+For one message of yours, "Auto" and "Allow in this chat" approve at most 50 actions (the
+default). The limit counts the whole message, automatic continuations of the turn included. After
+that every action comes as a card until you send a new message; then "Auto" approves on its own
+again.
 
 ## Commands and triggers
 
@@ -272,7 +331,8 @@ A warning may appear under an answer:
   reached. Check Billing." — see [Billing](/organization/billing/).
 
 When a turn hits the time limit, the agent may continue on its own: "Continuing automatically:
-the previous turn hit the time limit".
+the previous turn hit the time limit". The approval mode and the chat's permissions work in the
+continuation the same way as in the turn you started.
 
 ## Approve an agent action
 
@@ -300,10 +360,39 @@ What you can do:
      "Applies to the whole project, including background tasks. You can revoke it in the
      connector settings."
 
-The last two buttons are not offered for every action. Right after you click, the buttons give way
-to "Approving…", "Rejecting…" or "Passing to the agent…" until the agent goes on. After a decision
-the card is marked "Approved" or "Rejected"; a rejected step stays in the agent's answer. A decision
-made without asking is labelled "allowed in chat" or "auto mode".
+The last two buttons are not offered for every action. Right after you click, the buttons give
+way to "Approving…", "Rejecting…" or "Passing to the agent…" until the agent goes on. After a
+decision the card is marked "Approved" or "Rejected"; a rejected step stays in the agent's answer. A decision made without asking is labelled "allowed in chat",
+"auto mode" or "allowed when the task was set up".
+
+### Why the agent asks
+
+When an action comes as a card although "Auto" is on, the card says why: for example, the limit
+of automatic approvals for one message is used up, or auto mode isn't sure the action matches
+your request. The reason is shown in Russian. A long reason is collapsed: click "Show all".
+
+### Removing entries from lists
+
+The agent changes negative keywords, excluded sites, callouts and other Yandex Direct list
+settings with operations: add, remove or replace the whole list. See
+[Yandex Direct](/connectors/yandex-direct/#lists-of-negative-keywords-excluded-sites-and-callouts).
+
+An action that takes entries out of a list always waits for a person's decision, even in "Auto",
+with "Allow in this chat" or with "Always allow". The card says what is removed and how many
+entries there were and will be. For such actions a note sits next to the "Allow…" buttons and in
+the "Always allow" confirmation: "Removing entries from lists (negative keywords, excluded
+sites, callouts and the like) will still be asked about each time."
+
+### A batch of ads
+
+When the agent creates or changes many Yandex Direct ads at once, it's one action and one card:
+"Create ads in bulk" or "Update ads in bulk". Instead of the parameters the card shows a summary:
+how many ads in how many ad groups, creatives and images, formats or the fields that change,
+and the first five items ("Show all (+N)"). The full parameters are under "Show all arguments".
+
+After the run the result shows a line such as "Created 98 of 100 · rejected 1 · unknown 1". Ads
+under "Outcome unknown" may or may not have been written: check them in the account before you
+retry.
 
 A project manager and the organization's owner and admins can approve actions; browser actions
 are the exception described below. If nobody answers a card, the action is rejected
@@ -443,6 +532,9 @@ Scheduled tasks are available on the Pro, Scale and Enterprise plans. A project 
 organization's owner and admins can create, change, run and delete them; other members see the
 task list.
 
+A task either repeats or runs once: under "Schedule" pick "Repeat on a schedule" or "Once". This
+can't be changed after the task is created.
+
 ### Create a task
 
 1. On the "Chats" page click "Schedule". Alternatively, type a prompt in the composer and run
@@ -451,11 +543,12 @@ task list.
    - "Name" — required;
    - "Description" — optional;
    - "Prompt" — required: what the agent should do on each run.
-3. Under "Frequency" pick "Hourly", "Daily", "Weekly", "Monthly" or "Custom (cron)". Daily,
+3. For a repeating task keep "Repeat on a schedule" and under "Frequency" pick "Hourly", "Daily", "Weekly", "Monthly" or "Custom (cron)". Daily,
    weekly (on Mondays) and monthly (on the 1st) runs happen at 9:00 in the project's time zone.
    For "Custom (cron)" enter a "Cron expression", for example `0 9 * * 1` — every Monday at
    9:00 AM. If the expression doesn't parse, the field shows "Not a valid cron expression. Use
    five fields, e.g. “0 9 \* \* 1”."
+   For a one-off task, see [below](#one-off-task).
 4. Optionally open "More options":
    - "Chat title template" — placeholders `{{name}}` and `{{date}}`; leave it empty for the
      default title;
@@ -471,10 +564,35 @@ task list.
 An empty required field shows "This field is required". If the model list says "Couldn’t load
 models — the task will use the default model.", the task still saves.
 
+### One-off task
+
+A one-off task runs once at a set moment, for example "turn the campaign on tomorrow at 9:00".
+
+1. In the "Create scheduled task" window, under "Schedule", pick "Once".
+2. Set "Date and time" and "Time zone" (the project's time zone by default). The time must be in
+   the future and no more than a year ahead. A time the clocks skip can't be chosen.
+3. Optionally tick "Actions without confirmation": up to 20 connector actions that usually need
+   approval. When the task runs, it performs them without asking again. Any other action and
+   any deletion, removing entries from lists included, still waits for confirmation.
+4. Click "Save". By saving the task you consent to the ticked actions.
+
+The agent can set up such a task too: ask in chat, for example, "start the campaign tomorrow at
+9:00". The agent proposes the task as an action card; by approving it you also consent to the
+actions it will perform without confirmation.
+
+Instead of a switch, a one-off task has a status: "Waiting", "Running", "Done", "Failed",
+"Missed" or "Cancelled". If the task doesn't start within 15 minutes of the set time, it becomes
+"Missed" and won't run. Palitra tells the task's author about this, about a task that failed to
+start or failed partway, and about a task waiting for an action to be approved — see
+[Notifications](/project-settings/notifications/).
+
+While the task is "Waiting", you can edit it or cancel it with "Cancel task" on its page. A
+cancelled task stays in the list. A one-off task has no "Run now".
+
 ### Manage a task
 
 In the "Scheduled" group each task shows its schedule and the next run ("Next: …"). The switch in
-the row enables and disables the task.
+the row enables and disables a repeating task.
 
 Click a task to open its page with the "Active" or "Paused" status and the "Description",
 "Repeats", "Chat title template", "Next run", "Instructions" and "History" fields. Here you can:

@@ -14,6 +14,7 @@ sources:
   - palitra-frontend/components/layout/app-sidebar.en.messages.json
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/settings/project-settings.en.messages.json
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
+  - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
   - palitra-frontend/app/[locale]/(app)/chat/page.tsx
   - palitra-frontend/app/[locale]/(app)/chat/[chatId]/page.tsx
 ---
@@ -34,7 +35,9 @@ to the "Connect your platforms" step and connect one.
 Not by default. Changes in Yandex.Direct need your approval, and deletion is off in the connector's
 guardrails. If you can approve actions, you can choose "Auto" in the "Approval mode" menu of the
 chat input. The agent then carries out changes that match your requests on its own, but it still
-asks about deletions. See [For project managers](/getting-started/manager/).
+asks about deletions, including removing entries from lists. The agent adds negative keywords and
+excluded sites to the current list and doesn't overwrite it unless you explicitly ask to replace
+the whole list. See [For project managers](/getting-started/manager/).
 
 ## How do I invite someone who already works in another organization?
 

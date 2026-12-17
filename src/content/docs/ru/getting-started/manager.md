@@ -11,6 +11,7 @@ sources:
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/settings/layout.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/settings/project-settings.ru.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/list-removal-tools.ts
   - palitra-frontend/components/chat/use-can-decide-tool-call.ts
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
   - palitra-backend/src/modules/chat/infrastructure/langgraph/browser_guard.py
@@ -75,11 +76,14 @@ sources:
 - «Разрешать всегда» — не спрашивать во всём проекте, включая фоновые задачи. Отменить это
   можно в настройках коннектора.
 
+Удаление элементов из списков — например, минус-фраз или площадок в Яндекс Директе — всё равно
+подтверждается каждый раз, даже если действие разрешено.
+
 Если вы можете одобрять действия, в поле ввода можно выбрать «Режим подтверждения»:
 
 - «Спрашивать» — агент спрашивает перед каждым изменением в кабинетах;
-- «Авто» — агент сам выполняет изменения, которые соответствуют вашим просьбам. Про удаления он
-  спрашивает всегда.
+- «Авто» — агент сам выполняет изменения, которые соответствуют вашим просьбам. Про удаления, в
+  том числе про удаление элементов из списков, он спрашивает всегда.
 
 Действия в браузере [приложения для
 компьютера](/getting-started/desktop-app/#подтверждение-действий-в-браузере) устроены иначе.

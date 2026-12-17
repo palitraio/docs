@@ -126,7 +126,7 @@ with the project's key. A value that does not look like a phone number or e-mail
 stored.
 
 UIS updates calls and requests after the fact, so each sync re-reads the last 30 days. Syncs
-run automatically every 4 hours.
+run automatically every 6 hours.
 
 How to work with project events is described in [Events](/data/events/).
 

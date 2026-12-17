@@ -7,6 +7,14 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/extractor.py
   - palitra-backend/src/connectors/yandex/yandex_direct/error_mapping.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/_campaign_fields.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/_ad_batch.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/update_ads.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/search_audience_interests.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/add_retargeting_list.py
+  - palitra-backend/src/modules/chat/application/services/auto_approval_service.py
   - palitra-frontend/components/onboarding/connect-dialog.tsx
   - palitra-frontend/components/onboarding/connect-dialog.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-connectors.en.messages.json
@@ -60,8 +68,10 @@ section.
 3. **"Auth".** Click "Connect with OAuth" and sign in to Yandex in the pop-up window. If access
    to Yandex is already saved in Palitra, you can pick the existing credentials instead. Tick
    "Save at organization level" if you need the same access in other projects.
-4. **"Select account".** This step appears if you signed in with an agency account. In the
-   "Choose sub-account" list, pick the client.
+4. **"Select account".** If you signed in with an agency account, pick the client in the
+   "Choose sub-account" list. If Direct lists no clients for the login, the step is called
+   "Which account to connect?": choose "Advertiser account" to connect the account you signed
+   in with, or "Manager account" — see "Manager account" below.
 5. **"Permissions".** For each agent tool, choose "Always Allow", "Needs Approval" or
    "Blocked".
 6. **"Guardrails".** Set limits for the agent's actions — see below.
@@ -79,6 +89,25 @@ Palitra loads from Yandex.Direct:
 - impressions, clicks and spend by day — by campaign, ad group and ad, by keyword, by region and
   by device.
 
+## Manager account
+
+A Yandex.Direct manager account gets access to other accounts, including other agencies'
+clients, but Yandex.Direct does not return their list. So a managed account is connected by
+its login:
+
+1. Connect Yandex.Direct from the "Connectors" section and sign in to Yandex with the manager
+   account.
+2. On the "Which account to connect?" step, choose "Manager account" and type the login in
+   "Managed account login". The logins are in Yandex.Direct: click your login in the menu on the left,
+   under "Available accounts".
+3. Finish the other steps. On connect, Palitra checks that the manager account can work with
+   this login. If it can't, the account step shows "Yandex Direct says this login cannot work
+   with this account".
+
+One connector reads one account. For each further managed account, connect another connector —
+no need to sign in to Yandex again, pick the saved credentials. The setup wizard after sign-up
+does not ask for a login and connects the account you signed in with.
+
 ## What the agent can do
 
 The agent works with Yandex.Direct through tools. You see the list and the permissions on the
@@ -93,6 +122,52 @@ campaign".
 
 **Deletion.** Tools such as "Delete campaign" or "Delete ad" work only if "Allow deletion" is
 on in the guardrails. Deletion is off by default.
+
+### Many ads with one approval
+
+To create or change many ads at once (say, upload 20 banners into every ad group of 100
+campaigns), the agent uses "Create ads in bulk" and "Update ads in bulk". That's one action and
+one approval for the whole batch, up to 3,000 ads. The agent splits a bigger batch into
+several actions:
+
+- each creative is created in every listed ad group;
+- an identical image is uploaded to Direct only once;
+- after the run the chat shows how many ads were created or updated, which ones Direct rejected
+  and why, and which have an unknown outcome. Check the ones with an unknown outcome in the
+  account before you retry.
+
+For a single ad, "Create ad" and "Edit ad" remain. What the batch card looks like is described
+in [Chats](/chat/#a-batch-of-ads).
+
+### Lists of negative keywords, excluded sites and callouts
+
+Direct stores negative keywords, excluded sites and other lists whole: write three sites into
+the list and the rest of it is gone. So the agent changes such lists with operations:
+
+- add — new entries go after the current ones;
+- remove — only the named entries are taken out;
+- replace the whole list — only when you explicitly ask for it.
+
+This applies to negative keywords, excluded sites, blocked IP addresses, Metrika counters,
+negative keyword sets and priority goals in "Edit campaign"; negative keywords, negative keyword
+sets and regions in "Update ad group"; the phrases in "Update negative keyword set"; and callouts
+in "Edit ad" and "Update ads in bulk".
+
+Before writing, the agent reads the current list and checks Direct's limits, such as at most
+1,000 excluded sites and at most 25 blocked IP addresses.
+
+In chat, an action that takes entries out of a list always waits for a person's approval, even
+in "Auto", with "Allow in this chat" or when the tool is set to "Always Allow". The card shows
+what is removed and how many entries there were and will be. See
+[Chats](/chat/#removing-entries-from-lists).
+
+### Audience interests
+
+The agent takes targeting interests only from Direct's dictionary: it looks them up with "Find
+audience interests" by their Russian or English name. If Direct has no such interest, the agent
+says so and doesn't suggest it. "Create retargeting list" and "Update retargeting list" with an
+interest missing from the dictionary don't run: the agent gets an error before any approval
+card.
 
 ## Guardrails
 

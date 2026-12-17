@@ -1,0 +1,219 @@
+---
+title: What's new
+description: Notable changes to Palitra by month, newest first.
+editions: [saas, byoc]
+sources:
+  - deploy/environments/production/values.yaml
+  - palitra-frontend/components/profile/about-system-section.en.messages.json
+  - palitra-frontend/components/profile/about-system-section.tsx
+  - palitra-frontend/components/layout/AppSidebar.tsx
+  - palitra-frontend/components/layout/app-sidebar.en.messages.json
+  - palitra-frontend/components/release-notes/release-notes-page.tsx
+  - palitra-frontend/components/release-notes/release-notes-page.en.messages.json
+  - palitra-frontend/components/chat/composer/ImageVisionHint.tsx
+  - palitra-frontend/components/chat/chat-composer.en.messages.json
+  - palitra-frontend/components/chat/ModelSelector.tsx
+  - palitra-backend/src/modules/chat/infrastructure/runtime_tools/generate_image.py
+  - palitra-frontend/components/connector-setup/steps/select-account-step.tsx
+  - palitra-frontend/components/connector-setup/steps/select-account-step.en.messages.json
+  - palitra-backend/src/connectors/yandex/yandex_direct/extractor.py
+  - palitra-frontend/components/billing/invoice-request-button.en.messages.json
+  - palitra-frontend/components/billing/invoice-request-dialog.en.messages.json
+  - palitra-frontend/components/billing/status-banner.en.messages.json
+  - palitra-frontend/components/artifacts/workspace/artifact-workspace.en.messages.json
+  - palitra-desktop/src/main/browser/actions.ts
+  - palitra-frontend/components/chat/composer/ApprovalModeSelector.tsx
+  - palitra-frontend/components/chat/incognito-icon.tsx
+  - palitra-frontend/components/chat/sources/SourceLink.tsx
+  - palitra-frontend/components/action-logs/action-log-card.en.messages.json
+  - palitra-backend/src/connectors/adjust/adjust/manifest.yaml
+  - palitra-backend/src/connectors/yandex/yandex_appmetrica/manifest.yaml
+  - palitra-frontend/components/billing/promo-code-form.en.messages.json
+  - palitra-frontend/components/chat/chat-actions-menu.en.messages.json
+  - palitra-frontend/components/chat/message-feedback.en.messages.json
+  - palitra-frontend/components/event-mapping/event-mapping-editor.en.messages.json
+  - palitra-backend/src/connectors/calltouch/calltouch/manifest.yaml
+  - palitra-backend/src/connectors/uis/uis/manifest.yaml
+  - palitra-backend/src/connectors/appsflyer/appsflyer/manifest.yaml
+  - palitra-backend/src/connectors/yandex_wordstat/yandex_wordstat/manifest.yaml
+  - palitra-frontend/components/chat/composer/attachments.ts
+  - palitra-frontend/components/chat/annotations/AnnotationChip.tsx
+  - palitra-frontend/components/chat/background/BackgroundIndicator.tsx
+  - palitra-frontend/components/profile/browser-notifications-section.tsx
+  - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
+  - palitra-frontend/components/org-settings/ai-config-dialog.en.messages.json
+  - palitra-frontend/app/[locale]/(auth)/oauth/consent/page.tsx
+  - palitra-frontend/components/workflows/recent-runs-table.en.messages.json
+  - palitra-frontend/components/notifications/compact-approval-card.en.messages.json
+  - palitra-frontend/components/org-settings/sso/sso-card.en.messages.json
+  - palitra-frontend/components/onboarding/connect-dialog.en.messages.json
+  - palitra-frontend/components/jobs/clear-finished-jobs-dialog.en.messages.json
+  - palitra-frontend/components/media-plans/connector-select.en.messages.json
+  - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
+  - palitra-backend/src/connectors/yandex/yandex_metrika/manifest.yaml
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/search_audience_interests.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
+  - palitra-backend/src/modules/chat/domain/archive_limits.py
+  - palitra-frontend/components/chat/chat-archive.en.messages.json
+  - palitra-frontend/components/scheduling/scheduled-task-dialog.en.messages.json
+  - palitra-frontend/components/scheduling/allowed-actions-field.en.messages.json
+  - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
+---
+
+Notable changes to Palitra by month, newest first. The month matches the start of the version
+number: version `2026.12.3` belongs to 2026.12. Version numbers started in August 2026; the earlier months
+tell how Palitra was built.
+
+In Palitra, open these notes with "What's new" in the user menu at the bottom of the sidebar, or
+in your profile under "About this system". The month of your version is marked "Your version".
+
+If Palitra runs on your company's servers, changes reach you when your installation is updated,
+so some of the latest ones may not be available yet.
+
+## 2026.12
+
+- **A batch of ads with one approval.** The agent creates or changes many Yandex Direct ads in
+  one action: one card for the whole batch, and the result shows how many ads were written and
+  which were rejected. [Learn more](/connectors/yandex-direct/#many-ads-with-one-approval)
+- **One-off tasks.** A scheduled task can run once at a set time, with actions you allow in
+  advance to run without confirmation. If the task is missed, fails or waits for an action to
+  be approved, you get a notification. [Learn more](/chat/#one-off-task)
+- **ZIP archives in chat.** Attach an archive of banners or documents: Palitra unpacks it and the
+  agent gets every file. [Learn more](/chat/#zip-archives)
+- **Direct lists are no longer overwritten.** The agent changes negative keywords, excluded sites
+  and other lists with add, remove or replace-the-whole-list operations, and in chat a person
+  always approves removing entries from a list. In workflows the operation is chosen in the "Connector
+  Action" step.
+  [Learn more](/connectors/yandex-direct/#lists-of-negative-keywords-excluded-sites-and-callouts)
+- **Audience interests only from Direct.** The agent takes targeting interests from Direct's
+  dictionary and doesn't suggest ones that don't exist.
+- **"Auto" after the time limit.** When the agent continues a turn after the time limit, "Auto"
+  keeps working. When an action still waits for approval, the card says why.
+  [Learn more](/chat/#why-the-agent-asks)
+- **The agent draws pictures.** Ask for a picture in chat: the agent draws it whichever model is
+  picked, taking the project and the conversation into account. You can name a size, such as
+  240×320, and the picture comes out exactly that size. Image models are no longer in the chat's
+  model list. [Learn more](/chat/#model-and-thinking)
+- **A hint about attached images.** When the picked model can't view images, a hint under the
+  attachments names a model that can.
+- **Yandex Direct manager account.** Connect a managed account by its login: at "Which account
+  to connect?" choose "Manager account".
+  [Learn more](/connectors/yandex-direct/#manager-account)
+- **Trial without a card.** The 7-day Scale trial starts by itself when you create the
+  organization. [Learn more](/organization/billing/#subscription-status)
+- **Invoice for a company.** Billing has an "Invoice for a company" button: leave your company
+  details and a manager will prepare the contract and invoice. Paying by invoice is available
+  on the Enterprise plan. [Learn more](/organization/billing/#invoice-for-a-company)
+
+## 2026.11
+
+- **Artifacts.** Pages, dashboards, presentations and documents the agent builds in chat are kept
+  in "Artifacts" with all their versions. You can publish them by link, and a dashboard can refresh
+  its data on a schedule. [Learn more](/artifacts/)
+- **The desktop app.** Palitra installs on macOS and Windows. In the app the agent has its own
+  browser: it opens sites in the chat's side pane and asks before important actions.
+  [Learn more](/getting-started/desktop-app/#the-agents-browser)
+- **Approval mode.** At the bottom of the composer pick "Ask" or "Auto". In "Auto" the agent makes
+  the changes you asked for on its own and always asks before deleting. An approved action can be
+  allowed for the whole chat. [Learn more](/chat/#approval-mode)
+- **Incognito chat.** Only its author sees such a chat until they make it visible to the project.
+  [Learn more](/chat/#incognito-chat)
+- **Answers with source links.** The agent checks the claims in an answer against the data and
+  pages it relied on. Source links appear next to each claim, and anything unconfirmed is marked
+  with a warning.
+- **External changes in the log.** The action log shows changes made directly in Yandex.Direct and
+  VK Ads accounts, not through Palitra. [Learn more](/action-log/#external-changes)
+- **Adjust and AppMetrica connectors.** Mobile app data can now come from
+  [Adjust](/connectors/adjust/) and [AppMetrica](/connectors/yandex-appmetrica/).
+- **Promo codes.** Enter a first-month discount promo code in billing or when you first sign in.
+  [Learn more](/organization/billing/#promo-code-with-a-first-month-discount)
+
+## 2026.10
+
+- **Skills from chat.** Ask the agent to create, improve or copy a skill, and it writes one from
+  the conversation. [Learn more](/skills/#create-or-change-a-skill-through-chat)
+- **Chat actions.** The chat's "⋮" menu can mark it read or unread and move it to another project.
+  [Learn more](/chat/#chat-actions)
+- **Rate answers.** Mark the agent's answer "Good response" or "Bad response" and say what went
+  wrong. [Learn more](/chat/#working-with-messages)
+- **New event mapping.** The mapping editor can transform fields, set conditions and preview the
+  result on the source's data before you save. [Learn more](/data/events/#event-mapping)
+- **New connectors.** Calls from [CallTouch](/connectors/calltouch/) and [UIS](/connectors/uis/),
+  mobile app data from [AppsFlyer](/connectors/appsflyer/) and search volumes from
+  [Yandex Wordstat](/connectors/yandex-wordstat/).
+
+## 2026.09
+
+- **Files in chat.** Drag files into the composer or paste a picture from the clipboard.
+  [Learn more](/chat/#attach-files)
+- **See what the agent is doing.** While the agent answers, the chat shows what it is doing now
+  and which steps it has taken. [Learn more](/chat/#how-the-agent-works-on-an-answer)
+- **Follow up on part of an answer.** Select text in an answer to add it to your next message or
+  to explore it in a side branch without cluttering the main chat.
+  [Learn more](/chat/#follow-up-on-part-of-an-answer)
+- **Background work.** The agent runs long operations in the background: it waits for a
+  condition, carries out an action or hands a task to a background agent while you keep talking.
+  [Learn more](/chat/#background-work)
+- **Browser notifications.** Palitra notifications can reach you in the browser: turn them on in
+  your profile.
+- **VK Ads connector.** VK Ads connects through OAuth or through your own API client.
+  [Learn more](/connectors/vk-ads/)
+- **Custom models and the utility model.** In "AI model keys" you can add a model with an
+  OpenAI-compatible API and pick the utility model.
+  [Learn more](/organization/billing/#ai-model-keys)
+
+## 2026.08
+
+- **Launch.** Palitra started running for customers, and every version now has a number.
+- **Access from AI assistants.** An external AI assistant can connect to Palitra over MCP. It gets
+  access to the organization only after you approve it.
+- **The site tag snippet.** Palitra fills in your installation's addresses in the tag snippet.
+  [Learn more](/data/pixel/#install-the-tag-on-your-site)
+
+## 2026.07
+
+- **Workflows.** Chains of steps that start on a schedule, an event or a webhook, with approvals
+  and run history. [Learn more](/workflows/)
+- **Telegram and Slack notifications.** Link a messenger and choose which project events to hear
+  about. [Learn more](/project-settings/notifications/)
+- **Shared chats.** A project chat shows which member wrote each message.
+- **Subscription and billing.** Plans, add-ons, invoices and a trial on the Scale plan. AI spending
+  is paid with credits. [Learn more](/organization/billing/)
+
+## 2026.06
+
+- **Chat with the agent.** The agent answers as it works, reads the project's data and asks for
+  approval before changing your ad accounts. [Learn more](/chat/)
+- **Scheduled chats.** The agent can run a task regularly, for example every morning.
+  [Learn more](/chat/#scheduled-chats)
+- **Skills.** Instructions and files for recurring tasks that the agent picks up on its own.
+  [Learn more](/skills/)
+- **Media plans.** A monthly budget plan by channel that the agent works from.
+  [Learn more](/media-plans/)
+- **Action log.** Every change the agent makes in your ad accounts, with its outcome.
+  [Learn more](/action-log/)
+- **Attribution settings.** The attribution window and the default model and conversion event.
+  [Learn more](/data/attribution/)
+
+## 2026.05
+
+- **Yandex.Direct and Yandex.Metrika connectors.** A wizard takes you from authorization to a
+  connection check. [Learn more](/connectors/overview/)
+- **Jobs.** Syncs and uploads appear under "Jobs", and a failed one can be retried.
+  [Learn more](/jobs/)
+- **Project data.** The [data overview](/data/overview/), the [event registry](/data/events/) and
+  the [data explorer](/data/explorer/).
+- **CSV upload.** Upload your own data from a file that follows a template.
+  [Learn more](/data/uploads/)
+- **Palitra tag and webhooks.** Events from your site and other systems reach Palitra through the
+  [tag](/data/pixel/) and [webhooks](/data/webhooks/).
+
+## 2026.04
+
+- **Sign-up and sign-in.** An account with email verification and password recovery.
+- **Organizations and projects.** Settings, members, invitations and roles.
+  [Learn more](/organization/members/)
+- **Single sign-on.** Sign in through SAML 2.0 or OIDC. [Learn more](/organization/sso/)
+- **First steps.** A setup wizard takes you from creating an organization to a ready project.
+  [Learn more](/getting-started/first-steps/)

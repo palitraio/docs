@@ -71,8 +71,9 @@ You can add a card ahead of time with "Add card". It is never charged automatica
 you add it, and not when the trial ends. To verify it, a 1 RUB hold is placed on the card and
 released right away. You pay only once you choose a plan yourself.
 
-If your domain has already had a trial, the step shows "Your e-mail domain has already had a
-trial. Choose a plan or enter a promo code." Click "Choose a plan" or "Set up later".
+If a trial is not available for your e-mail (for example, an organization with the same
+e-mail domain has had one), the step shows "A trial is not available for your e-mail. Choose a
+plan or enter a promo code." Click "Choose a plan" or "Set up later".
 
 The "Invoice for a company" button is for paying by invoice on the Enterprise plan, see
 [Billing](/organization/billing/#invoice-for-a-company).

@@ -16,6 +16,9 @@ sources:
   - palitra-backend/src/core/config.py
   - palitra-tag/src/command.ts
   - palitra-tag/src/identity.ts
+  - palitra-tag/src/cookies.ts
+  - palitra-tag/src/visitor.ts
+  - palitra-tag/src/session.ts
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -134,13 +137,22 @@ The "What the tag collects" block lists the data the tag sends to Palitra:
 | Field            | What it is                                                                                                                                 |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | "Page"           | The page URL and referrer, with every event.                                                                                               |
-| "Traffic source" | The Palitra Linker, UTM parameters or the referring site. Kept in `sessionStorage` until the tab is closed.                                |
+| "Traffic source" | The Palitra Linker, UTM parameters or the referring site. Kept in the `_plt_ses_…` session cookie, shared by the site's subdomains.        |
 | "Events"         | `page_view` automatically, including in-app navigation in an SPA, plus your events sent with `event`.                                      |
 | `user_id`        | The user ID from your system, after an `identify` call. Kept in `localStorage`.                                                            |
 | `linked_ids`     | Analytics system IDs: read from their cookies or `localStorage` (for connected connectors) and passed with `link`. Kept in `localStorage`. |
 
-The tag sets no cookies. It keeps its data in the site's `localStorage` and `sessionStorage` and
-reads analytics IDs from existing cookies.
+The tag sets two cookies of its own on the site's main domain (`example.com` for `www.example.com`),
+so the subdomains of one site share them. The name ends in eight characters that depend on the
+project token:
+
+- `_plt_id_…`: a random visitor ID, kept for a year and renewed with every event;
+- `_plt_ses_…`: the session and its traffic source, kept for 30 minutes after the last event. An
+  arrival from another ad campaign starts a new session.
+
+Safari keeps cookies set by a script for at most 7 days, and for 24 hours after an ad click. The tag keeps the user ID and IDs from
+`link` in `localStorage` and reads analytics IDs from their own cookies. Add `_plt_id_…` and
+`_plt_ses_…` to your site's cookie notice.
 
 The Palitra Linker is a parameter in ad links. How a connector adds it is described under
 "Auto-tagging" in the [Yandex Direct](/connectors/yandex-direct/) article.

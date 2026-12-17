@@ -54,6 +54,7 @@ sources:
   - palitra-frontend/components/connector-setup/steps/select-account-step.en.messages.json
   - palitra-frontend/components/connector-setup/steps/connector-settings-step.en.messages.json
   - palitra-frontend/components/connector-setup/steps/tool-permissions-step.en.messages.json
+  - palitra-backend/src/modules/chat/application/services/auto_approval_service.py
   - palitra-frontend/components/connector-setup/steps/guardrails-step.tsx
   - palitra-frontend/components/connector-setup/steps/guardrails-step.en.messages.json
   - palitra-frontend/components/connector-setup/steps/auto-tagging-step.en.messages.json
@@ -68,6 +69,7 @@ sources:
   - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_metrika/manifest.yaml
+  - palitra-backend/src/connectors/google/google_analytics/manifest.yaml
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -112,7 +114,8 @@ on every plan: on a plan without them, the card shows a plan badge and "Connect"
 How to connect specific services is covered in separate articles:
 
 - advertising — [Yandex Direct](/connectors/yandex-direct/), [VK Ads](/connectors/vk-ads/);
-- analytics — [Yandex Metrika](/connectors/yandex-metrika/);
+- analytics — [Yandex Metrika](/connectors/yandex-metrika/),
+  [Google Analytics 4](/connectors/google-analytics/) (preview);
 - mobile trackers — [AppMetrica](/connectors/yandex-appmetrica/),
   [AppsFlyer](/connectors/appsflyer/), [Adjust](/connectors/adjust/);
 - call tracking — [CallTouch](/connectors/calltouch/), [UIS](/connectors/uis/);
@@ -194,6 +197,10 @@ This step lists the agent's tools for the service. For each one, choose:
 - "Always Allow" — the agent acts on its own;
 - "Needs Approval" — the agent asks you first;
 - "Blocked" — the agent can't take the action.
+
+One exception to "Always Allow": in chat, an action that takes entries out of a Yandex Direct
+list, such as negative keywords or excluded sites, still waits for approval. See
+[Yandex Direct](/connectors/yandex-direct/#lists-of-negative-keywords-excluded-sites-and-callouts).
 
 By default, reading is usually always allowed and changes need approval. How to approve the
 agent's actions is covered in [Getting started as a manager](/getting-started/manager/).

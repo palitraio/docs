@@ -54,6 +54,7 @@ sources:
   - palitra-frontend/components/connector-setup/steps/select-account-step.ru.messages.json
   - palitra-frontend/components/connector-setup/steps/connector-settings-step.ru.messages.json
   - palitra-frontend/components/connector-setup/steps/tool-permissions-step.ru.messages.json
+  - palitra-backend/src/modules/chat/application/services/auto_approval_service.py
   - palitra-frontend/components/connector-setup/steps/guardrails-step.tsx
   - palitra-frontend/components/connector-setup/steps/guardrails-step.ru.messages.json
   - palitra-frontend/components/connector-setup/steps/auto-tagging-step.ru.messages.json
@@ -68,6 +69,7 @@ sources:
   - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_metrika/manifest.yaml
+  - palitra-backend/src/connectors/google/google_analytics/manifest.yaml
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -113,7 +115,8 @@ import Screenshot from "@/components/Screenshot.astro";
 Как подключить конкретные сервисы, описано в отдельных статьях:
 
 - реклама — [Яндекс Директ](/connectors/yandex-direct/), [VK Реклама](/connectors/vk-ads/);
-- аналитика — [Яндекс Метрика](/connectors/yandex-metrika/);
+- аналитика — [Яндекс Метрика](/connectors/yandex-metrika/),
+  [Google Analytics 4](/connectors/google-analytics/) (предварительный доступ);
 - мобильные трекеры — [AppMetrica](/connectors/yandex-appmetrica/),
   [AppsFlyer](/connectors/appsflyer/), [Adjust](/connectors/adjust/);
 - коллтрекинг — [CallTouch](/connectors/calltouch/), [UIS](/connectors/uis/);
@@ -198,6 +201,10 @@ import Screenshot from "@/components/Screenshot.astro";
 - «Всегда разрешать» — агент выполняет действие сам;
 - «Требует подтверждения» — агент спросит вас перед выполнением;
 - «Заблокировано» — агент не может выполнить действие.
+
+Исключение для «Всегда разрешать»: в чате действие, которое убирает элементы из списка
+Яндекс Директа, например минус-фразы или площадки, всё равно ждёт подтверждения. Подробнее — в
+статье [Яндекс Директ](/connectors/yandex-direct/#списки-минус-фраз-площадок-и-уточнений).
 
 По умолчанию чтение обычно разрешено всегда, а изменения требуют подтверждения. Как
 подтверждать действия агента, описано в статье

@@ -36,6 +36,16 @@ jobs:
       - name: Build the RU site
         run: ./scripts/build-ru.sh
 
+      # The RU installation's backend polls docs.ru.palitra.io/release-notes.json, so a docs
+      # merge reaches its "What's new" page without a backend image build. The version string
+      # is the one release.yml tags the same commit with.
+      - name: Build release-notes.json
+        run: |
+          set -euo pipefail
+          RELEASE_NOTES_VERSION="docs-$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}" \
+            node scripts/build-release-notes.mjs
+          test -s dist/release-notes.json
+
       # cloud.ru Object Storage, the palitra-ru bucket under docs/. cloud.ru resolves buckets by
       # path only, so the CLI is told not to put the bucket in the host name.
       #
