@@ -54,6 +54,7 @@ sources:
   - palitra-frontend/components/connector-setup/steps/select-account-step.en.messages.json
   - palitra-frontend/components/connector-setup/steps/connector-settings-step.en.messages.json
   - palitra-frontend/components/connector-setup/steps/tool-permissions-step.en.messages.json
+  - palitra-backend/src/modules/chat/application/services/auto_approval_service.py
   - palitra-frontend/components/connector-setup/steps/guardrails-step.tsx
   - palitra-frontend/components/connector-setup/steps/guardrails-step.en.messages.json
   - palitra-frontend/components/connector-setup/steps/auto-tagging-step.en.messages.json
@@ -196,6 +197,10 @@ This step lists the agent's tools for the service. For each one, choose:
 - "Always Allow" — the agent acts on its own;
 - "Needs Approval" — the agent asks you first;
 - "Blocked" — the agent can't take the action.
+
+One exception to "Always Allow": in chat, an action that takes entries out of a Yandex Direct
+list, such as negative keywords or excluded sites, still waits for approval. See
+[Yandex Direct](/connectors/yandex-direct/#lists-of-negative-keywords-excluded-sites-and-callouts).
 
 By default, reading is usually always allowed and changes need approval. How to approve the
 agent's actions is covered in [Getting started as a manager](/getting-started/manager/).

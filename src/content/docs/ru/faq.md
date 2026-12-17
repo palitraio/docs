@@ -14,6 +14,7 @@ sources:
   - palitra-frontend/components/layout/app-sidebar.ru.messages.json
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/settings/project-settings.ru.messages.json
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
+  - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
   - palitra-frontend/app/[locale]/(app)/chat/page.tsx
   - palitra-frontend/app/[locale]/(app)/chat/[chatId]/page.tsx
 ---
@@ -34,7 +35,9 @@ sources:
 По умолчанию нет. Изменения в Яндекс Директе требуют вашего подтверждения, а удаление выключено в
 ограничениях коннектора. Если вы можете одобрять действия, в меню «Режим подтверждения» в поле ввода
 чата можно выбрать «Авто». Тогда агент сам выполняет изменения, которые соответствуют вашим
-просьбам, но про удаления всё равно спрашивает. Подробнее — в статье [Менеджеру
+просьбам, но про удаления, в том числе про удаление элементов из списков, всё равно спрашивает.
+Минус-фразы и площадки агент добавляет к текущему списку и не перезаписывает его, пока вы прямо
+не попросите заменить список целиком. Подробнее — в статье [Менеджеру
 проекта](/getting-started/manager/).
 
 ## Как пригласить человека, который уже работает в другой организации?

@@ -11,6 +11,7 @@ sources:
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/settings/layout.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/settings/project-settings.en.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/list-removal-tools.ts
   - palitra-frontend/components/chat/use-can-decide-tool-call.ts
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/browser.py
   - palitra-backend/src/modules/chat/infrastructure/langgraph/browser_guard.py
@@ -75,11 +76,14 @@ Some actions have two more buttons:
 - "Always allow" — stop asking in the whole project, including background tasks. You can revoke
   this in the connector settings.
 
+Removing entries from lists, such as negative keywords or excluded sites in Yandex Direct, is
+still asked about every time, even when the action is allowed.
+
 If you can approve actions, you can choose the "Approval mode" in the input box:
 
 - "Ask" — the agent asks before each change in your accounts;
 - "Auto" — the agent carries out changes that match your requests on its own. It always asks
-  about deletions.
+  about deletions, including removing entries from lists.
 
 Browser actions in the
 [desktop app](/getting-started/desktop-app/#approving-browser-actions) work differently. The

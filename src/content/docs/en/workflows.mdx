@@ -45,6 +45,11 @@ sources:
   - palitra-frontend/components/workflow-editor/config-forms/NotificationForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/ConnectorActionForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
+  - palitra-frontend/components/workflow-editor/config-forms/schema-fields/ListOpField.tsx
+  - palitra-frontend/components/workflow-editor/config-forms/schema-fields/SchemaField.tsx
+  - palitra-frontend/components/workflow-editor/use-legacy-list-op-nodes.ts
+  - palitra-frontend/lib/workflow/list-ops.ts
+  - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
   - palitra-frontend/components/workflow-editor/logs-panel/LogsPanel.tsx
   - palitra-frontend/components/workflow-editor/logs-panel/logs-panel.en.messages.json
   - palitra-frontend/components/workflow-editor/logs-panel/logs-node-list.en.messages.json
@@ -349,6 +354,26 @@ ad account. In "Mode" choose:
 
 An "Approval" step before live actions lets a person check them before they run.
 
+### Lists in Yandex Direct actions
+
+Direct's list settings (negative keywords, excluded sites and IP addresses, regions, negative
+keyword sets, Metrika counters, priority goals, callouts) are set together with an operation.
+Under "What to do with the list" choose:
+
+- "Add", the default: the values go after the current list;
+- "Remove": only these values are taken out of the list;
+- "Replace the whole list": "The current list will be deleted and replaced with these values."
+  With no values: "The current list will be cleared completely."
+
+If "Add" or "Remove" has no values, you'll see "The list is empty, so this setting will not
+change."
+
+Such a list used to replace the current one entirely. A step saved in the old format is marked
+"Old format: choose an operation", also when the list was typed in "Expression" mode as JSON.
+The values stay as they are until you choose an operation, and "Expression" is unavailable for
+the field until then. While the workflow has such a step and the step is enabled, you can't
+save, run or test it: Palitra shows a message and highlights the step.
+
 ## Save a workflow
 
 Click "Save". The button is active only when there are unsaved changes and the workflow has a
@@ -372,6 +397,8 @@ offending step or connection is highlighted on the canvas. Common messages:
   "Schedule" node and pick a frequency or fix the expression.
 - Messages about "Another Workflow" and sub-workflows, such as "This would create a sub-workflow
   cycle — a workflow can't call itself directly or indirectly."
+- "Choose an operation for the old list": open the highlighted "Connector Action" step and choose
+  "Add", "Remove" or "Replace the whole list"; see [above](#lists-in-yandex-direct-actions).
 
 If the message is the general "Couldn't save workflow", check the expressions in the steps'
 parameters and that the webhook path is unique.
