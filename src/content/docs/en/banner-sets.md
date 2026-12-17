@@ -83,8 +83,8 @@ another size in the list above the banner. The size you look at is in the addres
 in `#300x250` opens that size.
 
 Under the banner there is a comment field. Write what to fix in this size and press "Send": the
-comment goes to the agent as a chat message that names the size, for example "Banner 160×600:
-the logo is cut off". If the set is open next to its chat, the message goes there; otherwise it
+comment goes to the agent as a chat message that names the set and the size, for example "Banner
+160×600 in set "Spring sale": the logo is cut off". If the set is open next to its chat, the message goes there; otherwise it
 goes to the chat the set was made in. The field is shown to project managers and viewers when
 that chat still exists.
 
