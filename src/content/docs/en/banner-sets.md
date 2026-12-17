@@ -24,6 +24,8 @@ sources:
   - palitra-backend/src/modules/chat/infrastructure/langgraph/artifact_files_backend.py
   - palitra-frontend/components/artifacts/list/artifact-list.en.messages.json
   - palitra-frontend/components/artifacts/panel/artifact-panel.en.messages.json
+  - palitra-frontend/components/artifacts/panel/BannerCommentBox.tsx
+  - palitra-frontend/components/artifacts/panel/banner-comment-box.en.messages.json
 ---
 
 A banner set is one creative in every ad size you need. The agent builds it in [chat](/chat/)
@@ -74,6 +76,18 @@ The image model draws the background with no text: one background per group of s
 proportions, and each size is cut from it. Palitra puts the text on itself, so it is the same
 and free of typos in every size. Narrow strips such as 728×90 and 320×50 carry no subline.
 
+## Review a set
+
+The set shows one banner at a time, scaled down to fit the screen so you see all of it. Pick
+another size in the list above the banner. The size you look at is in the address: a link ending
+in `#300x250` opens that size.
+
+Under the banner there is a comment field. Write what to fix in this size and press "Send": the
+comment goes to the agent as a chat message that names the size, for example "Banner 160×600:
+the logo is cut off". If the set is open next to its chat, the message goes there; otherwise it
+goes to the chat the set was made in. The field is shown to project managers and viewers when
+that chat still exists.
+
 Drawing a background spends the organization's AI budget and is attributed to the person who
 asked the agent.
 
@@ -87,8 +101,8 @@ Tell the agent what to change. It can:
   when the description or the colors change;
 - add or remove sizes. Only the added ones are built.
 
-Every change is saved as a new version of the set. You can bring an older version back on the
-"Versions" tab, as with any artifact.
+Every change is saved as a new version of the set. An older version can't be brought back: ask
+the agent to redo the banners instead.
 
 ## Upload banners to an ad account
 
@@ -97,7 +111,12 @@ Ask the agent to upload the finished banners. It sends the files with the connec
 [VK Ads](/connectors/vk-ads/). Uploading follows the connector's permission settings, like any
 other [action in an ad account](/chat/#approve-an-agent-action).
 
-A banner set is a working asset, not a page for visitors: it can't be published.
+## Share a set
+
+A banner set can be [published](/artifacts/) like any artifact, to show it to colleagues or a
+client by link. The published page has the same size list, without the comment field. A
+publication shows the version it was made from: after the agent redoes banners, publish the set
+again to update the link.
 
 ## Who can
 
