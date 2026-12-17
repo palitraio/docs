@@ -20,7 +20,7 @@ sources:
   - palitra-frontend/components/billing/invoice-request-button.en.messages.json
   - palitra-frontend/components/billing/invoice-request-dialog.en.messages.json
   - palitra-frontend/components/billing/status-banner.en.messages.json
-  - palitra-frontend/components/artifacts/artifact-sheet.en.messages.json
+  - palitra-frontend/components/artifacts/workspace/artifact-workspace.en.messages.json
   - palitra-desktop/src/main/browser/actions.ts
   - palitra-frontend/components/chat/composer/ApprovalModeSelector.tsx
   - palitra-frontend/components/chat/incognito-icon.tsx

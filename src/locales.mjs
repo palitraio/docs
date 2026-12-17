@@ -77,6 +77,7 @@ export const SIDEBAR = [
   "chat",
   "workflows",
   "artifacts",
+  "banner-sets",
   {
     labelKey: "connectors",
     items: [
