@@ -357,22 +357,23 @@ An "Approval" step before live actions lets a person check them before they run.
 ### Lists in Yandex Direct actions
 
 Direct's list settings (negative keywords, excluded sites and IP addresses, regions, negative
-keyword sets, Metrika counters, priority goals, callouts) are set together with an operation.
-Under "What to do with the list" choose:
+keyword sets, Metrika counters, priority goals, callouts) are set together with an operation. A
+workflow can only add values to the current list: under "What to do with the list" only "Add" is
+available. "Remove" and "Replace the whole list" are disabled: "A workflow can't remove entries
+or replace the whole list: a person confirms removals in chat." To take values out of a list, use
+the [chat](/chat/), where the agent shows what is removed and asks for confirmation.
 
-- "Add", the default: the values go after the current list;
-- "Remove": only these values are taken out of the list;
-- "Replace the whole list": "The current list will be deleted and replaced with these values."
-  With no values: "The current list will be cleared completely."
+If there are no values, you'll see "The list is empty, so this setting will not change."
 
-If "Add" or "Remove" has no values, you'll see "The list is empty, so this setting will not
-change."
+If a step still removes values or replaces the list (say, it was created through the API), it is
+marked "This node will be refused when it runs". Switch it to "Add"; until you do, the workflow
+can't be saved.
 
 Such a list used to replace the current one entirely. A step saved in the old format is marked
-"Old format: choose an operation", also when the list was typed in "Expression" mode as JSON.
-The values stay as they are until you choose an operation, and "Expression" is unavailable for
-the field until then. While the workflow has such a step and the step is enabled, you can't
-save, run or test it: Palitra shows a message and highlights the step.
+"Old format: switch to Add", also when the list was typed in "Expression" mode as JSON. The
+values stay as they are until you choose "Add", and "Expression" is unavailable for the field
+until then. While the workflow has such a step and the step is enabled, you can't save, run or
+test it: Palitra shows a message and highlights the step.
 
 ## Save a workflow
 
@@ -397,8 +398,8 @@ offending step or connection is highlighted on the canvas. Common messages:
   "Schedule" node and pick a frequency or fix the expression.
 - Messages about "Another Workflow" and sub-workflows, such as "This would create a sub-workflow
   cycle — a workflow can't call itself directly or indirectly."
-- "Choose an operation for the old list": open the highlighted "Connector Action" step and choose
-  "Add", "Remove" or "Replace the whole list"; see [above](#lists-in-yandex-direct-actions).
+- "Switch the old list to Add" and "A workflow can only add to a list": open the highlighted
+  "Connector Action" step and choose "Add"; see [above](#lists-in-yandex-direct-actions).
 
 If the message is the general "Couldn't save workflow", check the expressions in the steps'
 parameters and that the webhook path is unique.

@@ -127,7 +127,8 @@ on in the guardrails. Deletion is off by default.
 
 To create or change many ads at once (say, upload 20 banners into every ad group of 100
 campaigns), the agent uses "Create ads in bulk" and "Update ads in bulk". That's one action and
-one approval for the whole batch, up to 10,000 ads:
+one approval for the whole batch, up to 3,000 ads. The agent splits a bigger batch into
+several actions:
 
 - each creative is created in every listed ad group;
 - an identical image is uploaded to Direct only once;

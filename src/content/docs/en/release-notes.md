@@ -77,14 +77,13 @@ so some of the latest ones may not be available yet.
   one action: one card for the whole batch, and the result shows how many ads were written and
   which were rejected. [Learn more](/connectors/yandex-direct/#many-ads-with-one-approval)
 - **One-off tasks.** A scheduled task can run once at a set time, with actions you allow in
-  advance to run without confirmation. If the task is missed or fails to start, you get a
-  notification. [Learn more](/chat/#one-off-task)
+  advance to run without confirmation. If the task is missed, fails or waits for an action to
+  be approved, you get a notification. [Learn more](/chat/#one-off-task)
 - **ZIP archives in chat.** Attach an archive of banners or documents: Palitra unpacks it and the
   agent gets every file. [Learn more](/chat/#zip-archives)
 - **Direct lists are no longer overwritten.** The agent changes negative keywords, excluded sites
   and other lists with add, remove or replace-the-whole-list operations, and in chat a person
-  always approves removing entries from a list. In workflows the operation is chosen in the "Connector
-  Action" step.
+  always approves removing entries from a list. A workflow can only add values to these lists.
   [Learn more](/connectors/yandex-direct/#lists-of-negative-keywords-excluded-sites-and-callouts)
 - **Audience interests only from Direct.** The agent takes targeting interests from Direct's
   dictionary and doesn't suggest ones that don't exist.
