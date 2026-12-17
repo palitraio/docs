@@ -35,7 +35,9 @@ from your description: it draws a background or takes a picture you attached, an
 on top. The set is kept in the project as an [artifact](/artifacts/) of type "Banner set", with
 all its versions, like any artifact.
 
-The agent makes banner sets only in Palitra chat.
+A set can also be made from an external AI client connected to Palitra over MCP, such as Claude:
+the banner set tools come with access to artifacts. Your own logo and background picture can be
+given only in Palitra chat; from an external client the background is drawn from the brief.
 
 ## Create a set
 
