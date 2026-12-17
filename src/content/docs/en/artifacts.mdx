@@ -17,13 +17,12 @@ sources:
   - palitra-frontend/components/artifacts/workspace/ArtifactWorkspace.tsx
   - palitra-frontend/components/artifacts/workspace/ArtifactCanvas.tsx
   - palitra-frontend/components/artifacts/workspace/CanvasHeader.tsx
-  - palitra-frontend/components/artifacts/workspace/VersionPicker.tsx
   - palitra-frontend/components/artifacts/workspace/ArtifactChatColumn.tsx
   - palitra-frontend/components/artifacts/workspace/use-artifact-live-sync.ts
-  - palitra-frontend/components/artifacts/workspace/use-settings-open.ts
   - palitra-frontend/components/artifacts/workspace/artifact-workspace.en.messages.json
   - palitra-frontend/components/artifacts/workspace/settings/ArtifactSettingsPanel.tsx
   - palitra-frontend/components/artifacts/workspace/settings/PublicationSection.tsx
+  - palitra-frontend/components/artifacts/workspace/settings/use-publish-form.ts
   - palitra-frontend/components/artifacts/workspace/settings/artifact-settings.en.messages.json
   - palitra-frontend/components/artifacts/artifact-frame.en.messages.json
   - palitra-frontend/components/artifacts/panel/PublicationBadge.tsx
@@ -112,22 +111,23 @@ many artifacts, the bottom of the list has a "Load more" button.
 ## Open an artifact
 
 Click an artifact's row, or the "Open" button on its card in a chat. The artifact opens on its
-own page, in three columns:
+own page:
 
 - on the left, a narrow chat with the agent: "Chat";
-- in the middle, the artifact itself, with a header above it;
-- on the right, the settings panel, which you open with "Settings" in the header.
+- on the right, the artifact itself, with a header above it.
+
+"Settings" in the header opens the settings in a panel over the artifact.
 
 The header has a back arrow ("Back": it returns to the previous page, or to "Back to
-artifacts"), the artifact's name with the "Rename" pencil, its type and publication status, the
-version picker and the "Actions" menu (three dots). The page's address is a normal link: copy it
+artifacts"), the artifact's name with the "Rename" pencil, its type and publication status and
+the "Actions" menu (three dots). The page's address is a normal link: copy it
 from the browser's address bar and send it to a colleague, and the same artifact opens for them,
 provided they are in the project.
 
 If the preview fails to load, you see "Preview unavailable": click "Try again".
 
-On a narrow screen the chat and the settings do not fit beside the artifact. The chat opens from
-the "Chat" button and the settings from "Settings", each over the artifact. A dot on "Chat" means
+On a narrow screen the chat does not fit beside the artifact: it opens from the "Chat" button, over
+the artifact. A dot on "Chat" means
 the chat needs you: an agent action waits for approval or the connection was lost.
 
 Documents and presentations can be printed: in the "Actions" menu, choose "Print". If the
@@ -161,12 +161,12 @@ publishing, access, domains or form destinations: you do that in the artifact's 
 
 ## Settings
 
-"Settings" in the header opens the panel on the right. It stays open or closed the way you left
-it in this browser; the first time it is closed. It has these sections:
+"Settings" in the header opens the panel on the right, over the artifact; the cross or Esc closes
+it. Each section in it is a card of its own:
 
 - "Publication" — the public link, the published version, the address;
 - "Versions";
-- "Data" — for artifacts with data;
+- "Data" — always for dashboards, for other artifacts once they have project data;
 - "Forms" — for pages with a form.
 
 A section an artifact has nothing for is not shown. Who can change what follows the table above;
@@ -179,16 +179,17 @@ number:
 
 - "Current" — the latest version;
 - "Published" — the version the link serves;
-- "Viewing" — the version shown on the canvas right now;
 - "Render failed" — the version rendered with errors. While you view it, the errors are listed
   below the versions under "Render errors in version …".
 
-To look at an older version, click "View" next to it. To bring it back, click "Restore": Palitra
-saves a copy of it as the new current version, marked "Restored from version …". No history is
-lost. A banner set cannot be restored: ask the agent to redo its banners instead.
+The buttons on a version:
 
-If a version loads anything from other websites, their addresses are listed under "External
-domains".
+- "View" — show this version on the canvas;
+- "Make current" — Palitra saves a copy of the version as the new current one, marked "Restored
+  from version …". No history is lost. A banner set has no such button: ask the agent to redo its
+  banners instead;
+- "Publish" — publish this version (see [below](#publish-an-artifact)). Those who may publish see
+  it on every version but the published one.
 
 ## Rename or duplicate
 
@@ -207,19 +208,19 @@ artifact is either published or not: there is no link for project members only. 
 project, people open the artifact on its page.
 
 1. Open the artifact and click "Settings" in the header.
-2. In "Publication", under "Version", choose which version to publish. The current one is the
-   default.
-3. In "Address", keep "Palitra address" or pick a custom domain. Custom domains are connected in
-   [project settings](/project-settings/domains/); only working domains are listed.
-4. With a custom domain, fill in "Path on the domain", such as `promo`.
-5. Click "Publish".
+2. In "Publication", under "Address", keep "Palitra address" or pick a custom domain. Custom
+   domains are connected in [project settings](/project-settings/domains/); only working domains
+   are listed.
+3. With a custom domain, fill in "Path on the domain", such as `promo`.
+4. In "Versions", click "Publish" on the version you want.
 
 "Publish…" in the "Actions" menu opens the same section.
 
 Publishing limits:
 
 - If the artifact shows project data, Palitra asks you to confirm: "The data will become
-  public". Tick "I understand the data becomes public" and click "Publish publicly".
+  public" in "Publication". Tick "I understand the data becomes public" and click "Publish
+  version …".
 - The number of published artifacts in an organization is limited by the plan. When the limit is
   reached, Palitra tells you so — see [Billing](/organization/billing/).
 
@@ -242,13 +243,15 @@ on. When the agent saves a new version, the link keeps serving the old one, and 
 show "Published version …, current is …". The chat and the canvas always work with the latest
 version.
 
-Click "Publish current version" in "Publication", or "Update publication" in the alert above the
-canvas: the link starts serving the current version with the same address, and Palitra shows
-"The link now serves version …". If this needs the public-data confirmation, "Publication" asks
-for it.
+Click "Update publication" in the alert above the canvas: the link starts serving the current
+version with the same address, and Palitra shows "The link now serves version …". If this needs
+the public-data confirmation, "Publication" asks for it.
 
-To serve a different version, pick it under "Version" and click "Save publication". Any version
-can be published, not only the current one. The same section changes the address and the path.
+To serve a different version, click "Publish" on it in "Versions". Any version can be published,
+not only the current one.
+
+To change the address or the path, edit them in "Publication" and click "Save address": the
+button shows only once the address changes. The published version stays the same.
 
 ## Unpublish
 
@@ -262,7 +265,9 @@ go ahead anyway, click "Unpublish anyway".
 ## Data and refresh
 
 Dashboards show project data. Palitra keeps a snapshot of it and refreshes the snapshot by hand
-or on a schedule. Artifacts with data have a "Data" section in the settings:
+or on a schedule. Every dashboard has a "Data" section in the settings, and so does any other
+artifact with data. A dashboard without data yet says "No project data yet": ask the agent to add
+it. With data, the section shows:
 
 - "Last updated" — when the data last refreshed successfully ("Never" if it hasn't yet);
 - "Stale reason" — if the last refresh failed;
