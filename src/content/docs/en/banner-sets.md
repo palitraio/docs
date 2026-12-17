@@ -24,8 +24,10 @@ sources:
   - palitra-backend/src/modules/chat/infrastructure/langgraph/artifact_files_backend.py
   - palitra-frontend/components/artifacts/list/artifact-list.en.messages.json
   - palitra-frontend/components/artifacts/panel/artifact-panel.en.messages.json
-  - palitra-frontend/components/artifacts/panel/BannerCommentBox.tsx
-  - palitra-frontend/components/artifacts/panel/banner-comment-box.en.messages.json
+  - palitra-frontend/components/artifacts/workspace/ArtifactChatColumn.tsx
+  - palitra-frontend/components/artifacts/workspace/artifact-workspace.en.messages.json
+  - palitra-frontend/components/chat/MessageArtifactChip.tsx
+  - palitra-frontend/components/chat/message-artifact-chip.en.messages.json
 ---
 
 A banner set is one creative in every ad size you need. The agent builds it in [chat](/chat/)
@@ -82,11 +84,16 @@ The set shows one banner at a time, scaled down to fit the screen so you see all
 another size in the list above the banner. The size you look at is in the address: a link ending
 in `#300x250` opens that size.
 
-Under the banner there is a comment field. Write what to fix in this size and press "Send": the
-comment goes to the agent as a chat message that names the set and the size, for example "Banner
-160×600 in set "Spring sale": the logo is cut off". If the set is open next to its chat, the message goes there; otherwise it
-goes to the chat the set was made in. The field is shown to project managers and viewers when
-that chat still exists.
+You review a set on its [artifact page](/artifacts/#open-an-artifact): the set is in the middle
+and the chat with the agent is on the left. There is no separate comment field. Write what to fix
+in the chat, for example "the logo is cut off". The message carries the set, its version and the
+size on screen, shown as a chip such as "Spring sale — set · 160×600", so the agent knows which
+banner you mean without you naming it. Look at another size, and the next message names that
+one.
+
+The chat is the one the set was made in; if it is gone, Palitra starts a new one. Guests see the
+set but not the chat. While banners are being drawn, the page refreshes by itself: each banner
+appears when it is ready, and the agent's changes show as soon as it saves them.
 
 Drawing a background spends the organization's AI budget and is attributed to the person who
 asked the agent.
@@ -114,7 +121,7 @@ other [action in an ad account](/chat/#approve-an-agent-action).
 ## Share a set
 
 A banner set can be [published](/artifacts/) like any artifact, to show it to colleagues or a
-client by link. The published page has the same size list, without the comment field. A
+client by link. The published page has the same size list, without the chat. A
 publication shows the version it was made from: after the agent redoes banners, publish the set
 again to update the link.
 

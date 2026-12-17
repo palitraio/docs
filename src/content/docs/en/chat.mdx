@@ -45,6 +45,10 @@ sources:
   - palitra-frontend/components/chat/message-feedback.en.messages.json
   - palitra-frontend/components/chat/ArtifactCard.tsx
   - palitra-frontend/components/chat/artifact-card.en.messages.json
+  - palitra-frontend/components/chat/MessageArtifactChip.tsx
+  - palitra-frontend/components/chat/message-artifact-chip.en.messages.json
+  - palitra-frontend/components/chat/compact/CompactChat.tsx
+  - palitra-frontend/components/chat/compact/compact-chat.en.messages.json
   - palitra-frontend/components/chat/AddToContextButton.tsx
   - palitra-frontend/components/chat/chart-block.en.messages.json
   - palitra-frontend/components/chat/data-table-block.en.messages.json
@@ -338,7 +342,10 @@ saved you'll see "This chat has no saved permissions.".
 - **Tables.** A long table is shown in part: click "Show all N rows".
 - **Artifacts** — pages, dashboards, presentations, documents and
   [banner sets](/banner-sets/). The chat shows a card marked "Created · version N" or
-  "Updated · version N". "Open" shows the artifact in a panel to the right of the chat. See
+  "Updated · version N". "Open" goes to the artifact's page, where this chat stays on the left
+  and the artifact fills the rest of the screen. A message written there carries the artifact,
+  version and, for a banner set, the size on screen, and is marked with a chip such as "Palitra —
+  set · 160×600". "Open full chat" on that page brings you back here. See
   [Artifacts](/artifacts/) for more.
 - **Files.** The "Files" button in the chat header opens "Files generated in this
   conversation.": you can "View" or "Download" each. A manager can send a suitable file to the

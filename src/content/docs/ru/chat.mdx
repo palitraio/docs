@@ -45,6 +45,10 @@ sources:
   - palitra-frontend/components/chat/message-feedback.ru.messages.json
   - palitra-frontend/components/chat/ArtifactCard.tsx
   - palitra-frontend/components/chat/artifact-card.ru.messages.json
+  - palitra-frontend/components/chat/MessageArtifactChip.tsx
+  - palitra-frontend/components/chat/message-artifact-chip.ru.messages.json
+  - palitra-frontend/components/chat/compact/CompactChat.tsx
+  - palitra-frontend/components/chat/compact/compact-chat.ru.messages.json
   - palitra-frontend/components/chat/AddToContextButton.tsx
   - palitra-frontend/components/chat/chart-block.ru.messages.json
   - palitra-frontend/components/chat/data-table-block.ru.messages.json
@@ -338,7 +342,10 @@ import Screenshot from "@/components/Screenshot.astro";
 - **Таблицы.** Длинная таблица показывается не целиком — нажмите «Показать все строки (N)».
 - **Артефакты** — страницы, дашборды, презентации, документы и
   [наборы баннеров](/banner-sets/). В чате появляется карточка с отметкой «Создан · версия N»
-  или «Обновлён · версия N». «Открыть» показывает артефакт в панели справа от чата.
+  или «Обновлён · версия N». «Открыть» ведёт на страницу артефакта: чат остаётся слева, а артефакт занимает остальной
+  экран. Сообщение, написанное там, несёт артефакт, версию и, для набора баннеров, размер на
+  экране, и помечено меткой вроде «Палитра — набор · 160×600». «Открыть чат целиком» на этой
+  странице возвращает сюда.
   Подробнее — в статье [Артефакты](/artifacts/).
 - **Файлы.** Кнопка «Файлы» в заголовке чата открывает «Файлы, созданные в этой беседе.»: их
   можно открыть («Просмотр») или скачать («Скачать»). Менеджер может отправить подходящий файл в
