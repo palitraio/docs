@@ -165,7 +165,9 @@ Below that, depending on the record:
 - **"Technical details"** — for agent actions, collapsed by default: the "Tool" the agent
   called, the "Apply mode", the "Experiment" with its status (when the action ran as an
   experiment), the "Workflow run" (when a workflow took the action), the "Connector ID" and the
-  call's "Parameters".
+  call's "Parameters". When one call changed many objects, each object gets its own record, and
+  its "Parameters" hold only the part of the call for that object, with `batch_size` (how many
+  objects the call changed) and `batch_ref` (the same in every record of that call).
 
 ## Apply mode
 
