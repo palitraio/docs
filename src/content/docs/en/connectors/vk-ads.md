@@ -142,6 +142,14 @@ ads are not running", "Ad landing links", "Forecast reach", "List agency clients
 "Create campaign", "Update campaign", "Create ad group", "Update ad", "Update ads in bulk",
 "Upload creative", "Send ads for re-moderation", "Create audience segment".
 
+**Many objects in one call.** "Update ad", "Update ad group" and "Update campaign" take a list of
+up to 200 items, and the agent changes them in parallel, one VK request per item. "Start
+campaign" and "Stop campaign" take a list of campaigns. Each item ends applied, rejected by VK
+(with the reason) or unknown: a VK outage or timeout on one item marks only that item unknown,
+and the agent reads it back before retrying. If the whole account is refused (an expired
+authorization or an exhausted request allowance), the call stops, and the error lists which
+items were applied, which are unknown and which were not sent.
+
 **Deletion.** Tools such as "Delete ad" or "Delete ad group", and any change that sets an item's
 status to deleted (this is how VK deletes campaigns), work only if "Allow deletion" is on in
 the guardrails. Deletion is off by default.

@@ -117,16 +117,25 @@ The agent works with Yandex.Direct through tools. You see the list and the permi
 keywords", "Account balance", "Forecast budget", "Keyword suggestions", "Custom report".
 
 **Changes.** Need your approval by default. For example: "Set bid", "Set campaign budget", "Stop
-campaign", "Start campaign", "Create campaign", "Create ad", "Add negative keywords", "Archive
+campaign", "Start campaign", "Create campaign", "Create ads", "Update ads", "Add negative keywords", "Archive
 campaign".
 
 **Deletion.** Tools such as "Delete campaign" or "Delete ad" work only if "Allow deletion" is
 on in the guardrails. Deletion is off by default.
 
+**Many objects in one call.** The agent changes many campaigns, ads or keywords in one call: it
+passes all their ids to "Stop campaign", "Start campaign", "Stop ad" and the other start, stop,
+archive and delete tools, a list of budgets to "Set campaign budget", a list of campaigns to
+"Edit campaign", and a list of ads to "Create ads" or "Update ads". A single ad is a list of one
+(there are no separate single-ad tools). Yandex.Direct handles each object on its own, so a call
+can partly succeed. The agent's report lists what was applied, what Yandex rejected (with the
+reason), and what is unknown: the request may have been applied but no answer came back, and the
+agent reads those objects back before trying again.
+
 ### Many ads with one approval
 
 To create or change many ads at once (say, upload 20 banners into every ad group of 100
-campaigns), the agent uses "Create ads in bulk" and "Update ads in bulk". That's one action and
+campaigns), the agent uses "Create ads" and "Update ads". That's one action and
 one approval for the whole batch, up to 3,000 ads. The agent splits a bigger batch into
 several actions:
 
@@ -136,8 +145,8 @@ several actions:
   and why, and which have an unknown outcome. Check the ones with an unknown outcome in the
   account before you retry.
 
-For a single ad, "Create ad" and "Edit ad" remain. What the batch card looks like is described
-in [Chats](/chat/#a-batch-of-ads).
+A single ad is a list of one. What the batch card looks like is described in
+[Chats](/chat/#a-batch-of-ads).
 
 ### Lists of negative keywords, excluded sites and callouts
 
@@ -151,7 +160,7 @@ the list and the rest of it is gone. So the agent changes such lists with operat
 This applies to negative keywords, excluded sites, blocked IP addresses, Metrika counters,
 negative keyword sets and priority goals in "Edit campaign"; negative keywords, negative keyword
 sets and regions in "Update ad group"; the phrases in "Update negative keyword set"; and callouts
-in "Edit ad" and "Update ads in bulk".
+in "Update ads".
 
 Before writing, the agent reads the current list and checks Direct's limits, such as at most
 1,000 excluded sites and at most 25 blocked IP addresses.
