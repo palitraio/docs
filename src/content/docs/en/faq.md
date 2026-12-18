@@ -32,10 +32,11 @@ to the "Connect your platforms" step and connect one.
 
 ## Will the agent change my campaigns without telling me?
 
-Not by default. Changes in Yandex.Direct need your approval, and deletion is off in the connector's
-guardrails. If you can approve actions, you can choose "Auto" in the "Approval mode" menu of the
-chat input. The agent then carries out changes that match your requests on its own, but it still
-asks about deletions, including removing entries from lists. The agent adds negative keywords and
+No: the agent changes your ad accounts only when you ask. If you can approve actions, a new chat
+opens in "Auto" mode, and the agent carries out changes that match your requests on its own. It
+always asks about deletions, including removing entries from lists, and deleting campaigns, ad
+groups and ads is off in the connector's guardrails anyway. To have the agent ask before every
+change, choose "Ask" in the "Approval mode" menu of the chat input. The agent adds negative keywords and
 excluded sites to the current list and doesn't overwrite it unless you explicitly ask to replace
 the whole list. See [For project managers](/getting-started/manager/).
 
