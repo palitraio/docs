@@ -39,6 +39,9 @@ sources:
   - palitra-frontend/lib/workflow/save-error.ts
   - palitra-backend/src/modules/workflow_engine/infrastructure/composition.py
   - palitra-backend/src/capabilities/declarations/workflows.py
+  - palitra-backend/src/modules/workflow_engine/domain/services/expression.py
+  - palitra-frontend/lib/workflow/reachability.ts
+  - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-evaluate.ts
   - palitra-backend/src/composition/chat/workflow_change_preview.py
   - palitra-backend/src/modules/workflow_engine/domain/services/secret_masking.py
   - palitra-backend/src/composition/chat/workflow_catalog.py
@@ -229,8 +232,8 @@ tabs.
 
 **"Parameters"** is what the step does, such as which table to read or which message to send.
 The fields depend on the node type. Many fields can be "Fixed" (a plain value) or "Expression",
-which fills the value from earlier steps' data. An expression goes inside double curly braces
-`{{ }}` and must reference `$json`, `$node`, `$now`, `$runId`, `$items` or `$trigger`.
+which fills the value from earlier steps' data. See
+[Expressions](#expressions) for how to write one.
 
 **"Settings"** is how the step behaves:
 
@@ -251,6 +254,45 @@ or entering mock data by hand ("or set mock data"). Mock data is JSON.
 />
 
 Members who can't edit the workflow see this dialog read-only.
+
+## Expressions
+
+An expression fills a field with data the workflow has by this step. It goes inside double curly
+braces and can sit inside plain text: `Spend today: {{ $json.spend }} ₽`.
+
+| What to write                   | What it gives                                                                  |
+| ------------------------------- | ------------------------------------------------------------------------------ |
+| `{{ $json.field }}`             | A field of the step's input, what the previous step returned (the Input panel) |
+| `{{ $items }}`                  | Every input item, as a list                                                    |
+| `{{ $node["Step name"].json }}` | The whole output of the step with that name                                    |
+| `{{ $trigger.json.field }}`     | A field of the data the trigger fired with (webhook body, event data)          |
+| `{{ $now }}`                    | The current date and time                                                      |
+| `{{ $runId }}`                  | The run's id                                                                   |
+
+When a step gets several items (table rows, filtered campaigns), `$json` is the first one. Filter,
+Condition, Switch and Set handle each item on its own, and for them `$json` is the current
+item.
+
+**Nested fields and lists.** Reach a nested field with a dotted path: `{{ $json.campaign.name }}`.
+Pick a list element by its number in square brackets, counting from zero:
+`{{ $node["Data Source"].json[0].spend }}` is the first row's spend. A field name with a space or
+a dot also goes in brackets: `{{ $json["cost per click"] }}`.
+
+Many steps return a list even when it holds one item. For example, Agent Call returns one item with a
+`text` field. With one item you can leave the number out: `{{ $node["Report"].json.text }}` is the
+model's answer. With several items that form fails and suggests picking one, such as `[0]`.
+
+**Objects and lists in text.** A whole object or list placed in text, such as
+`{{ $node["Data Source"].json }}` in an Agent Call prompt, is written as JSON.
+
+**Which steps you can read.** `$node["…"]` reads only steps that ran earlier, on the path from the
+trigger to this step. A run goes only through the steps its trigger reaches along the connections.
+A step with no such path, such as a Data Source not connected to the trigger, does not run, and
+its card on the canvas says "Not connected to a trigger — this step never runs". Connect it to the
+trigger or to a step that runs before it.
+
+An expression cannot call functions or do arithmetic: `{{ $json.cost * 2 }}` does not work. Use a
+Script step for calculations.
 
 ## Triggers
 
