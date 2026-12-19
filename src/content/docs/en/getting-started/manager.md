@@ -55,7 +55,7 @@ of Palitra" and does not come back once closed.
 The cross in the card's corner ("Hide") removes it earlier. To bring it back, click your name at the bottom of the sidebar
 and choose "Getting started".
 
-The card and the same menu also have "Take the interface tour (1 min)" — a tour of up to six steps through the
+The expanded card also has "Take the interface tour (1 min)" — a tour of up to six steps through the
 composer, the approval mode, connectors, skills, workflows and the action log. It has "Next",
 "Back", "Skip" and "Done"; the mobile version has no tour.
 
