@@ -36,7 +36,8 @@ set up the project.
 ## Getting started
 
 At the bottom of the sidebar there is a "Getting started" card with a count of finished steps,
-for example "3/7". The steps tick themselves from the project's data:
+for example "3/7". Click the title to expand the list of steps. The steps tick themselves from the
+project's data:
 
 - "Connect an ad account"
 - "Ask the agent about your campaigns"
@@ -49,9 +50,9 @@ for example "3/7". The steps tick themselves from the project's data:
 Until an ad account is connected the other steps are locked: "Connect an ad account first". The
 step "Manage your ads right from the chat" needs an account with edit access: "Connect an ad
 account with edit access". When every step is done the card says "Done! You've mastered the basics
-of Palitra" and does not come back after "Hide".
+of Palitra" and does not come back once closed.
 
-"Hide" removes the card earlier. To bring it back, click your name at the bottom of the sidebar
+The cross in the card's corner ("Hide") removes it earlier. To bring it back, click your name at the bottom of the sidebar
 and choose "Getting started".
 
 The card and the same menu also have "Take the interface tour (1 min)" — a tour of up to six steps through the
