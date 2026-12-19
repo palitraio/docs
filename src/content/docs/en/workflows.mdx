@@ -42,6 +42,12 @@ sources:
   - palitra-backend/src/modules/workflow_engine/domain/services/expression.py
   - palitra-frontend/lib/workflow/reachability.ts
   - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-evaluate.ts
+  - palitra-frontend/components/workflow-editor/config-panels/schema-view.tsx
+  - palitra-frontend/components/workflow-editor/config-panels/schema-view.en.messages.json
+  - palitra-frontend/components/workflow-editor/config-forms/expression-editor/insert-target.tsx
+  - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-help.tsx
+  - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-editor.en.messages.json
+  - palitra-frontend/lib/workflow/expression-insert.ts
   - palitra-backend/src/composition/chat/workflow_change_preview.py
   - palitra-backend/src/modules/workflow_engine/domain/services/secret_masking.py
   - palitra-backend/src/composition/chat/workflow_catalog.py
@@ -272,6 +278,16 @@ braces and can sit inside plain text: `Spend today: {{ $json.spend }} ₽`.
 When a step gets several items (table rows, filtered campaigns), `$json` is the first one. Filter,
 Condition, Switch and Set handle each item on its own, and for them `$json` is the current
 item.
+
+**Inserting a field.** The Input panel opens on the Schema view: the steps that run before this
+one, nearest first, and the fields of their data with a type and a sample value. Drag a field into
+a parameter, or click a parameter and then the field, and Palitra writes the expression. When the
+field sits in a list of several items, it asks: "First item" (`[0]`) or "Whole list". A field in
+Fixed mode switches to Expression. A step is read by its name, so the fields of a step with no
+name, or with the same name as another step, are unavailable: give it a unique name. While you
+edit an expression the result shows under the field; when it will not resolve, a red line under
+the field keeps the reason, such as "$node["Data source"].json has 6 items — pick one". The "?"
+next to the toggle opens a short reference.
 
 **Nested fields and lists.** Reach a nested field with a dotted path: `{{ $json.campaign.name }}`.
 Pick a list element by its number in square brackets, counting from zero:

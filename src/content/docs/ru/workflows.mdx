@@ -42,6 +42,12 @@ sources:
   - palitra-backend/src/modules/workflow_engine/domain/services/expression.py
   - palitra-frontend/lib/workflow/reachability.ts
   - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-evaluate.ts
+  - palitra-frontend/components/workflow-editor/config-panels/schema-view.tsx
+  - palitra-frontend/components/workflow-editor/config-panels/schema-view.ru.messages.json
+  - palitra-frontend/components/workflow-editor/config-forms/expression-editor/insert-target.tsx
+  - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-help.tsx
+  - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-editor.ru.messages.json
+  - palitra-frontend/lib/workflow/expression-insert.ts
   - palitra-backend/src/composition/chat/workflow_change_preview.py
   - palitra-backend/src/modules/workflow_engine/domain/services/secret_masking.py
   - palitra-backend/src/composition/chat/workflow_catalog.py
@@ -270,6 +276,16 @@ import Screenshot from "@/components/Screenshot.astro";
 Если шаг получил несколько элементов (строки таблицы, отфильтрованные кампании), `$json` — это
 первый из них. Фильтр, «Условие», «Переключатель» и «Задать значения» обрабатывают каждый элемент
 отдельно, и для них `$json` — текущий элемент.
+
+**Как вставить поле.** Панель «Вход» открывается на виде «Схема»: шаги, которые выполняются
+до этого, — сначала ближайший, — и поля их данных с типом и примером значения. Перетащите поле в
+параметр или кликните по параметру, а потом по полю — Палитра запишет выражение сама. Если поле
+лежит в списке из нескольких элементов, она спросит: «Первый элемент» (`[0]`) или «Весь список».
+Поле в режиме «Фиксированное» при этом переключается в «Выражение». Шаг читается по названию,
+поэтому поля шага без названия или с таким же названием, как у другого шага, недоступны: дайте ему
+уникальное название. Пока вы правите выражение, под полем виден результат; если выражение не
+сработает, под полем остаётся красная строка с причиной, например «В $node["Источник данных"].json
+6 элементов — выберите один». Кнопка «?» рядом с переключателем открывает краткую справку.
 
 **Вложенные поля и списки.** Чтобы дойти до вложенного поля, пишите путь через точку:
 `{{ $json.campaign.name }}`. Элемент списка выбирается номером в квадратных скобках, счёт с нуля:
