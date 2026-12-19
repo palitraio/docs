@@ -24,10 +24,39 @@ sources:
   - palitra-frontend/components/project-settings/project-member-list.en.messages.json
   - palitra-frontend/app/[locale]/(app)/chat/page.tsx
   - palitra-frontend/app/[locale]/(app)/chat/[chatId]/page.tsx
+  - palitra-frontend/components/onboarding/getting-started-card.tsx
+  - palitra-frontend/components/onboarding/tour/tour-provider.tsx
+  - palitra-frontend/components/onboarding/getting-started-card.en.messages.json
+  - palitra-frontend/components/onboarding/tour/tour.en.messages.json
 ---
 
 This article is for people who run a project: they talk to the agent, connect ad accounts and
 set up the project.
+
+## Getting started
+
+At the bottom of the sidebar there is a "Getting started" card with a count of finished steps,
+for example "3/7". The steps tick themselves from the project's data:
+
+- "Connect an ad account"
+- "Ask the agent about your campaigns"
+- "Manage your ads right from the chat"
+- "Tell the agent about your project"
+- "Schedule a task"
+- "Get reports in Telegram"
+- "Build your first workflow"
+
+Until an ad account is connected the other steps are locked: "Connect an ad account first". The
+step "Manage your ads right from the chat" needs an account with edit access: "Connect an ad
+account with edit access". When every step is done the card says "Done! You've mastered the basics
+of Palitra" and does not come back after "Hide".
+
+"Hide" removes the card earlier. To bring it back, click your name at the bottom of the sidebar
+and choose "Getting started".
+
+The card and the same menu also have "Take the interface tour (1 min)" — a tour of up to six steps through the
+composer, the approval mode, connectors, skills, workflows and the action log. It has "Next",
+"Back", "Skip" and "Done"; the mobile version has no tour.
 
 ## Project roles
 

@@ -150,8 +150,14 @@ incognito chat.
 1. Click "New chat" in the sidebar.
 2. Type a question or a task in the composer. You can start from a ready prompt: the "Analyze",
    "Compare", "Forecast", "Optimize" and "Report" buttons under the composer each open a few
-   example requests.
+   example requests. The row also has "Manage" (first) and "Automate" (last).
 3. Click "Send" or press Enter.
+
+"Manage" holds example changes to ad accounts (lower bids, pause campaigns). Above the examples it
+says: "The agent will show the changes and apply them only after you confirm." If you pick one of
+them, the new chat switches to "Ask" instead of "Auto" (the same happens when the chat is opened
+from a `/chat?quick=manage` link). "Automate" holds example scheduled tasks, such as "Every
+Monday, send me the weekly report in Telegram."
 
 Palitra creates the chat and opens it. The chat title is taken from the first message; you can
 change it.
@@ -251,7 +257,7 @@ If you can approve actions, the composer shows "Approval mode" at the bottom lef
 - "Auto" — "The agent carries out changes that match your requests on its own. Deletions,
   including removing entries from lists, are always asked about."
 
-A new chat starts in "Auto". You can switch the mode at any time; it applies to the whole chat.
+A new chat starts in "Auto", or in "Ask" if you began from an example in "Manage". You can switch the mode at any time; it applies to the whole chat.
 In an incognito chat only its author can switch it.
 
 "Auto" applies in a turn started by a member's message, including when the agent continues the
