@@ -14,10 +14,18 @@ sources:
   - palitra-frontend/components/org-settings/org-member-list.en.messages.json
   - palitra-frontend/components/org-settings/org-role-change-dialog.en.messages.json
   - palitra-frontend/lib/types/auth.ts
+  - palitra-frontend/components/onboarding/getting-started-card.tsx
+  - palitra-frontend/components/onboarding/tour/tour-provider.tsx
 ---
 
 This article is for people who run the organization: they create projects and decide who has
 access to what.
+
+## Getting started
+
+At the bottom of the sidebar each project member sees a "Getting started" card with steps for
+connecting an ad account and first tasks, and the menu under the name has "Take the interface tour
+(1 min)". More in [For project managers](/getting-started/manager/#getting-started).
 
 ## Organization roles
 

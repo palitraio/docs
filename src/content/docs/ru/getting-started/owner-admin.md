@@ -14,10 +14,18 @@ sources:
   - palitra-frontend/components/org-settings/org-member-list.ru.messages.json
   - palitra-frontend/components/org-settings/org-role-change-dialog.ru.messages.json
   - palitra-frontend/lib/types/auth.ts
+  - palitra-frontend/components/onboarding/getting-started-card.tsx
+  - palitra-frontend/components/onboarding/tour/tour-provider.tsx
 ---
 
 Эта статья — для тех, кто управляет организацией: создаёт проекты и решает, у кого к чему
 есть доступ.
+
+## Начало работы
+
+Внизу боковой панели у каждого участника проекта есть карточка «Начало работы» с шагами по
+подключению кабинета и первым задачам, а в меню под именем — «Познакомиться с интерфейсом
+(1 мин)». Подробнее — в статье [Менеджеру проекта](/getting-started/manager/#начало-работы).
 
 ## Роли в организации
 

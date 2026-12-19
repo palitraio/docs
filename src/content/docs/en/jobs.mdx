@@ -1,9 +1,9 @@
 ---
-title: Jobs
+title: Monitoring
 description: A project's background jobs — connector syncs, uploads, recomputes and background calls from chat. Statuses, errors, retrying, cancelling and clearing.
 editions: [saas, byoc]
 sources:
-  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/jobs/page.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/settings/monitoring/page.tsx
   - palitra-frontend/components/jobs/jobs-page.tsx
   - palitra-frontend/components/jobs/jobs-page.en.messages.json
   - palitra-frontend/components/jobs/jobs-table.tsx
@@ -42,7 +42,7 @@ sources:
 
 import Screenshot from "@/components/Screenshot.astro";
 
-"Jobs" shows the work Palitra does in the background: connector syncs, CSV processing, webhook
+The "Monitoring" tab in project settings shows the work Palitra does in the background: connector syncs, CSV processing, webhook
 intake, attribution recomputes, dashboard refreshes and the background tool calls the agent starts
 from chat. It tells you what is running, what finished and why a job failed — and lets you retry
 a failed job.
@@ -53,15 +53,16 @@ admins, can retry, cancel and delete jobs; other members see no actions in the t
 ## Open the section
 
 1. Pick the project in the project list in the sidebar.
-2. Click "Jobs" in the sidebar, or press ⌘ J on a Mac (Ctrl J on Windows and Linux).
+2. Open the project settings (the gear icon next to the project name) and go to the "Monitoring"
+   tab.
 
 When the agent starts a background job in chat, its message shows a card with the job's status.
-Click the card to open "Jobs" with that job shown above the list (see "Open a job from chat"
+Click the card to open "Monitoring" with that job shown above the list (see "Open a job from chat"
 below).
 
 <Screenshot
   id="jobs-list"
-  alt="The Jobs section with the table of background jobs, the status filter and the Clear finished button"
+  alt="The Monitoring tab with the table of background jobs, the status filter and the Clear finished button"
 />
 
 ## What the table shows
@@ -150,7 +151,7 @@ error text is shown on the job's card when you open it from chat.
 When the agent starts a background job, chat shows a card with the job type and status
 ("Pending", "Running", "Completed" and so on). Click it:
 
-1. "Jobs" opens with this job's card above the list.
+1. "Monitoring" opens with this job's card above the list.
 2. The card shows the status, "Connector", "Started", "Finished" and, for a postponed sync,
    "Resumes". For a failed job, the full error text follows.
 3. To go back to the plain list, click "Show all jobs".
