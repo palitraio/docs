@@ -56,7 +56,8 @@ article (except `index` and `404`) of each locale with `published: true` in `src
 with the locale origin, anchor URL, editions and plain text. `HELP_INDEX_VERSION` sets its
 `version` (default `dev`).
 
-`.github/workflows/release.yml` runs on every push to `main`. Job `release` builds the index and
-publishes a GitHub release `docs-YYYY.MM.DD-<sha7>` with `help-index.json` as its asset.
-`palitraio/palitra-backend` downloads `releases/latest/download/help-index.json` when it builds
-its image, so a docs change reaches the chat with the next backend deploy.
+`.github/workflows/deploy-ru.yml` runs nightly (and on manual dispatch). It builds the index for the
+newest version in the version ledger and publishes a GitHub release `v<version>` (the tag
+`version.yml` puts on the merge) with `help-index.json` and `release-notes.json` as its assets,
+marked latest. `palitraio/palitra-backend` downloads `releases/latest/download/help-index.json`
+when it builds its image, so a docs change reaches the chat with the next backend deploy after that release.
