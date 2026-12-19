@@ -3,7 +3,7 @@ title: What's new
 description: Notable changes to Palitra by month, newest first.
 editions: [saas, byoc]
 sources:
-  - deploy/environments/production/values.yaml
+  - deploy/environments/ru/values.yaml
   - palitra-frontend/components/profile/about-system-section.en.messages.json
   - palitra-frontend/components/profile/about-system-section.tsx
   - palitra-frontend/components/layout/AppSidebar.tsx

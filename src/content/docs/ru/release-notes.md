@@ -3,7 +3,7 @@ title: Что нового
 description: Заметные изменения Палитры по месяцам, от новых к старым.
 editions: [saas, byoc]
 sources:
-  - deploy/environments/production/values.yaml
+  - deploy/environments/ru/values.yaml
   - palitra-frontend/components/profile/about-system-section.ru.messages.json
   - palitra-frontend/components/profile/about-system-section.tsx
   - palitra-frontend/components/layout/AppSidebar.tsx
