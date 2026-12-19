@@ -53,6 +53,7 @@ sources:
   - palitra-backend/src/modules/skills/domain/services/argument_substitution.py
   - palitra-backend/src/modules/skills/api/skill_import_router.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/seeding.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/workflow_builder.py
   - palitra-backend/src/modules/chat/infrastructure/langgraph/use_skill_tool.py
   - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
@@ -110,6 +111,7 @@ import Screenshot from "@/components/Screenshot.astro";
 | `audit-ad-quality`       | Проверяет объявления на нерабочие ссылки, отсутствующие расширения, опечатки и несоответствие посадочной странице.                             |
 | `event-setup`            | Настраивает реестр событий проекта и сопоставление событий коннекторов: изучает данные, предлагает план и применяет его после вашего согласия. |
 | `skill-creator`          | Создаёт или меняет навык прямо в чате.                                                                                                         |
+| `workflow-builder`       | Собирает, меняет и запускает воркфлоу в чате: набрасывает пронумерованные шаги, сохраняет после вашего «да», сначала пробный запуск.           |
 
 ## Как агент использует навыки в чате
 

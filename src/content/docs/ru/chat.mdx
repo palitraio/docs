@@ -23,6 +23,13 @@ sources:
   - palitra-frontend/components/chat/composer/use-client-commands.ts
   - palitra-frontend/components/chat/composer-editor/keymap.ts
   - palitra-frontend/components/chat/composer-editor/input-rules.ts
+  - palitra-frontend/components/chat/composer/CommandPopover.tsx
+  - palitra-frontend/components/chat/composer/use-command-menu.ts
+  - palitra-frontend/components/chat/composer/request.ts
+  - palitra-frontend/components/chat/composer-editor/chips.ts
+  - palitra-backend/src/modules/chat/domain/services/mention_context.py
+  - palitra-backend/src/modules/chat/application/services/composer_service.py
+  - palitra-backend/src/composition/chat/workflow_change_preview.py
   - palitra-frontend/lib/chat/client-commands.ts
   - palitra-frontend/components/chat/ModelSelector.tsx
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/generate_image.py
@@ -262,12 +269,12 @@ import Screenshot from "@/components/Screenshot.astro";
 Четыре символа в поле ввода открывают дополнительные возможности. Полный список — в справке
 «Команды и сочетания», её открывает команда `/help`.
 
-| Символ | Что делает                                       |
-| ------ | ------------------------------------------------ |
-| `/`    | Навыки и клиентские команды                      |
-| `@`    | Сослаться на таблицу данных как контекст запроса |
-| `#`    | Попросить агента запомнить в память проекта      |
-| `!`    | Отправить с областью запроса «организация»       |
+| Символ | Что делает                                  |
+| ------ | ------------------------------------------- |
+| `/`    | Навыки и клиентские команды                 |
+| `@`    | Сослаться на таблицу, артефакт или воркфлоу |
+| `#`    | Попросить агента запомнить в память проекта |
+| `!`    | Отправить с областью запроса «организация»  |
 
 <Screenshot
   id="chat-composer-commands"
@@ -288,10 +295,16 @@ import Screenshot from "@/components/Screenshot.astro";
   расписанию (см. [ниже](#чаты-по-расписанию)).
 - `/compact` — «Сжать историю разговора». Доступна только в уже начатом чате.
 
-### Таблицы данных: `@`
+### Таблицы, артефакты и воркфлоу: `@`
 
-Введите `@` и выберите таблицу из раздела «Таблицы данных» — агент возьмёт её как контекст
-запроса. Подробнее о таблицах — в статье [Обзор данных](/data/overview/).
+Введите `@` — откроется меню с тремя разделами: «Таблицы данных», «Артефакты» и «Воркфлоу».
+Выберите элемент, и агент точно поймёт, о чём вы говорите. Упоминание только указывает на
+элемент: оно ничего не открывает, не меняет и не запускает.
+
+- «Таблицы данных»: агент возьмёт таблицу как контекст запроса. Подробнее — в статье
+  [Обзор данных](/data/overview/).
+- «Артефакты» и «Воркфлоу» показывают только то, что относится к текущему проекту. Выключенный
+  воркфлоу помечен «выключен», его всё равно можно выбрать.
 
 ### Заметка для памяти проекта: `#`
 

@@ -38,6 +38,9 @@ sources:
   - palitra-frontend/lib/scheduling/cron-presets.ts
   - palitra-frontend/lib/workflow/save-error.ts
   - palitra-backend/src/modules/workflow_engine/infrastructure/composition.py
+  - palitra-backend/src/capabilities/declarations/workflows.py
+  - palitra-backend/src/composition/chat/workflow_change_preview.py
+  - palitra-backend/src/composition/chat/workflow_catalog.py
   - palitra-frontend/components/workflow-editor/config-forms/EventTriggerForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/WebhookTriggerForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/SubWorkflowTriggerForm.tsx
@@ -509,6 +512,29 @@ taken.
 
 On a BYOC installation, the "New Workflow" button and the list's "Run now" item are unavailable
 while the Palitra license is read-only or suspended.
+
+## Work with workflows in chat
+
+Ask the agent in [chat](/chat/) and it can list your workflows and read them, build a new one,
+change an existing one, switch one on or off, and run one. Type `@` to point at the workflow you
+mean (see [Chat](/chat/#tables-artifacts-and-workflows-)).
+
+- **Every change waits for you.** Building, changing, switching on or off and running each show
+  an approval card in the chat; nothing happens until a person approves it. Neither the
+  agent's own judgement nor a permission you gave earlier in the chat approves these steps. The
+  card says what will happen: how many steps and triggers the workflow has, and whether a run is
+  a trial or a real one.
+- **A new workflow is saved switched off.** Turn it on only when you ask the agent to.
+- **Changing a workflow replaces its whole scheme.** If someone else edited the workflow in the
+  meantime, the agent reads it again and shows you the difference before it tries again.
+- **Trial run or real run.** A trial run reads data for real but skips the steps that change
+  something outside Palitra, and doesn't use the monthly run limit. A real run does everything
+  and counts toward the monthly run limit; at the limit it is refused.
+- **Deleting stays in the app.** The agent can't delete a workflow (see below).
+
+The built-in `workflow-builder` skill guides the agent through this: it drafts the workflow as
+numbered steps, saves it after your yes, suggests a trial run first and switches the workflow on
+only when you ask.
 
 ## Delete a workflow
 
