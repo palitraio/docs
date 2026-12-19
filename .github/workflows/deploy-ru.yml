@@ -67,9 +67,10 @@ jobs:
           echo "docs ${SHA}: ${result}"
           if [ "$(jq -r .created <<<"$result")" = true ]; then
             VERSION=$(jq -r .version <<<"$result")
+            # Before the tag: if tagging fails, the watchdog still names the version.
+            echo "created=v${VERSION} (${SHA::7})" >> "$GITHUB_OUTPUT"
             python3 ledger/scripts/version_ledger.py tag \
               --repo "$REPO" --version "$VERSION" --sha "$SHA"
-            echo "created=v${VERSION} (${SHA::7})" >> "$GITHUB_OUTPUT"
           fi
       - name: Decide
         id: decide
