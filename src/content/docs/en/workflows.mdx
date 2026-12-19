@@ -525,11 +525,14 @@ mean (see [Chat](/chat/#tables-artifacts-and-workflows-)).
   agent's own judgement nor a permission you gave earlier in the chat approves these steps. The
   card names the workflow and says what will happen: which steps are added, removed or changed,
   whether it is renamed, what triggers it has, and whether a run is a trial or a real one.
-- **The agent doesn't see secrets.** Webhook passwords and tokens and a request's authorization
-  are hidden from it: it keeps the saved ones and asks you for new ones. When a request moves to
-  another address (another site, scheme or port), its saved authorization does not follow it: the
-  agent asks you for it again, and when the site changes, the card shows the old and the new one. Request headers
-  are not hidden, so don't put secrets in them.
+- **The agent doesn't see secrets.** Webhook passwords and tokens, a request's authorization, and
+  request headers and query parameters that carry keys or tokens (`Authorization`, `X-Api-Key`,
+  `api_key` and the like) are hidden from it: it keeps the saved ones and asks you for new ones.
+  Run history hides such headers from the agent too. When a request moves to another address
+  (another site, scheme or port), its saved authorization does not follow it: the agent asks you
+  for it again, and when the site changes, the card shows the old and the new one. The agent sees
+  a header with an ordinary name, so keep keys in Authentication or in a header named for what it
+  is, such as `Authorization`.
 - **A new workflow is saved switched off.** Turn it on only when you ask the agent to.
 - **Changing a workflow replaces its whole scheme.** If someone else edited the workflow in the
   meantime, the agent reads it again and shows you the difference before it tries again.
