@@ -23,6 +23,13 @@ sources:
   - palitra-frontend/components/chat/composer/use-client-commands.ts
   - palitra-frontend/components/chat/composer-editor/keymap.ts
   - palitra-frontend/components/chat/composer-editor/input-rules.ts
+  - palitra-frontend/components/chat/composer/CommandPopover.tsx
+  - palitra-frontend/components/chat/composer/use-command-menu.ts
+  - palitra-frontend/components/chat/composer/request.ts
+  - palitra-frontend/components/chat/composer-editor/chips.ts
+  - palitra-backend/src/modules/chat/domain/services/mention_context.py
+  - palitra-backend/src/modules/chat/application/services/composer_service.py
+  - palitra-backend/src/composition/chat/workflow_change_preview.py
   - palitra-frontend/lib/chat/client-commands.ts
   - palitra-frontend/components/chat/ModelSelector.tsx
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/generate_image.py
@@ -264,7 +271,7 @@ shortcuts" reference, opened by the `/help` command.
 | Character | What it does                                     |
 | --------- | ------------------------------------------------ |
 | `/`       | Browse skills and client commands                |
-| `@`       | Reference a data table as query context          |
+| `@`       | Reference a table, artifact or workflow          |
 | `#`       | Ask the agent to remember this in project memory |
 | `!`       | Send with organization query scope               |
 
@@ -286,10 +293,16 @@ Commands run immediately and send nothing to the agent:
   scheduled tasks (see [below](#scheduled-chats)).
 - `/compact` — "Compact the conversation history". Only available in a chat that has started.
 
-### Data tables: `@`
+### Tables, artifacts and workflows: `@`
 
-Type `@` and pick a table under "Data tables": the agent takes it as context for the request.
-See [Data overview](/data/overview/) for more about tables.
+Type `@` to open a menu with up to three groups: "Data tables", "Artifacts" and "Workflows".
+Pick an item and the agent knows exactly which one you mean. A mention only points at the item;
+it doesn't open, change or run anything.
+
+- "Data tables": the agent takes the table as context for the request. See
+  [Data overview](/data/overview/).
+- "Artifacts" and "Workflows" list only what belongs to the current project. A workflow that is
+  switched off is marked "off" and can still be picked.
 
 ### A note for project memory: `#`
 

@@ -53,6 +53,7 @@ sources:
   - palitra-backend/src/modules/skills/domain/services/argument_substitution.py
   - palitra-backend/src/modules/skills/api/skill_import_router.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/seeding.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/workflow_builder.py
   - palitra-backend/src/modules/chat/infrastructure/langgraph/use_skill_tool.py
   - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
@@ -109,6 +110,7 @@ Built-in skills:
 | `audit-ad-quality`       | Checks ads for broken links, missing extensions, spelling errors and landing-page mismatch.                                              |
 | `event-setup`            | Sets up the project's event registry and the connectors' event mapping: studies the data, proposes a plan and applies it once you agree. |
 | `skill-creator`          | Creates or changes a skill right in chat.                                                                                                |
+| `workflow-builder`       | Builds, changes and runs a workflow in chat: drafts numbered steps, saves after your yes, trial run first.                               |
 
 ## How the agent uses skills in chat
 
