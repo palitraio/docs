@@ -40,6 +40,7 @@ sources:
   - palitra-backend/src/modules/workflow_engine/infrastructure/composition.py
   - palitra-backend/src/capabilities/declarations/workflows.py
   - palitra-backend/src/composition/chat/workflow_change_preview.py
+  - palitra-backend/src/modules/workflow_engine/domain/services/secret_masking.py
   - palitra-backend/src/composition/chat/workflow_catalog.py
   - palitra-frontend/components/workflow-editor/config-forms/EventTriggerForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/WebhookTriggerForm.tsx
@@ -522,8 +523,11 @@ mean (see [Chat](/chat/#tables-artifacts-and-workflows-)).
 - **Every change waits for you.** Building, changing, switching on or off and running each show
   an approval card in the chat; nothing happens until a person approves it. Neither the
   agent's own judgement nor a permission you gave earlier in the chat approves these steps. The
-  card says what will happen: how many steps and triggers the workflow has, and whether a run is
-  a trial or a real one.
+  card names the workflow and says what will happen: which steps are added, removed or changed,
+  whether it is renamed, what triggers it has, and whether a run is a trial or a real one.
+- **The agent doesn't see secrets.** Webhook passwords and tokens and a request's authorization
+  are hidden from it: it keeps the saved ones and asks you for new ones. Request headers are not
+  hidden, so don't put secrets in them.
 - **A new workflow is saved switched off.** Turn it on only when you ask the agent to.
 - **Changing a workflow replaces its whole scheme.** If someone else edited the workflow in the
   meantime, the agent reads it again and shows you the difference before it tries again.
