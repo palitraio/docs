@@ -46,6 +46,31 @@ jobs:
           path: ledger
           token: ${{ steps.app-token.outputs.token }}
           persist-credentials: false
+      # A merge whose version.yml failed has no ledger line, so the nightly would silently
+      # leave it out. Record main's head here, and tag it as version.yml would; `record` is a
+      # no-op when the sha is already there. A line created here is a watchdog error below.
+      - name: Catch up the ledger
+        id: catchup
+        if: github.event_name == 'schedule'
+        env:
+          LEDGER_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          SHA=$(gh api "repos/${REPO}/commits/main" --jq .sha)
+          if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::main of ${REPO} resolved to '${SHA}', not a commit sha"; exit 1
+          fi
+          result=$(python3 ledger/scripts/version_ledger.py record \
+            --product docs --source docs --sha "$SHA")
+          echo "docs ${SHA}: ${result}"
+          if [ "$(jq -r .created <<<"$result")" = true ]; then
+            VERSION=$(jq -r .version <<<"$result")
+            python3 ledger/scripts/version_ledger.py tag \
+              --repo "$REPO" --version "$VERSION" --sha "$SHA"
+            echo "created=v${VERSION} (${SHA::7})" >> "$GITHUB_OUTPUT"
+          fi
       - name: Decide
         id: decide
         env:
@@ -54,6 +79,8 @@ jobs:
           REQUESTED: ${{ inputs.version }}
         run: |
           set -euo pipefail
+          # Recorded with the deployment: deploy's release_decide.py orders releases by when
+          # their runs started.
           echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           TRIGGER=manual
           [ "$EVENT_NAME" = schedule ] && TRIGGER=schedule
@@ -197,11 +224,26 @@ jobs:
         env:
           LEDGER_TOKEN: ${{ steps.app-token.outputs.token }}
           VERSION: ${{ steps.decide.outputs.version }}
+          STARTED_AT: ${{ steps.decide.outputs.started_at }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           KIND=manual
           [ "$EVENT_NAME" = schedule ] && KIND=nightly
           python3 ledger/scripts/version_ledger.py record-deploy --product docs \
-            --version "$VERSION" --kind "$KIND" \
+            --version "$VERSION" --kind "$KIND" --started-at "$STARTED_AT" \
             --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+      # GitHub mails the cron's author when this nightly fails, and nobody when version.yml,
+      # an app-token run, misses a merge. Runs after a failed step too, so a caught-up
+      # version is named even then.
+      - name: Watchdog
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        env:
+          CATCHUP: ${{ steps.catchup.outputs.created }}
+        run: |
+          set -euo pipefail
+          if [ -n "$CATCHUP" ]; then
+            echo "::error::version.yml missed the merge at main's head; the nightly recorded it as ${CATCHUP}"
+            exit 1
+          fi

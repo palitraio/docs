@@ -39,13 +39,15 @@ when `editions` / `sources` frontmatter is missing or invalid.
 
 ## Publish
 
-Merging to `main` publishes both sites:
-
-- Russian, docs.ru.palitra.io: `.github/workflows/deploy-ru.yml` runs on push to `main`, builds
-  with `./scripts/build-ru.sh` and syncs `dist/` to the `palitra-ru` bucket under `docs/` on
-  cloud.ru Object Storage.
+- Russian, docs.ru.palitra.io: each merge to `main` gets a version in the ledger
+  (`.github/workflows/version.yml`, tag `v<version>`). `.github/workflows/deploy-ru.yml` releases
+  the newest version once a night at 00:00 Moscow time, or the version given when dispatched by
+  hand: it builds that commit with `./scripts/build-ru.sh`, syncs `dist/` to the `palitra-ru`
+  bucket under `docs/` on cloud.ru Object Storage and attaches `help-index.json` and
+  `release-notes.json` to the GitHub release `v<version>`. Roll back by dispatching it with an
+  older version.
 - English, docs.palitra.io: Vercel's git integration builds `./scripts/build-en.sh` (see
-  `vercel.json`) and serves `dist/`.
+  `vercel.json`) on every merge to `main` and serves `dist/`.
 
 Pull requests run `.github/workflows/ci.yml` (tests, typecheck, both builds).
 
