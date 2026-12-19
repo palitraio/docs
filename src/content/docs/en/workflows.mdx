@@ -48,6 +48,7 @@ sources:
   - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-help.tsx
   - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-editor.en.messages.json
   - palitra-frontend/lib/workflow/expression-insert.ts
+  - palitra-frontend/lib/workflow/credential-names.ts
   - palitra-backend/src/composition/chat/workflow_change_preview.py
   - palitra-backend/src/modules/workflow_engine/domain/services/secret_masking.py
   - palitra-backend/src/composition/chat/workflow_catalog.py
@@ -287,7 +288,8 @@ Fixed mode switches to Expression. A step is read by its name, so the fields of 
 name, or with the same name as another step, are unavailable: give it a unique name. While you
 edit an expression the result shows under the field; when it will not resolve, a red line under
 the field keeps the reason, such as "$node["Data source"].json has 6 items — pick one". The "?"
-next to the toggle opens a short reference.
+next to the toggle opens a short reference. A header or query parameter carrying a secret
+(Authorization, a token, a key) stays a plain field: a secret is never written as an expression.
 
 **Nested fields and lists.** Reach a nested field with a dotted path: `{{ $json.campaign.name }}`.
 Pick a list element by its number in square brackets, counting from zero:

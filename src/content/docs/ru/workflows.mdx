@@ -48,6 +48,7 @@ sources:
   - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-help.tsx
   - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-editor.ru.messages.json
   - palitra-frontend/lib/workflow/expression-insert.ts
+  - palitra-frontend/lib/workflow/credential-names.ts
   - palitra-backend/src/composition/chat/workflow_change_preview.py
   - palitra-backend/src/modules/workflow_engine/domain/services/secret_masking.py
   - palitra-backend/src/composition/chat/workflow_catalog.py
@@ -285,7 +286,8 @@ import Screenshot from "@/components/Screenshot.astro";
 поэтому поля шага без названия или с таким же названием, как у другого шага, недоступны: дайте ему
 уникальное название. Пока вы правите выражение, под полем виден результат; если выражение не
 сработает, под полем остаётся красная строка с причиной, например «В $node["Источник данных"].json
-6 элементов — выберите один». Кнопка «?» рядом с переключателем открывает краткую справку.
+6 элементов — выберите один». Кнопка «?» рядом с переключателем открывает краткую справку. Заголовок или параметр запроса с
+секретом (Authorization, токен, ключ) остаётся обычным полем: секрет в выражение не подставляется.
 
 **Вложенные поля и списки.** Чтобы дойти до вложенного поля, пишите путь через точку:
 `{{ $json.campaign.name }}`. Элемент списка выбирается номером в квадратных скобках, счёт с нуля:
