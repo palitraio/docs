@@ -54,7 +54,7 @@ drawing a background. A logo attached in the same chat goes on the banners too.
 
 The set shows up in the project at once, and the banners are drawn in the background. Until a
 banner is ready, its place reads `pending`. The build is a background job,
-`artifact_banner_build`, in [Jobs](/jobs/). Once it finishes, the agent can see which sizes are
+`artifact_banner_build`, in [Monitoring](/jobs/). Once it finishes, the agent can see which sizes are
 ready and which failed.
 
 ## Which sizes a set gets
@@ -154,6 +154,6 @@ When a size can't be built, the agent sees why and offers a fix:
 
 - [Artifacts](/artifacts/)
 - [Chat with the agent](/chat/)
-- [Jobs](/jobs/)
+- [Monitoring](/jobs/)
 - [Yandex.Direct](/connectors/yandex-direct/)
 - [VK Ads](/connectors/vk-ads/)

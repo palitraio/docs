@@ -82,7 +82,6 @@ You pick a project in the list at the top of the sidebar. Below it are the proje
 - "Workflows"
 - "Connectors"
 - "Data"
-- "Jobs"
 - "Skills"
 - "Media Plans"
 - "Action Logs"
