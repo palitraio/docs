@@ -55,9 +55,12 @@ of Palitra" and does not come back once closed.
 The cross in the card's corner ("Hide") removes it earlier. To bring it back, click your name at the bottom of the sidebar
 and choose "Getting started".
 
-The expanded card also has "Take the interface tour (1 min)" — a tour of up to six steps through the
-composer, the approval mode, connectors, skills, workflows and the action log. It has "Next",
-"Back", "Skip" and "Done"; the mobile version has no tour.
+The expanded card also has "Take the interface tour (1 min)". The tour opens with a "Welcome to
+Palitra" screen — a short summary of what Palitra does — and then points at up to seven places in
+the interface: the composer, the ready-made scenarios under it, the approval mode, connectors,
+skills, workflows and the action log. Use the arrows to
+move between steps; "Skip" closes the tour and the last step has "Done". The mobile version has no
+tour.
 
 ## Project roles
 
