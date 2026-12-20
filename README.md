@@ -10,11 +10,13 @@ Content rules for authors and agents: [CLAUDE.md](CLAUDE.md).
 
 ## Run
 
-Requires Node 22 and pnpm.
+Use Node.js 22.12 or newer and the pnpm version pinned in [package.json](package.json).
 
 ```sh
 pnpm install
-pnpm dev            # http://localhost:4321
+pnpm dev            # English at http://localhost:4321
+SITE_LOCALE=ru pnpm dev  # Russian instead
+pnpm check:content  # Check both source trees
 pnpm test           # content checker tests
 pnpm lint           # oxlint
 pnpm typecheck      # astro check (TypeScript 6; astro check does not support 7)
@@ -51,15 +53,17 @@ when `editions` / `sources` frontmatter is missing or invalid.
 
 Pull requests run `.github/workflows/ci.yml` (tests, typecheck, both builds).
 
-## Help index
+## Help index and release notes
 
 `pnpm build:help-index` writes `dist/help-index.json`: one chunk per `##` section of every
 article (except `index` and `404`) of each locale with `published: true` in `src/locales.mjs`,
 with the locale origin, anchor URL, editions and plain text. `HELP_INDEX_VERSION` sets its
 `version` (default `dev`).
 
-`.github/workflows/deploy-ru.yml` runs nightly (and on manual dispatch). It builds the index for the
-newest version in the version ledger and publishes a GitHub release `v<version>` (the tag
-`version.yml` puts on the merge) with `help-index.json` and `release-notes.json` as its assets,
-marked latest. `palitraio/palitra-backend` downloads `releases/latest/download/help-index.json`
-when it builds its image, so a docs change reaches the chat with the next backend deploy after that release.
+[Locale settings](src/locales.mjs) currently mark Russian as published and English as
+unpublished. Both sites build, but only Russian articles enter the help index.
+
+`pnpm build:release-notes` writes `dist/release-notes.json` from the monthly sections of
+both release notes articles. The [RU workflow](.github/workflows/deploy-ru.yml) publishes
+this bundle with the site so the RU backend can poll it. The workflow builds the help
+index after the site upload and attaches both files to the GitHub release.
