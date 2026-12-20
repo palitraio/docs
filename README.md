@@ -8,6 +8,18 @@ at https://docs.palitra.io (Vercel), Russian at https://docs.ru.palitra.io (buck
 
 Content rules for authors and agents: [CLAUDE.md](CLAUDE.md).
 
+## Follow a paid traffic management task
+
+1. Add the client's brief to [project context](src/content/docs/en/project-settings/instructions.mdx)
+   and set channel budgets and KPIs in [media plans](src/content/docs/en/media-plans.mdx).
+2. Ask in [chat](src/content/docs/en/chat.mdx) which campaigns are overspending.
+   Review [Yandex Direct](src/content/docs/en/connectors/yandex-direct.md) permissions
+   before changing bids or daily budgets.
+3. Use [skills](src/content/docs/en/skills.mdx) for recurring checks and
+   [workflows](src/content/docs/en/workflows.mdx) to schedule actions with approvals.
+4. Review outcomes in the [action log](src/content/docs/en/action-log.mdx) and share
+   a dashboard or presentation from [artifacts](src/content/docs/en/artifacts.mdx).
+
 ## Run
 
 Use Node.js 22.12 or newer and the pnpm version pinned in [package.json](package.json).
