@@ -110,13 +110,13 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "**docs**: releasing v${VERSION} (${SHA::7}) — ${REASON}." >> "$GITHUB_STEP_SUMMARY"
 
-      # clean: false keeps the ledger/ checkout, which a clean would delete.
+      # The workspace root is not a git repository yet, so this checkout empties it, ledger/
+      # included; the scripts are checked out again before the deployment is recorded.
       - name: Checkout docs at the version's commit
         if: steps.decide.outputs.action == 'release'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.decide.outputs.sha }}
-          clean: false
           persist-credentials: false
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -217,6 +217,16 @@ jobs:
               --title "v${VERSION}" --notes "Help index and release notes built from ${SHA}." \
               --latest
           fi
+
+      - name: Checkout deploy again
+        if: steps.decide.outputs.action == 'release'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: palitraio/deploy
+          ref: main
+          path: ledger
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       # Not idempotent: it appends a deployment line, so it runs once, after everything else
       # succeeded.
