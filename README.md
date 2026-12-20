@@ -39,13 +39,15 @@ when `editions` / `sources` frontmatter is missing or invalid.
 
 ## Publish
 
-Merging to `main` publishes both sites:
-
-- Russian, docs.ru.palitra.io: `.github/workflows/deploy-ru.yml` runs on push to `main`, builds
-  with `./scripts/build-ru.sh` and syncs `dist/` to the `palitra-ru` bucket under `docs/` on
-  cloud.ru Object Storage.
+- Russian, docs.ru.palitra.io: each merge to `main` gets a version in the ledger
+  (`.github/workflows/version.yml`, tag `v<version>`). `.github/workflows/deploy-ru.yml` releases
+  the newest version once a night at 00:00 Moscow time, or the version given when dispatched by
+  hand: it builds that commit with `./scripts/build-ru.sh`, syncs `dist/` to the `palitra-ru`
+  bucket under `docs/` on cloud.ru Object Storage and attaches `help-index.json` and
+  `release-notes.json` to the GitHub release `v<version>`. Roll back by dispatching it with an
+  older version.
 - English, docs.palitra.io: Vercel's git integration builds `./scripts/build-en.sh` (see
-  `vercel.json`) and serves `dist/`.
+  `vercel.json`) on every merge to `main` and serves `dist/`.
 
 Pull requests run `.github/workflows/ci.yml` (tests, typecheck, both builds).
 
@@ -56,7 +58,8 @@ article (except `index` and `404`) of each locale with `published: true` in `src
 with the locale origin, anchor URL, editions and plain text. `HELP_INDEX_VERSION` sets its
 `version` (default `dev`).
 
-`.github/workflows/release.yml` runs on every push to `main`. Job `release` builds the index and
-publishes a GitHub release `docs-YYYY.MM.DD-<sha7>` with `help-index.json` as its asset.
-`palitraio/palitra-backend` downloads `releases/latest/download/help-index.json` when it builds
-its image, so a docs change reaches the chat with the next backend deploy.
+`.github/workflows/deploy-ru.yml` runs nightly (and on manual dispatch). It builds the index for the
+newest version in the version ledger and publishes a GitHub release `v<version>` (the tag
+`version.yml` puts on the merge) with `help-index.json` and `release-notes.json` as its assets,
+marked latest. `palitraio/palitra-backend` downloads `releases/latest/download/help-index.json`
+when it builds its image, so a docs change reaches the chat with the next backend deploy after that release.

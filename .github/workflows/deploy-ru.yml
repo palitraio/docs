@@ -1,49 +1,150 @@
-# Publishes docs.ru.palitra.io to cloud.ru Object Storage. The docs.palitra.io deploy is Vercel's
-# git integration (vercel.json) and is untouched by this file.
+# Publishes docs.ru.palitra.io to cloud.ru Object Storage and the help-index.json and
+# release-notes.json release assets, once a night, for the newest ledger version
+# (scripts/release_decide.py in palitraio/deploy). The docs.palitra.io deploy is Vercel's git
+# integration (vercel.json) and is untouched by this file.
 name: Deploy RU docs
 
 on:
-  push:
-    branches: [main]
+  schedule:
+    - cron: "0 21 * * *"
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 2026.12.80 (empty: the latest)"
+        required: false
+        type: string
 
-# A second push while the first sync is still running would interleave two versions in the
+# A second run while the first sync is still running would interleave two versions in the
 # bucket, and --delete makes that visible as missing pages rather than stale ones.
 concurrency:
   group: deploy-ru
   cancel-in-progress: false
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # the v<version> release, created with github.token
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Mint deploy-scoped app token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          owner: palitraio
+          repositories: deploy
+          permission-contents: write
+      # The ledger scripts only; the ledger itself is read and written through the GitHub API.
+      - name: Checkout deploy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: palitraio/deploy
+          ref: main
+          path: ledger
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
+      # A merge whose version.yml failed has no ledger line, so the nightly would silently
+      # leave it out. Record main's head here, and tag it as version.yml would; `record` is a
+      # no-op when the sha is already there. A line created here is a watchdog error below.
+      - name: Catch up the ledger
+        id: catchup
+        if: github.event_name == 'schedule'
+        env:
+          LEDGER_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          SHA=$(gh api "repos/${REPO}/commits/main" --jq .sha)
+          if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::main of ${REPO} resolved to '${SHA}', not a commit sha"; exit 1
+          fi
+          result=$(python3 ledger/scripts/version_ledger.py record \
+            --product docs --source docs --sha "$SHA")
+          echo "docs ${SHA}: ${result}"
+          if [ "$(jq -r .created <<<"$result")" = true ]; then
+            VERSION=$(jq -r .version <<<"$result")
+            # Before the tag: if tagging fails, the watchdog still names the version.
+            echo "created=v${VERSION} (${SHA::7})" >> "$GITHUB_OUTPUT"
+            python3 ledger/scripts/version_ledger.py tag \
+              --repo "$REPO" --version "$VERSION" --sha "$SHA"
+          fi
+      - name: Decide
+        id: decide
+        env:
+          LEDGER_TOKEN: ${{ steps.app-token.outputs.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          # Recorded with the deployment: deploy's release_decide.py orders releases by when
+          # their runs started.
+          echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          TRIGGER=manual
+          [ "$EVENT_NAME" = schedule ] && TRIGGER=schedule
+          ARGS=(--product docs --trigger "$TRIGGER")
+          [ -n "$REQUESTED" ] && ARGS+=(--version "$REQUESTED")
+          DECISION=$(python3 ledger/scripts/release_decide.py "${ARGS[@]}")
+          echo "$DECISION"
+          REASON=$(jq -r .reason <<<"$DECISION")
+          if [ "$(jq -r .action <<<"$DECISION")" = skip ]; then
+            echo "action=skip" >> "$GITHUB_OUTPUT"
+            echo "**docs**: nothing to release — ${REASON}." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          VERSION=$(jq -r .version <<<"$DECISION")
+          SHA=$(jq -r .components.docs <<<"$DECISION")
+          if ! [[ "$VERSION" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]+$ ]]; then
+            echo "::error::release_decide returned malformed version '${VERSION}'"; exit 1
+          fi
+          if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::release_decide returned malformed docs sha '${SHA}'"; exit 1
+          fi
+          {
+            echo "action=release"
+            echo "version=${VERSION}"
+            echo "sha=${SHA}"
+          } >> "$GITHUB_OUTPUT"
+          echo "**docs**: releasing v${VERSION} (${SHA::7}) — ${REASON}." >> "$GITHUB_STEP_SUMMARY"
+
+      # clean: false keeps the ledger/ checkout, which a clean would delete.
+      - name: Checkout docs at the version's commit
+        if: steps.decide.outputs.action == 'release'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.decide.outputs.sha }}
+          clean: false
           persist-credentials: false
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.decide.outputs.action == 'release'
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.decide.outputs.action == 'release'
         with:
           node-version: 22
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+        if: steps.decide.outputs.action == 'release'
 
       - name: Build the RU site
+        if: steps.decide.outputs.action == 'release'
         run: ./scripts/build-ru.sh
 
       # The RU installation's backend polls docs.ru.palitra.io/release-notes.json, so a docs
-      # merge reaches its "What's new" page without a backend image build. The version string
-      # is the one release.yml tags the same commit with.
+      # release reaches its "What's new" page without a backend image build. The version string
+      # is the release tag below.
       - name: Build release-notes.json
+        if: steps.decide.outputs.action == 'release'
+        env:
+          RELEASE_NOTES_VERSION: v${{ steps.decide.outputs.version }}
         run: |
           set -euo pipefail
-          RELEASE_NOTES_VERSION="docs-$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}" \
-            node scripts/build-release-notes.mjs
+          node scripts/build-release-notes.mjs
           test -s dist/release-notes.json
 
       # cloud.ru Object Storage, the palitra-ru bucket under docs/. cloud.ru resolves buckets by
@@ -59,6 +160,7 @@ jobs:
       # pagefind-entry.json, pagefind.js and the rest of its files are not, so those are always
       # revalidated; everything else is cached for five minutes.
       - name: Sync to Object Storage
+        if: steps.decide.outputs.action == 'release'
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.CLOUDRU_DOCS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.CLOUDRU_DOCS_SECRET_ACCESS_KEY }}
@@ -82,3 +184,67 @@ jobs:
             --cache-control 'no-cache'
           s3 dist/_astro/ s3://palitra-ru/docs/_astro/ --delete --size-only
           s3 dist/pagefind/ s3://palitra-ru/docs/pagefind/ --delete --size-only
+
+      # Built after the sync so help-index.json stays a release asset and is not published to
+      # the bucket with the pages.
+      - name: Build help-index.json
+        if: steps.decide.outputs.action == 'release'
+        env:
+          HELP_INDEX_VERSION: v${{ steps.decide.outputs.version }}
+        run: |
+          set -euo pipefail
+          pnpm build:help-index
+          test -s dist/help-index.json
+
+      # palitra-backend's image build downloads both assets from releases/latest, so latest must
+      # be the release of the version that is deployed: a rollback to an older version, or a
+      # re-run, re-marks that version's release as latest instead of leaving a newer one there.
+      - name: Publish the release
+        if: steps.decide.outputs.action == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          VERSION: ${{ steps.decide.outputs.version }}
+          SHA: ${{ steps.decide.outputs.sha }}
+        run: |
+          set -euo pipefail
+          files=(dist/help-index.json dist/release-notes.json)
+          if gh release view "v${VERSION}" --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload "v${VERSION}" "${files[@]}" --repo "$REPO" --clobber
+            gh release edit "v${VERSION}" --repo "$REPO" --latest
+          else
+            gh release create "v${VERSION}" "${files[@]}" --repo "$REPO" --verify-tag \
+              --title "v${VERSION}" --notes "Help index and release notes built from ${SHA}." \
+              --latest
+          fi
+
+      # Not idempotent: it appends a deployment line, so it runs once, after everything else
+      # succeeded.
+      - name: Record the deployment
+        if: steps.decide.outputs.action == 'release'
+        env:
+          LEDGER_TOKEN: ${{ steps.app-token.outputs.token }}
+          VERSION: ${{ steps.decide.outputs.version }}
+          STARTED_AT: ${{ steps.decide.outputs.started_at }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          KIND=manual
+          [ "$EVENT_NAME" = schedule ] && KIND=nightly
+          python3 ledger/scripts/version_ledger.py record-deploy --product docs \
+            --version "$VERSION" --kind "$KIND" --started-at "$STARTED_AT" \
+            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+      # GitHub mails the cron's author when this nightly fails, and nobody when version.yml,
+      # an app-token run, misses a merge. Runs after a failed step too, so a caught-up
+      # version is named even then.
+      - name: Watchdog
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        env:
+          CATCHUP: ${{ steps.catchup.outputs.created }}
+        run: |
+          set -euo pipefail
+          if [ -n "$CATCHUP" ]; then
+            echo "::error::version.yml missed the merge at main's head; the nightly recorded it as ${CATCHUP}"
+            exit 1
+          fi
