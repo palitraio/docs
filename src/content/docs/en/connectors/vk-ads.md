@@ -3,6 +3,7 @@ title: VK Ads
 description: How to connect VK Ads, what data Palitra loads, and what the agent can do.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/skills/domain/models/availability.py
   - palitra-backend/src/connectors/vk/vendor_manifest.yaml
   - palitra-backend/src/connectors/vk/account_grant.py
   - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
@@ -129,6 +130,9 @@ Data is refreshed every 6 hours. On every sync Palitra re-checks the last two we
 downloads again the days whose totals changed in the cabinet.
 
 ## What the agent can do
+
+With VK Ads connected, the project gets the agent skills `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`. See
+[Skills](/skills/).
 
 The agent works with VK Ads through tools — more than a hundred of them, one for each VK Ads
 API method. You see the list and the permissions on the "Permissions" step. If VK granted only

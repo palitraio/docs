@@ -54,6 +54,9 @@ sources:
   - palitra-backend/src/modules/skills/api/skill_import_router.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/seeding.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/workflow_builder.py
+  - palitra-backend/src/modules/skills/domain/models/availability.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
+  - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
   - palitra-backend/src/modules/chat/infrastructure/langgraph/use_skill_tool.py
   - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
@@ -86,11 +89,11 @@ The first skill in the list is selected when the section opens.
 
 The list has three groups:
 
-| Group                 | Label on the card | Where it applies                                                     |
-| --------------------- | ----------------- | -------------------------------------------------------------------- |
-| "Built-in skills"     | "SYSTEM"          | Ship with Palitra and exist in every project. They can't be changed. |
-| "Organization skills" | "ORG"             | Shared by every project in the organization.                         |
-| "Project skills"      | "PROJECT"         | This project only.                                                   |
+| Group                 | Label on the card | Where it applies                             |
+| --------------------- | ----------------- | -------------------------------------------- |
+| "Built-in skills"     | "SYSTEM"          | Ship with Palitra. They can't be changed.    |
+| "Organization skills" | "ORG"             | Shared by every project in the organization. |
+| "Project skills"      | "PROJECT"         | This project only.                           |
 
 When skills in different groups share a name, the agent uses the project skill first, then the
 organization skill, then the built-in one. A skill hidden by an enabled skill of the same name in
@@ -99,18 +102,23 @@ doesn't use it.
 
 Built-in skills:
 
-| Skill                    | What it does                                                                                                                             |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `anomaly-detection`      | Finds unusual jumps in spend, clicks, CTR, CPC, conversions and CPA and explains their likely causes.                                    |
-| `report-weekly`          | Builds a weekly cross-channel summary with charts and a downloadable report.                                                             |
-| `budget-pacing`          | Compares actual spend with the active media plan and flags channels spending faster or slower than planned.                              |
-| `optimize-campaigns`     | Reviews campaign performance and proposes bid and budget changes.                                                                        |
-| `optimize-keywords`      | Reviews keywords and recommends bid, match-type and negative-keyword changes.                                                            |
-| `analyze-search-queries` | Mines search queries for new keywords and negatives.                                                                                     |
-| `audit-ad-quality`       | Checks ads for broken links, missing extensions, spelling errors and landing-page mismatch.                                              |
-| `event-setup`            | Sets up the project's event registry and the connectors' event mapping: studies the data, proposes a plan and applies it once you agree. |
-| `skill-creator`          | Creates or changes a skill right in chat.                                                                                                |
-| `workflow-builder`       | Builds, changes and runs a workflow in chat: drafts numbered steps, saves after your yes, trial run first.                               |
+Advertising skills come with an ad connector: a project has one only while at least one of the
+connectors in the "Available with" column is connected to it. Without such a connector the skill
+is not in the list or in `/`, and the agent doesn't use it. With both Yandex.Direct and VK Ads
+connected, the skill is listed once.
+
+| Skill                    | Available with        | What it does                                                                                                                             |
+| ------------------------ | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `anomaly-detection`      | Yandex.Direct, VK Ads | Finds unusual jumps in spend, clicks, CTR, CPC, conversions and CPA and explains their likely causes.                                    |
+| `report-weekly`          | Yandex.Direct, VK Ads | Builds a weekly cross-channel summary with charts and a downloadable report.                                                             |
+| `budget-pacing`          | Yandex.Direct, VK Ads | Compares actual spend with the active media plan and flags channels spending faster or slower than planned.                              |
+| `optimize-campaigns`     | Yandex.Direct, VK Ads | Reviews campaign performance and proposes bid and budget changes.                                                                        |
+| `optimize-keywords`      | Yandex.Direct         | Reviews keywords and recommends bid, match-type and negative-keyword changes.                                                            |
+| `analyze-search-queries` | Yandex.Direct         | Mines search queries for new keywords and negatives.                                                                                     |
+| `audit-ad-quality`       | Yandex.Direct, VK Ads | Checks ads for broken links, missing extensions, spelling errors and landing-page mismatch.                                              |
+| `event-setup`            | Every project         | Sets up the project's event registry and the connectors' event mapping: studies the data, proposes a plan and applies it once you agree. |
+| `skill-creator`          | Every project         | Creates or changes a skill right in chat.                                                                                                |
+| `workflow-builder`       | Every project         | Builds, changes and runs a workflow in chat: drafts numbered steps, saves after your yes, trial run first.                               |
 
 ## How the agent uses skills in chat
 
@@ -169,7 +177,8 @@ Click the switch in the card's header, next to the "…" menu. A disabled skill 
 marked "(disabled)", but the agent doesn't load it and `/` doesn't offer it.
 
 A built-in skill is enabled or disabled for the whole organization at once, in every project. The
-organization's owner and admins can do this.
+organization's owner and admins can do this. An advertising skill is switched from a project where
+its connector is connected: other projects don't list it.
 
 ## Create a skill
 

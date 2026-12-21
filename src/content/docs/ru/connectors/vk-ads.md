@@ -3,6 +3,7 @@ title: VK Реклама
 description: Как подключить VK Рекламу, какие данные загружает Палитра и что умеет агент.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/skills/domain/models/availability.py
   - palitra-backend/src/connectors/vk/vendor_manifest.yaml
   - palitra-backend/src/connectors/vk/account_grant.py
   - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
@@ -133,6 +134,9 @@ VK Реклама не отдаёт разбивку по ключевым фр�
 две недели и загружает заново дни, итоги по которым в кабинете изменились.
 
 ## Что умеет агент
+
+С подключённой VK Рекламой в проекте появляются навыки агента `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`.
+Подробнее — в статье [Навыки](/skills/).
 
 Агент работает с VK Рекламой через инструменты — их больше сотни, по одному на каждый метод API
 VK Рекламы. Список и разрешения видны на шаге «Разрешения». Если при авторизации VK выдал

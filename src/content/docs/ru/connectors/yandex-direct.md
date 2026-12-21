@@ -3,6 +3,7 @@ title: Яндекс Директ
 description: Как подключить Яндекс Директ, какие данные загружает Палитра и что умеет агент.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/skills/domain/models/availability.py
   - palitra-backend/src/connectors/yandex/vendor_manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/extractor.py
@@ -111,6 +112,9 @@ sources:
 вошли.
 
 ## Что умеет агент
+
+С подключённым Директом в проекте появляются навыки агента `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`,
+`optimize-keywords` и `analyze-search-queries`. Подробнее — в статье [Навыки](/skills/).
 
 Агент работает с Директом через инструменты. Их список и разрешения видны на шаге
 «Разрешения».
