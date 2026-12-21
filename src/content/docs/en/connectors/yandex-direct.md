@@ -3,6 +3,7 @@ title: Yandex.Direct
 description: How to connect Yandex.Direct, what data Palitra loads, and what the agent can do.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/skills/domain/models/availability.py
   - palitra-backend/src/connectors/yandex/vendor_manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/extractor.py
@@ -109,6 +110,9 @@ no need to sign in to Yandex again, pick the saved credentials. The setup wizard
 does not ask for a login and connects the account you signed in with.
 
 ## What the agent can do
+
+With Yandex.Direct connected, the project gets the agent skills `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`,
+`optimize-keywords` and `analyze-search-queries`. See [Skills](/skills/).
 
 The agent works with Yandex.Direct through tools. You see the list and the permissions on the
 "Permissions" step.
