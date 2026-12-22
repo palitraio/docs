@@ -3,6 +3,8 @@ title: Воркфлоу
 description: Как создать воркфлоу в редакторе, настроить триггеры и подтверждения, запустить его и разобраться в истории запусков, статусах и ошибках.
 editions: [saas, byoc]
 sources:
+  - palitra-frontend/components/workflow-editor/config-forms/DelayForm.tsx
+  - palitra-backend/src/modules/workflow_engine/domain/services/delay_schedule.py
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/layout.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/page.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/history/page.tsx
@@ -215,6 +217,8 @@ import Screenshot from "@/components/Screenshot.astro";
 | «Базовые»               | «HTTP-запрос», «Скрипт», «Экспорт файла»                                                                                                                               |
 | «Проверка человеком»    | «Уведомление»                                                                                                                                                          |
 | «Документация»          | «Заметка»                                                                                                                                                              |
+
+Шаг «Задержка» ждёт не больше 365 дней: заданный интервал или до указанного времени.
 
 Правой кнопкой мыши по шагу открывается меню: «Выполнить шаг», «Выполнить отсюда»,
 «Настроить», «Переименовать», «Деактивировать» (или «Активировать»), «Копировать»,

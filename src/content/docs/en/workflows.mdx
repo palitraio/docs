@@ -3,6 +3,8 @@ title: Workflows
 description: How to build a workflow in the editor, set up triggers and approvals, run it, and read the run history, statuses and errors.
 editions: [saas, byoc]
 sources:
+  - palitra-frontend/components/workflow-editor/config-forms/DelayForm.tsx
+  - palitra-backend/src/modules/workflow_engine/domain/services/delay_schedule.py
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/layout.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/page.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/history/page.tsx
@@ -218,6 +220,8 @@ The "Nodes" panel groups the nodes:
 | "Core"                | "HTTP Request", "Script", "Export File"                                                                                             |
 | "Human Review"        | "Notification"                                                                                                                      |
 | "Documentation"       | "Sticky note"                                                                                                                       |
+
+A "Delay" step waits at most 365 days, either for a time interval or until a set time.
 
 Right-click a step for its menu: "Execute Step", "Execute from here", "Configure", "Rename",
 "Deactivate" (or "Activate"), "Copy", "Duplicate", "Tidy up workflow" and "Delete". The
