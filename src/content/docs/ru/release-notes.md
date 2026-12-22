@@ -60,6 +60,7 @@ sources:
   - palitra-frontend/components/scheduling/scheduled-task-dialog.ru.messages.json
   - palitra-frontend/components/scheduling/allowed-actions-field.ru.messages.json
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.ru.messages.json
+  - palitra-backend/src/gateway/infrastructure/mcp/skills.py
 ---
 
 Здесь собраны заметные изменения Палитры по месяцам, от новых к старым. Месяц совпадает с
@@ -75,6 +76,9 @@ sources:
 
 ## 2026.12
 
+- **Навыки во внешних AI-клиентах.** Клиент, подключённый к Палитре по MCP и поддерживающий
+  расширение Skills, показывает навыки проекта рядом со своими и загружает их, когда этого требует
+  задача. [Подробнее](/skills/#навыки-во-внешних-ai-клиентах)
 - **Воркфлоу сами ждут подтверждения.** Запуск приостанавливается перед действием коннектора,
   которое требует участия человека, и присылает уведомление. Шаг «Согласование» убран, в том числе
   из сохранённых воркфлоу: проверьте те, где была ветка отклонения, а запуски, ждавшие на этом

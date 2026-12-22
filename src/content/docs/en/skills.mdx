@@ -65,6 +65,9 @@ sources:
   - palitra-backend/src/modules/chat/infrastructure/langgraph/sandbox_sync.py
   - palitra-backend/src/modules/chat/infrastructure/storage/sandbox_work_store.py
   - palitra-backend/src/modules/chat/domain/services/skill_history.py
+  - palitra-backend/src/gateway/infrastructure/mcp/skills.py
+  - palitra-backend/src/capabilities/domain/toolsets.py
+  - palitra-frontend/components/oauth/consent-toolset-item.tsx
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -356,6 +359,28 @@ other files become the skill's resources. A package holds up to 50 files and 100
 If the package is malformed, the dialog shows "This package is not valid or is incompatible.
 Please check the file and try again.". If a skill with that name already exists in the chosen
 scope, or the package is too large, you see "Could not import skill".
+
+## Skills in external AI clients
+
+An external AI client connected to Palitra over MCP can show Palitra's skills among its own and
+load one when a task calls for it. Only clients that support the Skills extension of MCP do this:
+check your client's documentation. The connection needs access to "Skills", which you grant on the
+consent screen when you connect the client.
+
+The list follows the project the assistant is working in, so ask it to select a project first:
+
+- **With a project selected**, the client sees the same enabled skills as the agent in that
+  project's chat, including the advertising skills that come with its ad connectors.
+- **With no project selected**, it sees only the organization's skills and the built-in skills that
+  need no ad connector: `event-setup`, `skill-creator` and `workflow-builder`. A disabled skill is
+  not listed.
+
+If the list still looks as it did before you switched projects or connected a connector, reconnect
+the client.
+
+Loading a skill changes nothing in Palitra: the client receives the instructions and the attached
+files. What the assistant does next depends on the access you gave the connection. Palitra does not
+run a skill's scripts for an external client.
 
 ## Who can do what
 
