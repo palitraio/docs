@@ -76,8 +76,8 @@ so some of the latest ones may not be available yet.
 ## 2026.12
 
 - **Skills in external AI clients.** A client connected to Palitra over MCP that supports the MCP
-  Skills extension shows the project's skills among its own and loads them when a task calls for
-  it. [Learn more](/skills/#skills-in-external-ai-clients)
+  Skills extension can show the project's skills among its own and load them when a task calls
+  for it. [Learn more](/skills/#skills-in-external-ai-clients)
 - **Workflows wait for approval on their own.** A run pauses before a connector action that needs
   a person and sends a notification. The "Approval" step is gone, from saved workflows too: check
   those that had a "rejected" branch, and run again any run that was waiting at the step. The agent
