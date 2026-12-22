@@ -23,7 +23,7 @@ sources:
   - palitra-frontend/lib/types/notifications.ts
   - palitra-backend/src/composition/devices/offline_notifier.py
   - palitra-backend/src/modules/notifications/infrastructure/i18n/catalog/en.json
-  - palitra-backend/src/composition/chat/scheduled_task_notice.py
+  - palitra-backend/src/composition/automations/notice.py
   - palitra-frontend/lib/auth/use-can-mutate-project.ts
   - palitra-frontend/lib/api/use-mutation-error.ts
   - palitra-backend/src/modules/notifications/application/services/notification_routing_service.py
@@ -124,17 +124,17 @@ The events you can pick:
 - "Monitor fired"
 - "Monitor expired"
 - "Monitor stopped"
-- "Computer offline": a scheduled task, background task or monitor could not open the browser
+- "Computer offline": an automation, background task or monitor could not open the browser
   because the [Palitra app](/getting-started/desktop-app/#when-the-computer-is-offline) on your
   computer is closed
-- "Scheduled task missed": a [one-off task](/chat/#one-off-task) didn't start within 15 minutes
+- "Automation missed": a [one-off automation](/automations/#one-off-automations) didn't start within 15 minutes
   of its set time and won't run
-- "Scheduled task failed": a one-off task couldn't start, or its run failed partway
-- "Scheduled task awaiting approval": a one-off task's run is waiting for someone to approve an
+- "Automation failed": a one-off automation couldn't start, or its run failed partway
+- "Automation awaiting approval": a one-off automation's run is waiting for someone to approve an
   action in its chat; the notice links to that chat
 
-Monitor events, "Computer offline" and one-off task events go to you alone, as the author of the
-monitor or task, so they can't be picked for groups.
+Monitor events, "Computer offline" and one-off automation events go to you alone, as the author of the
+monitor or automation, so they can't be picked for groups.
 
 ## Bind a Telegram group
 
@@ -162,7 +162,7 @@ routing."
 
 ### Choose events for a group
 
-A group's card lists "Events posted to this group". Monitor events, one-off task events and
+A group's card lists "Events posted to this group". Monitor events, one-off automation events and
 "Computer offline" are not on it: they are personal and never reach a group.
 
 1. Tick the events you want.

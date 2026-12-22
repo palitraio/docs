@@ -1,0 +1,198 @@
+---
+title: Automations
+description: Prompts the agent runs on its own, on a schedule or once at a set time — how to create and manage them, approvals, notifications, roles and plans.
+editions: [saas, byoc]
+sources:
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/layout.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/page.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/history/page.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/automations-page.en.messages.json
+  - palitra-frontend/components/automations/automations-tabs.tsx
+  - palitra-frontend/components/automations/automations-tabs.en.messages.json
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/[automationId]/page.tsx
+  - palitra-frontend/components/automations/AutomationDialog.tsx
+  - palitra-frontend/components/automations/automation-list.tsx
+  - palitra-frontend/components/automations/automation-list.en.messages.json
+  - palitra-frontend/components/automations/automation-groups.ts
+  - palitra-frontend/components/automations/automation-runs-feed.tsx
+  - palitra-frontend/components/automations/automation-detail.tsx
+  - palitra-frontend/components/automations/automation-detail.en.messages.json
+  - palitra-frontend/components/automations/automation-plan-notice.tsx
+  - palitra-frontend/components/automations/automation-plan-notice.en.messages.json
+  - palitra-backend/src/modules/automations/application/services/once_dispatcher.py
+  - palitra-frontend/components/automations/automation-dialog.en.messages.json
+  - palitra-frontend/components/automations/allowed-actions-field.tsx
+  - palitra-frontend/components/automations/allowed-actions-field.en.messages.json
+  - palitra-frontend/components/automations/once-schedule-fields.tsx
+  - palitra-frontend/components/automations/once-automation-fields.tsx
+  - palitra-frontend/components/automations/once-outcome-badge.en.messages.json
+  - palitra-frontend/components/billing/feature-gates.en.messages.json
+  - palitra-frontend/components/layout/AppSidebar.tsx
+  - palitra-frontend/components/layout/app-sidebar.en.messages.json
+  - palitra-frontend/components/chat/chat-composer.en.messages.json
+  - palitra-frontend/lib/scheduling/cron-presets.ts
+  - palitra-backend/src/modules/automations/api/automation_router.py
+  - palitra-backend/src/modules/automations/application/dtos/automation_dtos.py
+  - palitra-backend/src/modules/automations/domain/services/once_schedule.py
+  - palitra-backend/src/capabilities/declarations/automations.py
+  - palitra-backend/src/composition/automations/notice.py
+  - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+---
+
+An automation is a prompt the agent runs on its own, without you: on a schedule ("every Monday
+at 9:00") or once at a set time ("start the campaign tomorrow at 9:00"). Each run creates a new
+chat, which you can open to read what the agent did.
+
+Automations are in the "Automations" section of the sidebar, after "Workflows". Shortcut: `⌘U`
+(on Windows and Linux, `Ctrl+U`).
+
+## Plans and roles
+
+Automations are available on the Pro, Scale and Enterprise plans. On Starter you can't create
+automations. If the project has none, the page shows "Automations aren't included in your plan"
+with an upgrade hint. Automations created before a move to Starter don't run: scheduled
+runs are skipped, and a one-off automation that comes due fails, with a notification to the
+member who created it. The page lists them under a notice that says so. You can still pause,
+cancel and delete them; "Run now", "Resume" and editing are locked until you move to a plan
+that includes automations. A recurring automation you leave active starts running again on
+its schedule after the upgrade.
+
+- A project manager and the organization's owner and admins create, change, pause, run and
+  delete automations.
+- Other project members, such as viewers, see the list with each automation's schedule and next run.
+  They don't see the "Run history" tab, the last-run column or the "New automation" button, and
+  can't open an automation's run history.
+
+## The list
+
+The page has the tabs "Automations" and "Run history" (the "Run history" tab is for managers only)
+and a search box, "Search automations…", that looks in names and prompts.
+
+On the "Automations" tab, automations are in groups with a count:
+
+- "Active" — repeating automations that are on, and one-off automations that are waiting or
+  running;
+- "Paused" — repeating automations that are turned off;
+- "Finished" — one-off automations that are done, failed, missed or cancelled.
+
+A group with nothing in it is not shown. Each row has the "Name", the "Next run" and, for
+managers, the "Last run" with its status — "Running", "Awaiting approval", "Done" or "Failed" —
+and the time. Click a row to open the automation's page. With no automations the page says "No
+automations yet"; if the search finds nothing, "No automations match your search."
+
+The "Run history" tab lists the latest runs of all the project's automations, newest first. Click
+"Open chat" to read a run. With no runs you'll see "No runs yet."
+
+### The ⋯ menu
+
+Managers have a "Actions for …" menu (⋯) on every row:
+
+- "Run now" — run the automation outside its schedule; you'll see "Run started". Repeating
+  automations only;
+- "Pause" / "Resume" — turn a repeating automation off or back on;
+- "Delete" — after confirmation, "Are you sure you want to delete “…”? This action cannot be
+  undone." Chats created by past runs stay.
+
+## Create an automation
+
+1. Click "New automation". Alternatively, type a prompt in the chat composer and run the
+   `/schedule` command (its menu entry reads "Schedule this as a recurring task"): the window
+   opens with your text as the prompt.
+2. In the "New automation" window fill in:
+   - "Name" — required;
+   - "Description" — optional;
+   - "Prompt" — required: what the agent should do on each run.
+3. Under "Schedule" pick "Repeat on a schedule" or "Once". The choice can't be changed after the
+   automation is created.
+4. For a repeating automation pick a "Frequency": "Hourly", "Daily", "Weekly", "Monthly" or
+   "Custom (cron)". Daily, weekly (on Mondays) and monthly (on the 1st) runs happen at 9:00 in the
+   project's time zone. For "Custom (cron)" enter a "Cron expression", for example `0 9 * * 1` —
+   every Monday at 9:00 AM. If the expression doesn't parse, the field shows "Not a valid cron
+   expression. Use five fields, e.g. “0 9 \* \* 1”."
+5. Optionally open "More options":
+   - "Chat title template" — placeholders `{{name}}` and `{{date}}`; leave it empty for the
+     default title;
+   - "Max tokens" — a limit on the answer;
+   - "Model" — the model for this automation.
+6. Click "Save".
+
+An empty required field shows "This field is required". If the model list says "Couldn’t load
+models — the automation will use the default model.", the automation still saves.
+
+## One-off automations
+
+A one-off automation runs once at a set moment, for example "turn the campaign on tomorrow at
+9:00".
+
+1. In the "New automation" window, under "Schedule", pick "Once".
+2. Set "Date and time" and "Time zone" (the project's time zone by default). The time must be in
+   the future and no more than a year ahead. A time the clocks skip can't be chosen.
+3. Optionally tick "Actions without confirmation": up to 20 connector actions that usually need
+   approval. When the automation runs, it performs them without asking again.
+4. Click "Save". By saving the automation you consent to the ticked actions.
+
+Instead of a switch, a one-off automation has a status: "Waiting", "Running", "Done", "Failed",
+"Missed" or "Cancelled". If it doesn't start within 15 minutes of the set time, it becomes
+"Missed" and won't run. While it is "Waiting" you can edit it, or cancel it with "Cancel
+automation" on its page; a cancelled automation stays in the list. A one-off automation has no
+"Run now" and no pause.
+
+### Create one from chat
+
+The agent can set up a one-off automation too: ask in chat, for example, "start the campaign
+tomorrow at 9:00". The agent proposes the automation as an action card; nothing is created until a
+person approves it. By approving the card you also consent to the actions the automation will
+perform without confirmation.
+
+## Approvals
+
+Nobody watches an automation's chat while it runs, so the agent can't ask you in the moment.
+
+- Actions you ticked under "Actions without confirmation" go through without a question.
+- Any other action that needs approval, and any deletion — removing entries from lists
+  included — pauses the run. The run's status becomes "Awaiting approval" and you get a
+  notification. Open the run's chat and approve or decline the card, or answer from the
+  notification; the first answer wins.
+- If nobody answers within 24 hours, the action is declined and the run goes on without it.
+
+"Auto" mode doesn't apply in automation runs. See [Chats](/chat/#approve-an-agent-action) for
+approval cards.
+
+## The automation's page
+
+Click an automation to open its page. For a repeating automation the status is "Active" or
+"Paused". The page shows "Description", "Repeats", "Chat title template", "Next run" and
+"Instructions" (the prompt); a one-off automation shows "Runs" with the time zone and the
+"Actions without confirmation" list with who allowed them and when. The buttons are "Run now",
+"Edit" and "Delete"; "Cancel automation" for a one-off one that is waiting. "All automations"
+goes back to the list.
+
+For managers, "History" lists every run with its date and a status icon: completed, failed,
+running or waiting for approval. Click a run to open its chat. With no runs you'll see "No runs
+yet".
+
+## Notifications
+
+Palitra tells an automation's author about a one-off automation that was missed, one that failed
+to start or failed partway, and one waiting for an action to be approved. The events are
+"Automation missed", "Automation failed" and "Automation awaiting approval"; you choose where
+they arrive in [Notifications](/project-settings/notifications/). The notice links to the
+automation's page, or for an approval to the run's chat.
+
+## Errors and messages
+
+| Message                                   | What to do                                                     |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| "Couldn’t load automations"               | Click "Retry".                                                 |
+| "Couldn’t run the automation"             | Try "Run now" again.                                           |
+| "Couldn’t update the automation"          | Try pausing or resuming again.                                 |
+| "Couldn’t save the automation"            | Check the fields and click "Save" again.                       |
+| "The automation can no longer be changed" | It already started or was cancelled; the page shows its state. |
+| "Couldn’t load runs"                      | Click "Retry".                                                 |
+
+## Related articles
+
+- [Chats](/chat/)
+- [Workflows](/workflows/)
+- [Notifications](/project-settings/notifications/)
+- [For project managers](/getting-started/manager/)

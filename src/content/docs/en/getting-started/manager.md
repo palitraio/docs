@@ -43,7 +43,7 @@ project's data:
 - "Ask the agent about your campaigns"
 - "Manage your ads right from the chat"
 - "Tell the agent about your project"
-- "Schedule a task"
+- "Set up an automation"
 - "Get reports in Telegram"
 - "Build your first workflow"
 

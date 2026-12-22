@@ -178,7 +178,7 @@ the computer is off, the agent says it cannot reach the browser.
 
 ### When the computer is offline
 
-When a task runs without you (a scheduled chat, a background task, or a monitor that fired) and
+When a task runs without you (an [automation](/automations/), a background task, or a monitor that fired) and
 the app on your computer is closed, the agent carries on without the browser. You get a
 notification "Your computer with Palitra is offline": "Open Palitra on your computer so the
 task «…» can work in the browser". For one chat it comes at most once a day.
@@ -208,7 +208,7 @@ answered by an accidental click.
 «Запрещены» (Denied). «Удалить» (Remove) takes a site off the list, and the agent asks again
 next time.
 
-In scheduled chats nobody is there to answer, so the agent works only on sites allowed with
+In automation runs nobody is there to answer, so the agent works only on sites allowed with
 «Всегда».
 
 ### Approving browser actions
@@ -229,10 +229,10 @@ important. The check counts against your organization's AI spending limit.
   but the form around it is not (for example "Next" in a payment form), the form decides. If
   Palitra could not assess the action, it asks as well.
 
-This holds in every chat, including "Auto" mode, scheduled chats and background tasks. "Auto"
+This holds in every chat, including "Auto" mode, automation runs and background tasks. "Auto"
 mode does not approve these actions, and they have no "Allow in this chat" or "Always allow"
 buttons. If nobody answers the card, the action is rejected automatically, like other actions:
-after 24 hours in a scheduled chat.
+after 24 hours in an automation run.
 
 An [action card](/chat/#approve-an-agent-action) appears in the chat, for example "Browser:
 click". It shows what the app saw on the page, not the agent's words: the site, the element and
