@@ -261,6 +261,10 @@ previous step and what it returned. To test a step without running the whole wor
 "Execute step". If the previous steps have no data yet, Palitra offers "Execute previous nodes"
 or entering mock data by hand ("or set mock data"). Mock data is JSON.
 
+"Execute step" and "Execute previous nodes" also run the earlier steps that have no data ready.
+Some results, such as lists, aren't reused, so such a step runs again. "Connector Action" steps in
+"Live" mode among them apply their changes right away, without approval.
+
 <Screenshot
   id="workflows-node-config"
   alt="A step's settings dialog with the Parameters and Settings tabs and the Input and Output panels"
@@ -399,9 +403,9 @@ when:
   tool is set to "Always Allow".
 
 Other "Always Allow" actions run without a pause, and blocked ones don't run at all. A trial run,
-a step in "Dry run" mode and "Execute from here" don't pause: they change nothing. "Execute step"
-doesn't wait for approval either, so on a "Connector Action" step in "Live" mode it applies the
-change right away.
+a step in "Dry run" mode and "Execute from here" don't pause: they change nothing. "Execute step" and "Execute previous
+nodes" don't wait for approval either: every "Connector Action" step in "Live" mode that they run,
+earlier steps included, applies its change right away.
 
 ### Make the decision
 
@@ -442,7 +446,8 @@ and Slack have "Approve" and "Reject" buttons.
 The editor no longer has an "Approval" step. It was removed from saved workflows: what followed
 "approved" is connected straight to the previous step, and steps reachable only through
 "rejected" are left unconnected and marked "Not connected to a trigger — this step never
-runs".
+runs". Runs that were waiting at the old step when the update shipped fail with "The approval step
+was removed from workflows; run the workflow again."
 
 A **"Notification"** step sends a message. Choose the "Channel Type" (Telegram, Slack or
 Email) and the "Destination", and write the "Message". For Telegram and Slack the destination is
@@ -541,7 +546,8 @@ from the canvas.
 **Debug runs.** "Execute from here" in a step's menu (or the button in its settings) runs the
 workflow from that step, using the earlier steps' data from previous runs. Such a run isn't
 kept in the history, doesn't use the monthly run limit, and its connector actions don't apply
-changes. "Execute Step" tests a single step.
+changes. "Execute Step" tests the chosen step but also runs the earlier steps that have no data ready; see
+[Configure a step](#configure-a-step).
 
 Every regular run, whether by button, event or webhook, counts toward the plan's
 monthly run limit.
