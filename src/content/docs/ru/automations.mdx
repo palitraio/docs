@@ -3,8 +3,12 @@ title: Автоматизации
 description: Промпты, которые агент выполняет сам — по расписанию или один раз в заданное время — как создавать и вести автоматизации, подтверждения, уведомления, роли и тарифы.
 editions: [saas, byoc]
 sources:
-  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/page.tsx
-  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/automations-page.ru.messages.json
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/layout.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/page.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/history/page.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/automations-page.ru.messages.json
+  - palitra-frontend/components/automations/automations-tabs.tsx
+  - palitra-frontend/components/automations/automations-tabs.ru.messages.json
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/[automationId]/page.tsx
   - palitra-frontend/components/automations/AutomationDialog.tsx
   - palitra-frontend/components/automations/automation-list.tsx
@@ -57,13 +61,13 @@ sources:
 - Менеджер проекта, владелец и администратор организации создают, меняют, ставят на паузу,
   запускают и удаляют автоматизации.
 - Остальные участники проекта, например наблюдатели, видят список с расписанием и временем
-  следующего запуска каждой автоматизации. Вкладки «Запуски», колонки «Последний запуск» и кнопки
-  «Новая автоматизация» у них нет, историю запусков автоматизации они открыть не могут.
+  следующего запуска каждой автоматизации. Вкладки «История запусков», колонки «Последний запуск» и
+  кнопки «Новая автоматизация» у них нет, историю запусков автоматизации они открыть не могут.
 
 ## Список
 
-На странице вкладки «Автоматизации» и «Запуски» (вкладка «Запуски» — только для менеджеров) и поле
-поиска «Поиск автоматизаций…» — оно ищет по названиям и промптам.
+На странице вкладки «Автоматизации» и «История запусков» (вкладка «История запусков» — только для
+менеджеров) и поле поиска «Поиск автоматизаций…» — оно ищет по названиям и промптам.
 
 На вкладке «Автоматизации» автоматизации собраны в группы со счётчиком:
 
@@ -77,8 +81,8 @@ sources:
 временем. Нажмите на строку, чтобы открыть страницу автоматизации. Если автоматизаций нет, страница
 пишет «Автоматизаций пока нет»; если поиск ничего не нашёл — «Ничего не найдено.»
 
-Вкладка «Запуски» показывает последние запуски всех автоматизаций проекта, новые сверху. Нажмите
-«Открыть чат», чтобы прочитать запуск. Если запусков нет — «Запусков пока нет.»
+Вкладка «История запусков» показывает последние запуски всех автоматизаций проекта, новые сверху.
+Нажмите «Открыть чат», чтобы прочитать запуск. Если запусков нет — «Запусков пока нет.»
 
 ### Меню ⋯
 

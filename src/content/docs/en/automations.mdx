@@ -3,8 +3,12 @@ title: Automations
 description: Prompts the agent runs on its own, on a schedule or once at a set time — how to create and manage them, approvals, notifications, roles and plans.
 editions: [saas, byoc]
 sources:
-  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/page.tsx
-  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/automations-page.en.messages.json
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/layout.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/page.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/history/page.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/automations-page.en.messages.json
+  - palitra-frontend/components/automations/automations-tabs.tsx
+  - palitra-frontend/components/automations/automations-tabs.en.messages.json
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/[automationId]/page.tsx
   - palitra-frontend/components/automations/AutomationDialog.tsx
   - palitra-frontend/components/automations/automation-list.tsx
@@ -55,14 +59,14 @@ its schedule after the upgrade.
 
 - A project manager and the organization's owner and admins create, change, pause, run and
   delete automations.
-- Other project members, such as viewers, see the list with each automation's schedule and next
-  run. They don't see the "Runs" tab, the last-run column or the "New automation" button, and
+- Other project members, such as viewers, see the list with each automation's schedule and next run.
+  They don't see the "Run history" tab, the last-run column or the "New automation" button, and
   can't open an automation's run history.
 
 ## The list
 
-The page has the tabs "Automations" and "Runs" (the "Runs" tab is for managers only) and a search
-box, "Search automations…", that looks in names and prompts.
+The page has the tabs "Automations" and "Run history" (the "Run history" tab is for managers only)
+and a search box, "Search automations…", that looks in names and prompts.
 
 On the "Automations" tab, automations are in groups with a count:
 
@@ -76,7 +80,7 @@ managers, the "Last run" with its status — "Running", "Awaiting approval", "Do
 and the time. Click a row to open the automation's page. With no automations the page says "No
 automations yet"; if the search finds nothing, "No automations match your search."
 
-The "Runs" tab lists the latest runs of all the project's automations, newest first. Click
+The "Run history" tab lists the latest runs of all the project's automations, newest first. Click
 "Open chat" to read a run. With no runs you'll see "No runs yet."
 
 ### The ⋯ menu
