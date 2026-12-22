@@ -60,6 +60,11 @@ sources:
   - palitra-backend/src/modules/chat/infrastructure/langgraph/use_skill_tool.py
   - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+  - palitra-frontend/components/skills/script-warnings.tsx
+  - palitra-backend/src/modules/skills/domain/services/script_checks.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/sandbox_sync.py
+  - palitra-backend/src/modules/chat/infrastructure/storage/sandbox_work_store.py
+  - palitra-backend/src/modules/chat/domain/services/skill_history.py
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -254,6 +259,46 @@ Limits:
 A file's "…" menu has "Download", "Overwrite" and "Remove". Clicking a text file opens it in an
 editor — click "Save" after editing. Built-in skills' files can only be viewed and
 downloaded.
+
+### Script checks on upload
+
+Palitra checks every Python script under "Scripts" when you create a skill, upload, overwrite or
+save a file, and import a package.
+
+- A script that does not parse as Python 3.13 is not saved. The error names the file, the line
+  and the reason, such as `scripts/report.py:3: invalid syntax`. A package with such a script is
+  not imported at all.
+- A script that uses paths the sandbox will not have is saved, and a "Skill scripts: warnings"
+  notification lists the places. For example, the old `/workspace/scripts` or
+  `/workspace/assets` paths, a file under "References", or an absolute path outside
+  `/workspace`.
+- Scripts over 1 MB are not checked. Skills uploaded earlier are not checked again.
+
+## How skill scripts run in chat
+
+When the agent runs Python in a chat, the "Scripts" and "Assets" of every loaded skill are
+copied into the sandbox, into a folder of their own:
+
+```
+/workspace/skills/<skill name>/scripts/
+/workspace/skills/<skill name>/assets/
+```
+
+"References" are not copied into the sandbox: the agent reads them itself. Two skills can
+therefore have files with the same paths without getting in each other's way. In a script,
+find assets relative to the script itself, such as
+`Path(__file__).resolve().parents[1] / "assets"`, not by a fixed path.
+
+What carries over between messages of one chat:
+
+- **Skills.** The five skills loaded most recently in the chat stay available in later
+  messages: there is no need to load them again.
+- **The `/workspace/work/` folder.** The agent keeps intermediate data here. It is saved after
+  each run, as long as it holds at most 500 files and 50 MB, and comes back in the next message.
+  If you edit or regenerate a message, the folder goes back to what it was before that message.
+
+Everything else in the sandbox is gone after the reply. Finished files a script saves to
+`/workspace/artifacts/` appear in the agent's reply.
 
 ## Edit, duplicate and delete a skill
 
