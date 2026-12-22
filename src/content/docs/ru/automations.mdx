@@ -13,6 +13,9 @@ sources:
   - palitra-frontend/components/automations/automation-runs-feed.tsx
   - palitra-frontend/components/automations/automation-detail.tsx
   - palitra-frontend/components/automations/automation-detail.ru.messages.json
+  - palitra-frontend/components/automations/automation-plan-notice.tsx
+  - palitra-frontend/components/automations/automation-plan-notice.ru.messages.json
+  - palitra-backend/src/modules/automations/application/services/once_dispatcher.py
   - palitra-frontend/components/automations/automation-dialog.ru.messages.json
   - palitra-frontend/components/automations/allowed-actions-field.tsx
   - palitra-frontend/components/automations/allowed-actions-field.ru.messages.json
@@ -43,9 +46,13 @@ sources:
 
 Автоматизации доступны на тарифах Pro, Scale и Enterprise. На Starter создавать автоматизации
 нельзя. Если в проекте их нет, страница показывает «Автоматизации не входят в ваш тариф» с
-подсказкой повысить тариф. Автоматизации, созданные до перехода на Starter, продолжают
-выполняться по расписанию: страница показывает их список под тем же уведомлением, и их по-прежнему
-можно поставить на паузу, запустить, отменить и удалить, но не изменить.
+подсказкой повысить тариф. Автоматизации, созданные до перехода на Starter, не выполняются:
+запуски по расписанию пропускаются, а разовая автоматизация, когда подходит её время, завершается
+с ошибкой, и создавший её участник получает уведомление. Страница показывает их список под
+уведомлением об этом. Их по-прежнему можно поставить на паузу, отменить и удалить; «Запустить
+сейчас», «Возобновить» и изменение недоступны, пока вы не перейдёте на тариф с автоматизациями.
+Регулярная автоматизация, которую вы не поставили на паузу, после смены тарифа снова начнёт
+выполняться по расписанию.
 
 - Менеджер проекта, владелец и администратор организации создают, меняют, ставят на паузу,
   запускают и удаляют автоматизации.

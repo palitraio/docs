@@ -13,6 +13,9 @@ sources:
   - palitra-frontend/components/automations/automation-runs-feed.tsx
   - palitra-frontend/components/automations/automation-detail.tsx
   - palitra-frontend/components/automations/automation-detail.en.messages.json
+  - palitra-frontend/components/automations/automation-plan-notice.tsx
+  - palitra-frontend/components/automations/automation-plan-notice.en.messages.json
+  - palitra-backend/src/modules/automations/application/services/once_dispatcher.py
   - palitra-frontend/components/automations/automation-dialog.en.messages.json
   - palitra-frontend/components/automations/allowed-actions-field.tsx
   - palitra-frontend/components/automations/allowed-actions-field.en.messages.json
@@ -43,9 +46,12 @@ Automations are in the "Automations" section of the sidebar, after "Workflows". 
 
 Automations are available on the Pro, Scale and Enterprise plans. On Starter you can't create
 automations. If the project has none, the page shows "Automations aren't included in your plan"
-with an upgrade hint. Automations created before a move to Starter keep running on their
-schedule: the page lists them under the same notice, and you can still pause, run, cancel and
-delete them, but not edit them.
+with an upgrade hint. Automations created before a move to Starter don't run: scheduled
+runs are skipped, and a one-off automation that comes due fails, with a notification to the
+member who created it. The page lists them under a notice that says so. You can still pause,
+cancel and delete them; "Run now", "Resume" and editing are locked until you move to a plan
+that includes automations. A recurring automation you leave active starts running again on
+its schedule after the upgrade.
 
 - A project manager and the organization's owner and admins create, change, pause, run and
   delete automations.
