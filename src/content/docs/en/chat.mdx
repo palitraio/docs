@@ -1,17 +1,17 @@
 ---
 title: Chats
-description: How to work with the agent in chat — the composer and commands, approving actions, results, the chat list, search and scheduled tasks.
+description: How to work with the agent in chat — the composer and commands, approving actions, results, the chat list and search.
 editions: [saas, byoc]
 sources:
   - palitra-frontend/app/[locale]/(app)/chat/page.tsx
   - palitra-frontend/app/[locale]/(app)/chat/[chatId]/page.tsx
   - palitra-frontend/app/[locale]/(app)/chat/chat-page.en.messages.json
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/chats/page.tsx
-  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/chats/scheduled/[taskId]/page.tsx
   - palitra-frontend/components/layout/AppSidebar.tsx
   - palitra-frontend/components/layout/sidebar-chat-lists.tsx
   - palitra-frontend/components/layout/app-sidebar.en.messages.json
   - palitra-frontend/components/chat/Composer.tsx
+  - palitra-frontend/components/chat/composer/use-client-commands.ts
   - palitra-frontend/components/chat/composer/ComposerToolbar.tsx
   - palitra-frontend/components/chat/composer/ApprovalModeSelector.tsx
   - palitra-frontend/components/chat/composer/attachments.ts
@@ -87,30 +87,14 @@ sources:
   - palitra-frontend/hooks/use-chat-hotkeys.ts
   - palitra-frontend/components/chat-history/chats-history.tsx
   - palitra-frontend/components/chat-history/chat-row.tsx
-  - palitra-frontend/components/chat-history/scheduled-task-row.tsx
   - palitra-frontend/components/chat-history/chats-history.en.messages.json
-  - palitra-frontend/components/scheduling/ScheduledTaskDialog.tsx
-  - palitra-frontend/components/scheduling/scheduled-task-detail.tsx
-  - palitra-frontend/components/scheduling/scheduled-task-dialog.en.messages.json
-  - palitra-frontend/components/scheduling/scheduled-task-detail.en.messages.json
-  - palitra-frontend/components/scheduling/allowed-actions-field.tsx
-  - palitra-frontend/components/scheduling/allowed-actions-field.en.messages.json
-  - palitra-frontend/components/scheduling/once-schedule-fields.tsx
-  - palitra-frontend/components/scheduling/once-task-fields.tsx
-  - palitra-frontend/components/scheduling/once-outcome-badge.tsx
-  - palitra-frontend/components/scheduling/once-outcome-badge.en.messages.json
-  - palitra-backend/src/modules/chat/domain/services/once_schedule.py
-  - palitra-backend/src/capabilities/declarations/scheduled_tasks.py
-  - palitra-frontend/lib/scheduling/cron-presets.ts
   - palitra-backend/src/core/config.py
   - palitra-backend/src/modules/chat/application/services/attachment_service.py
   - palitra-backend/src/modules/chat/api/conversation_router.py
-  - palitra-backend/src/modules/chat/api/scheduled_task_router.py
   - palitra-backend/src/modules/chat/api/_stream_common.py
   - palitra-backend/src/modules/chat/domain/models/approval.py
   - palitra-backend/src/modules/chat/domain/services/scope.py
   - palitra-backend/src/modules/chat/domain/services/title.py
-  - palitra-backend/src/modules/chat/application/dtos/scheduled_task_dtos.py
   - palitra-backend/src/modules/chat/infrastructure/repositories/conversation_repository.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
 ---
@@ -138,8 +122,8 @@ What each role can do:
 ## Where to find chats
 
 - "New chat" at the top of the sidebar opens an empty chat.
-- "Chats" in the project's section list opens the page with all the project's chats, search and
-  scheduled tasks. Shortcut: `⌘E` (on Windows and Linux, `Ctrl+E`).
+- "Chats" in the project's section list opens the page with all the project's chats and search.
+  Shortcut: `⌘E` (on Windows and Linux, `Ctrl+E`).
 - Below the sections, the sidebar shows the "Pinned" and "Recents" groups with your latest chats.
 - "Search" (`⌘K` or `Ctrl+K`) searches chats, workflows and pages.
 
@@ -157,7 +141,7 @@ incognito chat.
 
 "Manage" holds example changes to ad accounts (lower bids, pause campaigns). If you pick one of
 them, the new chat switches to "Ask" instead of "Auto" (the same happens when the chat is opened
-from a `/chat?quick=manage` link). "Automate" holds example scheduled tasks, such as "Every
+from a `/chat?quick=manage` link). "Automate" holds example [automations](/automations/), such as "Every
 Monday, send me the weekly report in Telegram."
 
 Palitra creates the chat and opens it. The chat title is taken from the first message; you can
@@ -262,7 +246,7 @@ A new chat starts in "Auto", or in "Ask" if you began from an example in "Manage
 In an incognito chat only its author can switch it.
 
 "Auto" applies in a turn started by a member's message, including when the agent continues the
-turn on its own after the time limit. "Auto" doesn't apply in scheduled runs, turns from a messenger,
+turn on its own after the time limit. "Auto" doesn't apply in automation runs, turns from a messenger,
 monitors or background tasks.
 
 For one message of yours, "Auto" and "Allow in this chat" approve at most 50 actions (the
@@ -295,9 +279,9 @@ scenarios for the agent; each is marked "Org" or "Project". See [Skills](/skills
 Commands run immediately and send nothing to the agent:
 
 - `/help` — "Open the command reference".
-- `/schedule` — "Schedule this as a recurring task": opens the scheduled task window with the
+- `/schedule` — "Schedule this as a recurring task": opens the "New automation" window with the
   composer text as the prompt. The command is missing from the menu if your plan doesn't include
-  scheduled tasks (see [below](#scheduled-chats)).
+  [automations](/automations/).
 - `/compact` — "Compact the conversation history". Only available in a chat that has started.
 
 ### Tables, artifacts and workflows: `@`
@@ -416,8 +400,8 @@ retry.
 
 A project manager and the organization's owner and admins can approve actions; browser actions
 are the exception described below. If nobody answers a card, the action is rejected
-automatically: by default after 5 minutes in a regular chat and after 24 hours in a scheduled
-chat.
+automatically: by default after 5 minutes in a regular chat and after 24 hours in an
+[automation](/automations/) run's chat.
 
 **Browser actions.** In the
 [desktop app](/getting-started/desktop-app/#approving-browser-actions) Palitra checks every
@@ -509,16 +493,12 @@ Open "Chats" in the sidebar. The page has:
 
 - "Search chats…" — searches chat titles and message text.
 - "Pinned" — pinned chats. The group is hidden when there are none.
-- "Scheduled" — the project's scheduled tasks (see [below](#scheduled-chats)).
 - "Recent" — all other chats, newest first; more load as you scroll.
 
 Each row shows the title, the start of the last message, the message count and the time of the
 last activity. The pin icon on the left pins or unpins the chat.
 
-<Screenshot
-  id="chat-history"
-  alt="The Chats page with search and the Pinned, Scheduled and Recent groups"
-/>
+<Screenshot id="chat-history" alt="The Chats page with search and the Pinned and Recent groups" />
 
 Pins are shared: a pinned chat shows under "Pinned" for every project member. Read state is
 personal.
@@ -543,87 +523,6 @@ header offers "Copy link" and "Export to Markdown", which downloads the conversa
 If a chat link opens "You don't have access to this conversation", the chat is in a project you
 are not a member of. Ask someone on that project to add you.
 
-## Scheduled chats
-
-A scheduled task is a prompt the agent runs on its own on a schedule. Each run creates a new
-chat, which shows up under "Recent".
-
-Scheduled tasks are available on the Pro, Scale and Enterprise plans. A project manager and the
-organization's owner and admins can create, change, run and delete them; other members see the
-task list.
-
-A task either repeats or runs once: under "Schedule" pick "Repeat on a schedule" or "Once". This
-can't be changed after the task is created.
-
-### Create a task
-
-1. On the "Chats" page click "Schedule". Alternatively, type a prompt in the composer and run
-   `/schedule`.
-2. In the "Create scheduled task" window fill in:
-   - "Name" — required;
-   - "Description" — optional;
-   - "Prompt" — required: what the agent should do on each run.
-3. For a repeating task keep "Repeat on a schedule" and under "Frequency" pick "Hourly", "Daily", "Weekly", "Monthly" or "Custom (cron)". Daily,
-   weekly (on Mondays) and monthly (on the 1st) runs happen at 9:00 in the project's time zone.
-   For "Custom (cron)" enter a "Cron expression", for example `0 9 * * 1` — every Monday at
-   9:00 AM. If the expression doesn't parse, the field shows "Not a valid cron expression. Use
-   five fields, e.g. “0 9 \* \* 1”."
-   For a one-off task, see [below](#one-off-task).
-4. Optionally open "More options":
-   - "Chat title template" — placeholders `{{name}}` and `{{date}}`; leave it empty for the
-     default title;
-   - "Max tokens" — a limit on the answer;
-   - "Model" — the model for this task.
-5. Click "Save".
-
-<Screenshot
-  id="chat-scheduled-task-dialog"
-  alt="The Create scheduled task window with the Name, Prompt and Frequency fields"
-/>
-
-An empty required field shows "This field is required". If the model list says "Couldn’t load
-models — the task will use the default model.", the task still saves.
-
-### One-off task
-
-A one-off task runs once at a set moment, for example "turn the campaign on tomorrow at 9:00".
-
-1. In the "Create scheduled task" window, under "Schedule", pick "Once".
-2. Set "Date and time" and "Time zone" (the project's time zone by default). The time must be in
-   the future and no more than a year ahead. A time the clocks skip can't be chosen.
-3. Optionally tick "Actions without confirmation": up to 20 connector actions that usually need
-   approval. When the task runs, it performs them without asking again. Any other action and
-   any deletion, removing entries from lists included, still waits for confirmation.
-4. Click "Save". By saving the task you consent to the ticked actions.
-
-The agent can set up such a task too: ask in chat, for example, "start the campaign tomorrow at
-9:00". The agent proposes the task as an action card; by approving it you also consent to the
-actions it will perform without confirmation.
-
-Instead of a switch, a one-off task has a status: "Waiting", "Running", "Done", "Failed",
-"Missed" or "Cancelled". If the task doesn't start within 15 minutes of the set time, it becomes
-"Missed" and won't run. Palitra tells the task's author about this, about a task that failed to
-start or failed partway, and about a task waiting for an action to be approved — see
-[Notifications](/project-settings/notifications/).
-
-While the task is "Waiting", you can edit it or cancel it with "Cancel task" on its page. A
-cancelled task stays in the list. A one-off task has no "Run now".
-
-### Manage a task
-
-In the "Scheduled" group each task shows its schedule and the next run ("Next: …"). The switch in
-the row enables and disables a repeating task.
-
-Click a task to open its page with the "Active" or "Paused" status and the "Description",
-"Repeats", "Chat title template", "Next run", "Instructions" and "History" fields. Here you can:
-
-- "Run now" — run the task outside its schedule; you'll see "Run started".
-- "Edit" — change the task in the same window.
-- "Delete" — delete the task after confirmation.
-
-"History" lists every run with its date and a status icon: completed, failed, running or
-waiting for approval. Click a run to open its chat. With no runs yet you'll see "No runs yet".
-
 ## Errors and messages
 
 | Message                                                    | What to do                               |
@@ -640,6 +539,7 @@ waiting for approval. Click a run to open its chat. With no runs yet you'll see 
 - [For project managers](/getting-started/manager/)
 - [Artifacts](/artifacts/)
 - [Skills](/skills/)
+- [Automations](/automations/)
 - [Workflows](/workflows/)
 - [Data overview](/data/overview/)
 - [Project instructions and context](/project-settings/instructions/)
