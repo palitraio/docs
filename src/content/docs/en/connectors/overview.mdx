@@ -5,6 +5,7 @@ sidebar:
 description: How to connect ad platforms, analytics and other services, configure and delete connectors, and manage credentials.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/connectors/(list)/layout.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/connectors/(list)/page.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/connectors/(list)/marketplace/page.tsx
@@ -198,8 +199,11 @@ This step lists the agent's tools for the service. For each one, choose:
 - "Needs Approval" — the agent asks you first;
 - "Blocked" — the agent can't take the action.
 
-One exception to "Always Allow": in chat, an action that takes entries out of a Yandex Direct
-list, such as negative keywords or excluded sites, still waits for approval. See
+These settings apply in [workflows](/workflows/#approvals-and-notifications) too: a run pauses
+before an action set to "Needs Approval".
+
+One exception to "Always Allow": in chat and in workflows, an action that takes entries out of a
+Yandex Direct list, such as negative keywords or excluded sites, still waits for approval. See
 [Yandex Direct](/connectors/yandex-direct/#lists-of-negative-keywords-excluded-sites-and-callouts).
 
 By default, reading is usually always allowed and changes need approval. How to approve the

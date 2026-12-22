@@ -3,6 +3,7 @@ title: What's new
 description: Notable changes to Palitra by month, newest first.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
   - deploy/environments/ru/values.yaml
   - palitra-frontend/components/profile/about-system-section.en.messages.json
   - palitra-frontend/components/profile/about-system-section.tsx
@@ -73,6 +74,11 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **Workflows wait for approval on their own.** A run pauses before a connector action that needs
+  a person and sends a notification. The "Approval" step is gone, from saved workflows too: check
+  those that had a "rejected" branch, and run again any run that was waiting at the step. The agent
+  builds, switches on and runs workflows, and changes events (except deleting them), without an
+  approval card. [Learn more](/workflows/#approvals-and-notifications)
 - **A batch of ads with one approval.** The agent creates or changes many Yandex Direct ads in
   one action: one card for the whole batch, and the result shows how many ads were written and
   which were rejected. [Learn more](/connectors/yandex-direct/#many-ads-with-one-approval)
