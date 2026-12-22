@@ -3,6 +3,8 @@ title: Workflows
 description: How to build a workflow in the editor, set up triggers and approvals, run it, and read the run history, statuses and errors.
 editions: [saas, byoc]
 sources:
+  - palitra-frontend/components/workflow-editor/config-forms/DelayForm.tsx
+  - palitra-backend/src/modules/workflow_engine/domain/services/delay_schedule.py
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/layout.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/page.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/history/page.tsx
@@ -49,13 +51,11 @@ sources:
   - palitra-frontend/components/workflow-editor/config-forms/expression-editor/expression-editor.en.messages.json
   - palitra-frontend/lib/workflow/expression-insert.ts
   - palitra-frontend/lib/workflow/credential-names.ts
-  - palitra-backend/src/composition/chat/workflow_change_preview.py
   - palitra-backend/src/modules/workflow_engine/domain/services/secret_masking.py
   - palitra-backend/src/composition/chat/workflow_catalog.py
   - palitra-frontend/components/workflow-editor/config-forms/EventTriggerForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/WebhookTriggerForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/SubWorkflowTriggerForm.tsx
-  - palitra-frontend/components/workflow-editor/config-forms/ApprovalForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/NotificationForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/ConnectorActionForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
@@ -78,6 +78,7 @@ sources:
   - palitra-frontend/components/workflow-run/workflow-run-approval-action-card.en.messages.json
   - palitra-frontend/components/notifications/notification-popover.en.messages.json
   - palitra-frontend/components/notifications/CompactApprovalCard.tsx
+  - palitra-frontend/components/notifications/compact-approval-card.en.messages.json
   - palitra-frontend/hooks/use-workflow-hotkeys.ts
   - palitra-frontend/lib/auth/roles.ts
   - palitra-frontend/lib/billing/use-license-gate.ts
@@ -97,7 +98,15 @@ sources:
   - palitra-backend/src/modules/workflow_engine/domain/models/event_trigger_types.py
   - palitra-backend/src/modules/workflow_engine/domain/services/timeout_policy.py
   - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/executor.py
-  - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/approval_executor.py
+  - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
+  - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_write_executors.py
+  - palitra-backend/src/modules/workflow_engine/domain/services/call_summary.py
+  - palitra-backend/src/modules/workflow_engine/domain/services/open_pauses.py
+  - palitra-backend/src/modules/workflow_engine/application/services/node_test_service.py
+  - palitra-backend/src/modules/workflow_engine/application/services/approval_service.py
+  - palitra-backend/src/modules/connector_registry/application/services/tool_registry.py
+  - palitra-backend/src/modules/notifications/infrastructure/i18n/catalog/en.json
+  - palitra-backend/src/capabilities/domain/toolsets.py
   - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_action_executor.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
   - palitra-backend/src/modules/billing/domain/services/entitlement_computer.py
@@ -109,7 +118,8 @@ import Screenshot from "@/components/Screenshot.astro";
 A workflow is a process Palitra runs on its own: on a project event, when a webhook is called,
 or at the click of a button. You build it in a visual editor out of steps
 (nodes): a trigger starts the workflow, followed by steps that read and transform data, call the
-agent, act in ad accounts, send notifications and wait for approvals. Every run is kept in the
+agent, act in ad accounts and send notifications. Before an action that needs a person, a run
+pauses on its own and waits for a decision. Every run is kept in the
 history, so you can see which steps ran, what they returned and where an error happened.
 
 Every project member sees the section. Project managers, and the organization's owner and
@@ -208,17 +218,17 @@ The "Nodes" panel groups the nodes:
 | "Data Transformation" | "Set", "Filter", "Limit", "Remove Duplicates", "Split Out", "Aggregate", "Summarize", "Rename Keys", "Sort", "Merge", "Date & Time" |
 | "Flow"                | "Condition", "Switch", "Compare", "Loop", "Delay", "Sub-Workflow", "Stop & Error"                                                   |
 | "Core"                | "HTTP Request", "Script", "Export File"                                                                                             |
-| "Human Review"        | "Notification", "Approval"                                                                                                          |
+| "Human Review"        | "Notification"                                                                                                                      |
 | "Documentation"       | "Sticky note"                                                                                                                       |
+
+A "Delay" step waits at most 365 days, either for a time interval or until a set time.
 
 Right-click a step for its menu: "Execute Step", "Execute from here", "Configure", "Rename",
 "Deactivate" (or "Activate"), "Copy", "Duplicate", "Tidy up workflow" and "Delete". The
 `Delete` and `Backspace` keys delete the selected steps.
 
 A deactivated step stays on the graph, but a run skips it and passes its input on unchanged. On
-the canvas it fades, along with any steps reachable only through it. Take care with "Approval":
-a deactivated approval doesn't pause the run and lets the actions through as if they had been
-approved.
+the canvas it fades, along with any steps reachable only through it.
 
 Keyboard shortcuts (for people who can edit the workflow):
 
@@ -254,6 +264,10 @@ Next to the parameters are the "Input" and "Output" panels: the data the step go
 previous step and what it returned. To test a step without running the whole workflow, click
 "Execute step". If the previous steps have no data yet, Palitra offers "Execute previous nodes"
 or entering mock data by hand ("or set mock data"). Mock data is JSON.
+
+"Execute step" and "Execute previous nodes" also run the earlier steps that have no data ready.
+Some results, such as lists, aren't reused, so such a step runs again. "Connector Action" steps in
+"Live" mode among them apply their changes right away, without approval.
 
 <Screenshot
   id="workflows-node-config"
@@ -383,25 +397,61 @@ its inputs.
 
 ## Approvals and notifications
 
-An **"Approval"** step pauses the run until a person decides. The run gets the "Awaiting
-approval" status and the workflow's dot in the list turns yellow. You decide on the
-[run page](#the-run-page), in the editor's logs panel when the run was started there, or in the
-in-app "Notifications" panel. Project managers, and the organization's owner and admins, can
-decide.
+A run pauses on its own before a connector action that needs a person; you don't add a step for
+it. The pause happens before a "Connector Action" step (in "Live" mode) or a "Write Data" step
+when:
 
-Each proposed action has buttons:
+- the tool is set to "Needs Approval" in the
+  [connector's permissions](/connectors/overview/#permissions);
+- or the call may take entries out of a list ("Remove" or "Replace the whole list"), even when the
+  tool is set to "Always Allow".
 
-- "Approve" runs the action as proposed;
-- "Edit" lets you change the action's arguments in "Edited arguments (JSON)", then "Approve
-  edited";
-- "Reject" skips it.
+Other "Always Allow" actions run without a pause, and blocked ones don't run at all. A trial run,
+a step in "Dry run" mode and "Execute from here" don't pause: they change nothing. "Execute step" and "Execute previous
+nodes" don't wait for approval either: every "Connector Action" step in "Live" mode that they run,
+earlier steps included, applies its change right away.
 
-You can add feedback to the decision. If even one action is rejected, the steps after the
-approval don't run, not even for the approved actions. An action may show a "win rate" and,
-below it, a "Guardrail Warning".
+### Make the decision
 
-"On Timeout" sets what happens when nobody decides: "Reject All", "Approve All" or "Fail
-Workflow".
+While a run waits, its status is "Awaiting approval" and the workflow's dot in the list is yellow.
+An "Approval required" notification arrives in the app, and in Telegram or Slack if they are
+[connected](/project-settings/notifications/). It names the action and the connector and sums up
+the call's arguments in one line; secrets are hidden. Project managers, and the organization's
+owner and admins, can decide.
+
+On the [run page](#the-run-page), and in the editor's logs panel when the run was started there,
+the action has these buttons:
+
+- "Approve" runs the call as it is;
+- "Edit" lets you change the arguments in "Edited arguments (JSON)", then "Approve edited".
+  `<hidden secret>` values are kept unless you replace them. If the arguments don't fit the action
+  or break its guardrails, the decision isn't accepted and the reason shows under the field;
+- "Reject" doesn't run it.
+
+You can add feedback to the decision. An action may show a "Guardrail Warning". In the in-app
+"Notifications" panel you can approve or reject; to edit the arguments, click "Open run". Telegram
+and Slack have "Approve" and "Reject" buttons.
+
+### What happens next
+
+- After approval the step runs and the run goes on.
+- A rejected step doesn't run and is marked "Skipped"; the steps after it in that branch don't run
+  either. Other branches go on.
+- When several steps wait at once, the run continues once all of them are decided. Inside a "Loop"
+  each pass asks again.
+- If nobody decides within 24 hours of the run starting to wait, every undecided action is
+  rejected.
+- If the step's action or connector was changed while it waited, after approval the step fails with
+  `The step changed while it waited for a decision; run the workflow again.` Run the workflow
+  again.
+- While a run of a workflow waits for a decision, that workflow's scheduled runs are skipped. Runs
+  started by a button, an event or a webhook start as usual.
+
+The editor no longer has an "Approval" step. It was removed from saved workflows: what followed
+"approved" is connected straight to the previous step, and steps reachable only through
+"rejected" are left unconnected and marked "Not connected to a trigger — this step never
+runs". Runs that were waiting at the old step when the update shipped fail with "The approval step
+was removed from workflows; run the workflow again."
 
 A **"Notification"** step sends a message. Choose the "Channel Type" (Telegram, Slack or
 Email) and the "Destination", and write the "Message". For Telegram and Slack the destination is
@@ -416,7 +466,8 @@ ad account. In "Mode" choose:
   return real data.
 - "Live": changes are applied in the account.
 
-An "Approval" step before live actions lets a person check them before they run.
+Before a live action that needs a person, the run
+[pauses and waits for a decision](#approvals-and-notifications).
 
 ### Lists in Yandex Direct actions
 
@@ -499,7 +550,8 @@ from the canvas.
 **Debug runs.** "Execute from here" in a step's menu (or the button in its settings) runs the
 workflow from that step, using the earlier steps' data from previous runs. Such a run isn't
 kept in the history, doesn't use the monthly run limit, and its connector actions don't apply
-changes. "Execute Step" tests a single step.
+changes. "Execute Step" tests the chosen step but also runs the earlier steps that have no data ready; see
+[Configure a step](#configure-a-step).
 
 Every regular run, whether by button, event or webhook, counts toward the plan's
 monthly run limit.
@@ -547,15 +599,15 @@ Run status:
 | Status              | Meaning                                                                  |
 | ------------------- | ------------------------------------------------------------------------ |
 | "Running"           | The run is in progress.                                                  |
-| "Awaiting approval" | The run stopped at an "Approval" step and is waiting for a decision.     |
-| "Approved"          | Every action of the approval has been decided and the run is continuing. |
+| "Awaiting approval" | The run stopped before a connector action and is waiting for a decision. |
+| "Approved"          | Every waiting action has been decided and the run is continuing.         |
 | "Completed"         | The run finished without errors.                                         |
 | "Failed"            | The run stopped on an error.                                             |
 | "Cancelled"         | The run was cancelled.                                                   |
 
 Step status in the timeline and the logs panel: "Pending", "Running", "Success", "Failed" or
 "Skipped". "Skipped" marks steps the run didn't reach, such as a condition branch that wasn't
-taken.
+taken or a rejected action.
 
 ## Errors and what to do
 
@@ -580,20 +632,18 @@ Ask the agent in [chat](/chat/) and it can list your workflows and read them, bu
 change an existing one, switch one on or off, and run one. Type `@` to point at the workflow you
 mean (see [Chat](/chat/#tables-artifacts-and-workflows-)).
 
-- **Every change waits for you.** Building, changing, switching on or off and running each show
-  an approval card in the chat; nothing happens until a person approves it. Neither the
-  agent's own judgement nor a permission you gave earlier in the chat approves these steps. The
-  card names the workflow and says what will happen: which steps are added, removed or changed,
-  whether it is renamed, what triggers it has, and whether a run is a trial or a real one.
+- **No approval card.** The agent builds, changes, switches on and off and runs workflows
+  itself, if you have the rights to. Only
+  [connector actions inside a run](#approvals-and-notifications) wait for a person. An outside AI
+  client connected to Palitra over MCP with access to workflows works the same way.
 - **The agent doesn't see secrets.** Webhook passwords and tokens, a request's authorization, and
   request headers and query parameters that carry keys or tokens (`Authorization`, `X-Api-Key`,
   `api_key` and the like) are hidden from it: it keeps the saved ones and asks you for new ones.
   Run history hides such headers from the agent too. When a request moves to another address
   (another site, scheme or port), its saved authorization does not follow it: the agent asks you
-  for it again, and when the site changes, the card shows the old and the new one. The agent sees
-  a header with an ordinary name, so keep keys in Authentication or in a header named for what it
-  is, such as `Authorization`.
-- **A new workflow is saved switched off.** Turn it on only when you ask the agent to.
+  for it again. The agent sees a header with an ordinary name, so keep
+  keys in Authentication or in a header named for what it is, such as `Authorization`.
+- **A new workflow is saved switched off.** Turn it on in the app or ask the agent to.
 - **Changing a workflow replaces its whole scheme.** If someone else edited the workflow in the
   meantime, the agent reads it again and shows you the difference before it tries again.
 - **Trial run or real run.** A trial run reads data for real but skips the steps that change
@@ -602,8 +652,8 @@ mean (see [Chat](/chat/#tables-artifacts-and-workflows-)).
 - **Deleting stays in the app.** The agent can't delete a workflow (see below).
 
 The built-in `workflow-builder` skill guides the agent through this: it drafts the workflow as
-numbered steps, saves it after your yes, suggests a trial run first and switches the workflow on
-only when you ask.
+numbered steps and names the ones that will wait for a person, saves it after your yes, suggests
+a trial run first and switches the workflow on only when you ask.
 
 ## Delete a workflow
 

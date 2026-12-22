@@ -171,7 +171,8 @@ Before writing, the agent reads the current list and checks Direct's limits, suc
 
 In chat, an action that takes entries out of a list always waits for a person's approval, even
 in "Auto", with "Allow in this chat" or when the tool is set to "Always Allow". The card shows
-what is removed and how many entries there were and will be. See
+what is removed and how many entries there were and will be. In
+[workflows](/workflows/#approvals-and-notifications) such a call also waits for a person. See
 [Chats](/chat/#removing-entries-from-lists).
 
 ### Audience interests
