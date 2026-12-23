@@ -12,7 +12,6 @@ sources:
   - palitra-frontend/components/onboarding/steps/step-org.ru.messages.json
   - palitra-frontend/components/onboarding/steps/step-payment.tsx
   - palitra-frontend/components/onboarding/steps/step-payment.ru.messages.json
-  - palitra-frontend/components/billing/invoice-request-button.ru.messages.json
   - palitra-frontend/components/onboarding/steps/step-project.ru.messages.json
   - palitra-frontend/components/onboarding/steps/step-connectors.tsx
   - palitra-frontend/components/onboarding/steps/step-connectors.ru.messages.json
@@ -73,9 +72,6 @@ sources:
 Если пробный период для вашей почты недоступен (например, он уже был у организации с почтой
 того же домена), шаг покажет «Пробный период для вашей почты недоступен. Выберите тариф или
 введите промокод.» Нажмите «Выбрать тариф» или «Настрою позже».
-
-Кнопка «Счёт для юрлица» — для оплаты по счёту на тарифе Enterprise, см.
-[Биллинг](/organization/billing/#счёт-для-юрлица).
 
 Если у вас есть промокод, нажмите «У меня есть промокод» и введите его. С промокодом со скидкой на
 первый месяц шаг покажет «Привяжите карту и оплатите первый месяц со скидкой N%». Привяжите карту, нажмите «Оплатить первый месяц», выберите тариф и подтвердите

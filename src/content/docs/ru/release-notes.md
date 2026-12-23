@@ -65,6 +65,7 @@ sources:
   - palitra-frontend/components/scheduling/allowed-actions-field.ru.messages.json
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.ru.messages.json
   - palitra-backend/src/gateway/infrastructure/mcp/skills.py
+  - palitra-backend/src/composition/messenger/refusal_text.py
 ---
 
 Здесь собраны заметные изменения Палитры по месяцам, от новых к старым. Месяц совпадает с
@@ -80,6 +81,10 @@ sources:
 
 ## 2026.12
 
+- **Чат объясняет, почему ИИ недоступен.** Палитра называет причину — например, закончился пробный
+  период или достигнут лимит расходов — и что с этим делать: в чате, в том числе до отправки, и в
+  ответах в Telegram и Slack. Владельца и администраторов она предупреждает при 80 % и 100 %
+  бюджета ИИ пробного периода. [Подробнее](/chat/#когда-ии-недоступен)
 - **Новые навыки для рекламы.** `clean-negative-keywords` наводит порядок в уже заданных
   минус-фразах, `clean-placements` исключает площадки Директа, которые тратят без конверсий,
   `optimize-targeting` разбирает аудитории, гео, пол и возраст и устройства. Навыки появляются

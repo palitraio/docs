@@ -54,6 +54,8 @@ sources:
   - palitra-frontend/components/billing/invoice-request-dialog.en.messages.json
   - palitra-frontend/lib/billing/use-late-trial-start.ts
   - palitra-backend/src/modules/billing/application/services/invoice_request_service.py
+  - palitra-backend/src/modules/billing/infrastructure/ai_config/trial_budget_adapter.py
+  - palitra-backend/src/modules/notifications/infrastructure/i18n/catalog/en.json
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -94,15 +96,16 @@ opening the right dialog straight away.
 
 At the top of the tab Palitra shows a banner when the subscription needs attention:
 
-| Banner                      | What it means and what to do                                                                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "Trial not available"       | An organization with the same e-mail domain (for personal mail, the same address) has had the trial. Click "Choose a plan" or enter a promo code. |
-| "Starting your trial"       | The trial starts by itself, no card needed. Refresh in a few seconds.                                                                             |
-| "N% off your first month"   | You entered a discount code. See [below](#promo-code-with-a-first-month-discount).                                                                |
-| "… days left in your trial" | The trial is running; below is the AI budget spent.                                                                                               |
-| "Trial AI budget used up"   | No AI; everything else works until the trial ends.                                                                                                |
-| "Your trial has ended"      | Click "Choose a plan" to keep using Palitra.                                                                                                      |
-| "Payment failed"            | The last payment didn't go through. Click "Update payment method".                                                                                |
+| Banner                        | What it means and what to do                                                                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Trial not available"         | An organization with the same e-mail domain (for personal mail, the same address) has had the trial. Click "Choose a plan" or enter a promo code. |
+| "Starting your trial"         | The trial starts by itself, no card needed. Refresh in a few seconds.                                                                             |
+| "N% off your first month"     | You entered a discount code. See [below](#promo-code-with-a-first-month-discount).                                                                |
+| "… days left in your trial"   | The trial is running; below is the AI budget spent.                                                                                               |
+| "Trial AI budget used up"     | No AI; everything else works until the trial ends.                                                                                                |
+| "Your trial has ended"        | Click "Choose a plan" to keep using Palitra.                                                                                                      |
+| "Your subscription has ended" | Click "Choose a plan" to keep using Palitra.                                                                                                      |
+| "Payment failed"              | The last payment didn't go through. Click "Update payment method".                                                                                |
 
 While the subscription is active and paid, there is no banner.
 
@@ -110,6 +113,11 @@ The 7-day trial on the Scale plan starts by itself when you create the organizat
 needed. There is one trial per owner's e-mail domain (all `@acme.com` addresses, for example);
 for personal mail — Gmail, Yandex, Mail.ru — per address. See
 [First steps](/getting-started/first-steps/).
+
+The owner and admins are warned about the trial's AI budget: "Trial AI budget almost used up" at
+80% and "Trial AI budget used up" at 100%. The notices appear under the "Notifications" bell, and
+as browser notifications for those who turned on "Browser notifications". Each comes at most once per trial, and
+none after the trial has ended.
 
 ## Current plan
 
@@ -159,8 +167,9 @@ Only the owner can change the plan.
 
 1. Click "Change plan". The "Change plan" dialog opens.
 2. Pick the billing interval: "Monthly" or "Annual". The annual option shows its discount.
-3. Pick a plan. The current one is marked "Current". Plans that aren't self-serve show a
-   "Contact sales" link instead of a price.
+3. Pick a plan. The current one is marked "Current". Instead of a price,
+   Enterprise shows the "Invoice for a company" button (see
+   [Invoice for a company](#invoice-for-a-company)) or a "Contact sales" link.
 4. Palitra calculates the cost and shows an "Upgrade to …" or "Downgrade to …" dialog saying what
    will happen: "You'll be charged … now.", "You'll receive a … credit toward future invoices."
    or "Nothing is charged now. This change takes effect on …".
@@ -262,9 +271,9 @@ invoiced instead.
 ### Invoice for a company
 
 Paying by invoice is for the Enterprise plan only: a manager agrees the price and the contract.
-To send a request, the owner or an admin clicks "Invoice for a company" under the payment method
-(or on the payment step at first sign-in) and fills in the company name, tax ID (INN), e-mail
-for the invoice, and optionally a phone and a comment. After "Send request" you see "Request
+To send a request, the owner or an admin clicks "Change plan" in Billing, then "Invoice for a
+company" in the Enterprise row, and fills in the company name, tax ID (INN), e-mail for the
+invoice, and optionally a phone and a comment. After "Send request" you see "Request
 sent — a manager will contact you within one business day.".
 
 - "Check the tax ID" — the INN has 10 or 12 digits and its checksum must match.
@@ -296,7 +305,8 @@ the organization accesses and pays for AI models.
   owner switches the mode. "Bring your own keys" takes effect once you add at least one key.
 - "Spending limit" — with platform credits: "Monthly limit (USD)" and "Notify at (%)". When
   spend reaches the threshold, a warning with a "Manage limit" link appears at the top of
-  Palitra. When the limit is reached, AI usage is paused.
+  Palitra. When the limit is reached, AI usage is paused; on chat pages the message above the
+  composer says so instead (see [Chats](/chat/#when-ai-is-unavailable)).
 - "Provider keys" — with your own keys. Paste the "API key" and click "Test & save". Keys are
   stored encrypted. You can't delete the last key in this mode.
 - "Custom models" — models with an OpenAI-compatible API (for example vLLM or Ollama). Click

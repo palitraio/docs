@@ -112,6 +112,11 @@ sources:
   - palitra-backend/src/modules/chat/application/dtos/scheduled_task_dtos.py
   - palitra-backend/src/modules/chat/infrastructure/repositories/conversation_repository.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+  - palitra-frontend/components/billing/ai-refusal-banner.tsx
+  - palitra-frontend/components/billing/ai-refusal-notice.tsx
+  - palitra-frontend/components/billing/ai-refusal-notice.en.messages.json
+  - palitra-frontend/lib/billing/ai-refusal.ts
+  - palitra-backend/src/composition/messenger/refusal_text.py
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -347,11 +352,44 @@ A warning may appear under an answer:
 - "Stopped by you — this is a partial result." — you stopped the answer.
 - "No answer: the turn failed. Try sending the request again."
 - "No answer: your plan does not allow AI right now — the trial ended or the AI spending limit is
-  reached. Check Billing." — see [Billing](/organization/billing/).
+  reached. Check Billing." — Palitra can't name the exact cause, for example under an older
+  answer. See [Billing](/organization/billing/).
+
+When the plan is the reason and the cause is known, the warning names it instead: see
+[When AI is unavailable](#when-ai-is-unavailable).
 
 When a turn hits the time limit, the agent may continue on its own: "Continuing automatically:
 the previous turn hit the time limit". The approval mode and the chat's permissions work in the
 continuation the same way as in the turn you started.
+
+## When AI is unavailable
+
+If the organization's plan doesn't allow the agent to answer, a red banner at the top of every page
+says why. Until the cause is resolved, the composer in chats is locked; text you already typed stays
+in it. You can't edit a sent message or regenerate an answer during that time either. Everything
+unlocks by itself, usually within half a minute. After that, the cause stays only under the messages
+that got no answer.
+
+| What you see                                                  | What the owner can do                  |
+| ------------------------------------------------------------- | -------------------------------------- |
+| "The trial has ended."                                        | "Choose a plan"                        |
+| "The subscription has ended."                                 | "Choose a plan"                        |
+| "No plan is active."                                          | "Choose a plan"                        |
+| "The trial budget is used up."                                | "Choose a plan"                        |
+| "AI credits have run out."                                    | "Top up"                               |
+| "The AI spending limit has been reached."                     | "Change the limit"                     |
+| "The AI spending limit set by your license has been reached." | Contact the dedicated account manager. |
+
+The buttons open the matching window on the [Billing](/organization/billing/) tab. Admins and
+members see "Contact the organization owner." instead. Two cases differ:
+
+- The spending limit: admins get "Change the limit" too, and members see "Contact the
+  organization owner or an admin."
+- The license limit, and every other cause on a contract Enterprise plan except the spending
+  limit: everyone sees "Contact your dedicated account manager to resolve this."
+
+If you write to the agent from Telegram or Slack, the reply ends with the same cause and next
+step, in the language of your profile. Where the app has a button, the reply has a link.
 
 ## Approve an agent action
 
