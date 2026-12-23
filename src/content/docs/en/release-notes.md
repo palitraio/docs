@@ -65,6 +65,7 @@ sources:
   - palitra-frontend/components/scheduling/allowed-actions-field.en.messages.json
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
   - palitra-backend/src/gateway/infrastructure/mcp/skills.py
+  - palitra-backend/src/composition/messenger/refusal_text.py
 ---
 
 Notable changes to Palitra by month, newest first. The month matches the start of the version
@@ -79,6 +80,10 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **Chat says why AI is unavailable.** Palitra names the cause — for example, the trial has ended
+  or the spending limit is reached — and what to do about it: in the chat, also before you send,
+  and in Telegram and Slack replies. The owner and admins are warned at 80% and 100% of the trial's
+  AI budget. [Learn more](/chat/#when-ai-is-unavailable)
 - **New ad skills.** `clean-negative-keywords` tidies the negatives already set,
   `clean-placements` excludes Yandex Direct placements that spend without conversions, and
   `optimize-targeting` reviews audiences, geography, gender and age and devices. They come with

@@ -54,6 +54,8 @@ sources:
   - palitra-frontend/components/billing/invoice-request-dialog.en.messages.json
   - palitra-frontend/lib/billing/use-late-trial-start.ts
   - palitra-backend/src/modules/billing/application/services/invoice_request_service.py
+  - palitra-backend/src/modules/billing/infrastructure/ai_config/trial_budget_adapter.py
+  - palitra-backend/src/modules/notifications/infrastructure/i18n/catalog/en.json
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -110,6 +112,11 @@ The 7-day trial on the Scale plan starts by itself when you create the organizat
 needed. There is one trial per owner's e-mail domain (all `@acme.com` addresses, for example);
 for personal mail — Gmail, Yandex, Mail.ru — per address. See
 [First steps](/getting-started/first-steps/).
+
+The owner and admins are warned about the trial's AI budget: "Trial AI budget almost used up" at
+80% and "Trial AI budget used up" at 100%. The notices appear under the "Notifications" bell, and
+as browser notifications for those who turned them on. Each comes at most once per trial, and
+none after the trial has ended.
 
 ## Current plan
 
@@ -296,7 +303,8 @@ the organization accesses and pays for AI models.
   owner switches the mode. "Bring your own keys" takes effect once you add at least one key.
 - "Spending limit" — with platform credits: "Monthly limit (USD)" and "Notify at (%)". When
   spend reaches the threshold, a warning with a "Manage limit" link appears at the top of
-  Palitra. When the limit is reached, AI usage is paused.
+  Palitra. When the limit is reached, AI usage is paused; on chat pages the message above the
+  composer says so instead (see [Chats](/chat/#when-ai-is-unavailable)).
 - "Provider keys" — with your own keys. Paste the "API key" and click "Test & save". Keys are
   stored encrypted. You can't delete the last key in this mode.
 - "Custom models" — models with an OpenAI-compatible API (for example vLLM or Ollama). Click
