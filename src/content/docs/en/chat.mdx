@@ -62,6 +62,8 @@ sources:
   - palitra-frontend/components/chat/use-can-approve-tools.ts
   - palitra-frontend/components/chat/use-can-manage-chat.ts
   - palitra-frontend/components/chat/AssistantMessage.tsx
+  - palitra-frontend/components/chat/FallbackModelNote.tsx
+  - palitra-backend/src/modules/chat/application/services/dropped_stream.py
   - palitra-frontend/components/chat/MessageFeedback.tsx
   - palitra-frontend/components/chat/message-feedback.en.messages.json
   - palitra-frontend/components/chat/ArtifactCard.tsx
@@ -341,6 +343,17 @@ approval card, it reads "Waiting for approval".
   Each step's result can be expanded.
 - For larger tasks the agent keeps a task list: "N tasks · … done, … in progress, … pending".
 - When the agent starts a separate helper, the chat shows a "Subagent: …" block.
+
+### If the model isn't responding
+
+If the selected model still isn't responding after retries, a fallback model finishes the answer
+from the same point. Steps already done don't run again. Under such an answer you'll see "{model}
+isn't responding. The fallback model {model} prepared this answer." or, when the model names aren't
+known, "The selected model isn't responding. A fallback model prepared this answer." Your next
+message goes to the selected model again.
+
+If the fallback model doesn't answer either, you'll see "No answer: the turn failed. Try sending the
+request again."
 
 ### If an answer is incomplete
 

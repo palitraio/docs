@@ -62,6 +62,8 @@ sources:
   - palitra-frontend/components/chat/use-can-approve-tools.ts
   - palitra-frontend/components/chat/use-can-manage-chat.ts
   - palitra-frontend/components/chat/AssistantMessage.tsx
+  - palitra-frontend/components/chat/FallbackModelNote.tsx
+  - palitra-backend/src/modules/chat/application/services/dropped_stream.py
   - palitra-frontend/components/chat/MessageFeedback.tsx
   - palitra-frontend/components/chat/message-feedback.ru.messages.json
   - palitra-frontend/components/chat/ArtifactCard.tsx
@@ -342,6 +344,17 @@ import Screenshot from "@/components/Screenshot.astro";
   можно развернуть.
 - Для больших задач агент ведёт список задач: «Задач: N · выполнено …, в работе …, ожидают …».
 - Если агент запускает отдельного помощника, в чате появится блок «Субагент: …».
+
+### Если модель не отвечает
+
+Если выбранная модель не отвечает и после повторных попыток, ответ с того же места заканчивает
+запасная модель. Уже выполненные шаги не повторяются. Под таким ответом написано: «{модель} не
+отвечает. Ответ подготовила запасная модель {модель}.» или, если названия моделей неизвестны,
+«Выбранная модель не отвечает. Ответ подготовила запасная.» Следующее сообщение снова пойдёт в
+выбранную модель.
+
+Если не ответила и запасная модель, под сообщением будет «Ответ не получен: ход завершился
+ошибкой. Попробуйте отправить запрос ещё раз.»
 
 ### Если ответ неполный
 
