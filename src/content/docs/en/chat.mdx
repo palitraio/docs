@@ -112,7 +112,7 @@ sources:
   - palitra-backend/src/modules/chat/application/dtos/scheduled_task_dtos.py
   - palitra-backend/src/modules/chat/infrastructure/repositories/conversation_repository.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
-  - palitra-frontend/components/chat/composer/AiUnavailableBanner.tsx
+  - palitra-frontend/components/billing/ai-refusal-banner.tsx
   - palitra-frontend/components/billing/ai-refusal-notice.tsx
   - palitra-frontend/components/billing/ai-refusal-notice.en.messages.json
   - palitra-frontend/lib/billing/ai-refusal.ts
@@ -364,10 +364,11 @@ continuation the same way as in the turn you started.
 
 ## When AI is unavailable
 
-If the organization's plan doesn't allow the agent to answer, Palitra says why above the
-composer. Until the cause is resolved, the composer is locked; text you already typed stays in it.
-It unlocks by itself, usually within half a minute. After that, the cause stays only under the
-messages that got no answer.
+If the organization's plan doesn't allow the agent to answer, a red banner at the top of every page
+says why. Until the cause is resolved, the composer in chats is locked; text you already typed stays
+in it. You can't edit a sent message or regenerate an answer during that time either. Everything
+unlocks by itself, usually within half a minute. After that, the cause stays only under the messages
+that got no answer.
 
 | What you see                                                  | What the owner can do                  |
 | ------------------------------------------------------------- | -------------------------------------- |

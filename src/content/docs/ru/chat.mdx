@@ -112,7 +112,7 @@ sources:
   - palitra-backend/src/modules/chat/application/dtos/scheduled_task_dtos.py
   - palitra-backend/src/modules/chat/infrastructure/repositories/conversation_repository.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
-  - palitra-frontend/components/chat/composer/AiUnavailableBanner.tsx
+  - palitra-frontend/components/billing/ai-refusal-banner.tsx
   - palitra-frontend/components/billing/ai-refusal-notice.tsx
   - palitra-frontend/components/billing/ai-refusal-notice.ru.messages.json
   - palitra-frontend/lib/billing/ai-refusal.ts
@@ -365,10 +365,11 @@ import Screenshot from "@/components/Screenshot.astro";
 
 ## Когда ИИ недоступен
 
-Если тариф организации не позволяет агенту ответить, Палитра пишет причину над полем ввода.
-Пока причина не устранена, поле заблокировано, а уже набранный текст в нём сохраняется. Поле
-разблокируется само, обычно в течение полминуты. После этого причина остаётся только под
-сообщениями без ответа.
+Если тариф организации не позволяет агенту ответить, вверху каждой страницы появляется красная
+плашка с причиной. Пока причина не устранена, поле ввода в чатах заблокировано, а уже набранный
+текст в нём сохраняется. Изменить отправленное сообщение или повторить ответ в это время тоже
+нельзя. Всё разблокируется само, обычно в течение полминуты. После этого причина остаётся только
+под сообщениями без ответа.
 
 | Что вы видите                                 | Что может сделать владелец            |
 | --------------------------------------------- | ------------------------------------- |
