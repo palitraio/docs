@@ -135,7 +135,8 @@ VK Реклама не отдаёт разбивку по ключевым фр�
 
 ## Что умеет агент
 
-С подключённой VK Рекламой в проекте появляются навыки агента `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`.
+С подключённой VK Рекламой в проекте появляются навыки агента `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`,
+`clean-negative-keywords` и `optimize-targeting`.
 Подробнее — в статье [Навыки](/skills/).
 
 Агент работает с VK Рекламой через инструменты — их больше сотни, по одному на каждый метод API

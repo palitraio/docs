@@ -131,7 +131,7 @@ downloads again the days whose totals changed in the cabinet.
 
 ## What the agent can do
 
-With VK Ads connected, the project gets the agent skills `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`. See
+With VK Ads connected, the project gets the agent skills `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`, `clean-negative-keywords` and `optimize-targeting`. See
 [Skills](/skills/).
 
 The agent works with VK Ads through tools — more than a hundred of them, one for each VK Ads

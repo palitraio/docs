@@ -3,6 +3,10 @@ title: Что нового
 description: Заметные изменения Палитры по месяцам, от новых к старым.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_negative_keywords.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_placements.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/optimize_targeting.py
+  - palitra-backend/src/connectors/vk/vk_ads/skills/clean-negative-keywords.md
   - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
   - deploy/environments/ru/values.yaml
   - palitra-frontend/components/profile/about-system-section.ru.messages.json
@@ -76,6 +80,10 @@ sources:
 
 ## 2026.12
 
+- **Новые навыки для рекламы.** `clean-negative-keywords` наводит порядок в уже заданных
+  минус-фразах, `clean-placements` исключает площадки Директа, которые тратят без конверсий,
+  `optimize-targeting` разбирает аудитории, гео, пол и возраст и устройства. Навыки появляются
+  в проекте вместе с Яндекс Директом или VK Рекламой. [Подробнее](/skills/)
 - **Навыки во внешних AI-клиентах.** Клиент, подключённый к Палитре по MCP и поддерживающий
   расширение Skills, может показывать навыки проекта рядом со своими и загружать их, когда этого
   требует задача. [Подробнее](/skills/#навыки-во-внешних-ai-клиентах)
