@@ -114,7 +114,8 @@ sources:
 ## Что умеет агент
 
 С подключённым Директом в проекте появляются навыки агента `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`,
-`optimize-keywords` и `analyze-search-queries`. Подробнее — в статье [Навыки](/skills/).
+`optimize-keywords`, `analyze-search-queries`, `clean-negative-keywords`, `clean-placements` и
+`optimize-targeting`. Подробнее — в статье [Навыки](/skills/).
 
 Агент работает с Директом через инструменты. Их список и разрешения видны на шаге
 «Разрешения».

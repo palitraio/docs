@@ -3,6 +3,10 @@ title: What's new
 description: Notable changes to Palitra by month, newest first.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_negative_keywords.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_placements.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/optimize_targeting.py
+  - palitra-backend/src/connectors/vk/vk_ads/skills/clean-negative-keywords.md
   - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
   - deploy/environments/ru/values.yaml
   - palitra-frontend/components/profile/about-system-section.en.messages.json
@@ -75,6 +79,10 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **New ad skills.** `clean-negative-keywords` tidies the negatives already set,
+  `clean-placements` excludes Yandex Direct placements that spend without conversions, and
+  `optimize-targeting` reviews audiences, geography, gender and age and devices. They come with
+  Yandex.Direct or VK Ads. [Learn more](/skills/)
 - **Skills in external AI clients.** A client connected to Palitra over MCP that supports the MCP
   Skills extension can show the project's skills among its own and load them when a task calls
   for it. [Learn more](/skills/#skills-in-external-ai-clients)
