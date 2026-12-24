@@ -80,6 +80,9 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **Yandex Direct shared account daily limit.** The agent sets and removes it with your approval.
+  When a guardrail stops an action, the agent links to the connector's guardrail settings.
+  [Learn more](/connectors/yandex-direct/#guardrails)
 - **Chat says why AI is unavailable.** Palitra names the cause — for example, the trial has ended
   or the spending limit is reached — and what to do about it: in the chat, also before you send,
   and in Telegram and Slack replies. The owner and admins are warned at 80% and 100% of the trial's
