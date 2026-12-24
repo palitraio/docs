@@ -5,6 +5,7 @@ editions: [saas, byoc]
 sources:
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_negative_keywords.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_placements.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/analyze_ad_assets.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/optimize_targeting.py
   - palitra-backend/src/connectors/vk/vk_ads/skills/clean-negative-keywords.md
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/skills/page.tsx
@@ -120,21 +121,22 @@ connectors in the "Available with" column is connected to it. Without such a con
 is not in the list or in `/`, and the agent doesn't use it. With both Yandex.Direct and VK Ads
 connected, the skill is listed once.
 
-| Skill                     | Available with        | What it does                                                                                                                                |
-| ------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `anomaly-detection`       | Yandex.Direct, VK Ads | Finds unusual jumps in spend, clicks, CTR, CPC, conversions and CPA and explains their likely causes.                                       |
-| `report-weekly`           | Yandex.Direct, VK Ads | Builds a weekly cross-channel summary with charts and a downloadable report.                                                                |
-| `budget-pacing`           | Yandex.Direct, VK Ads | Compares actual spend with the active media plan and flags channels spending faster or slower than planned.                                 |
-| `optimize-campaigns`      | Yandex.Direct, VK Ads | Reviews campaign performance and proposes bid and budget changes.                                                                           |
-| `optimize-keywords`       | Yandex.Direct         | Reviews keywords and recommends bid, match-type and negative-keyword changes.                                                               |
-| `analyze-search-queries`  | Yandex.Direct         | Mines search queries for new keywords and negatives.                                                                                        |
-| `audit-ad-quality`        | Yandex.Direct, VK Ads | Checks ads for broken links, missing extensions, spelling errors and landing-page mismatch.                                                 |
-| `clean-negative-keywords` | Yandex.Direct, VK Ads | Tidies the negatives already set: duplicates, conflicts with your own phrases, overly broad negatives. On VK Ads it only shows what to fix. |
-| `clean-placements`        | Yandex.Direct         | Finds ad-network placements that spend without conversions and adds them to the exclusions, keeping the ones already excluded.              |
-| `optimize-targeting`      | Yandex.Direct, VK Ads | Reviews results by audience, geography, gender and age and device, and proposes narrowing, widening or bid changes.                         |
-| `event-setup`             | Every project         | Sets up the project's event registry and the connectors' event mapping: studies the data, proposes a plan and applies it once you agree.    |
-| `skill-creator`           | Every project         | Creates or changes a skill right in chat.                                                                                                   |
-| `workflow-builder`        | Every project         | Builds, changes and runs a workflow in chat: drafts numbered steps, saves after your yes, trial run first.                                  |
+| Skill                     | Available with        | What it does                                                                                                                                                     |
+| ------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `anomaly-detection`       | Yandex.Direct, VK Ads | Finds unusual jumps in spend, clicks, CTR, CPC, conversions and CPA and explains their likely causes.                                                            |
+| `report-weekly`           | Yandex.Direct, VK Ads | Builds a weekly cross-channel summary with charts and a downloadable report.                                                                                     |
+| `budget-pacing`           | Yandex.Direct, VK Ads | Compares actual spend with the active media plan and flags channels spending faster or slower than planned.                                                      |
+| `optimize-campaigns`      | Yandex.Direct, VK Ads | Reviews campaign performance and proposes bid and budget changes.                                                                                                |
+| `optimize-keywords`       | Yandex.Direct         | Reviews keywords and recommends bid, match-type and negative-keyword changes.                                                                                    |
+| `analyze-search-queries`  | Yandex.Direct         | Mines search queries for new keywords and negatives.                                                                                                             |
+| `audit-ad-quality`        | Yandex.Direct, VK Ads | Checks ads for broken links, missing extensions, spelling errors and landing-page mismatch.                                                                      |
+| `clean-negative-keywords` | Yandex.Direct, VK Ads | Tidies the negatives already set: duplicates, conflicts with your own phrases, overly broad negatives. On VK Ads it only shows what to fix.                      |
+| `clean-placements`        | Yandex.Direct         | Finds ad-network placements that spend without conversions and adds them to the exclusions, keeping the ones already excluded.                                   |
+| `analyze-ad-assets`       | Yandex.Direct         | Compares headlines, texts, images, videos and their combinations from a Report Wizard export you attach to the chat. Without a file, it explains how to get one. |
+| `optimize-targeting`      | Yandex.Direct, VK Ads | Reviews results by audience, geography, gender and age and device, and proposes narrowing, widening or bid changes.                                              |
+| `event-setup`             | Every project         | Sets up the project's event registry and the connectors' event mapping: studies the data, proposes a plan and applies it once you agree.                         |
+| `skill-creator`           | Every project         | Creates or changes a skill right in chat.                                                                                                                        |
+| `workflow-builder`        | Every project         | Builds, changes and runs a workflow in chat: drafts numbered steps, saves after your yes, trial run first.                                                       |
 
 ## How the agent uses skills in chat
 

@@ -5,6 +5,7 @@ editions: [saas, byoc]
 sources:
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_negative_keywords.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_placements.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/analyze_ad_assets.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/optimize_targeting.py
   - palitra-backend/src/connectors/vk/vk_ads/skills/clean-negative-keywords.md
   - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
@@ -81,6 +82,9 @@ sources:
 
 ## 2026.12
 
+- **Лучшие заголовки и сочетания в Директе.** API Директа не отдаёт статистику по заголовкам,
+  текстам, изображениям и видео. Навык `analyze-ad-assets` подскажет, как выгрузить её из Мастера
+  отчётов, и сравнит варианты по файлу, который вы приложите к чату. [Подробнее](/skills/)
 - **Чат объясняет, почему ИИ недоступен.** Палитра называет причину — например, закончился пробный
   период или достигнут лимит расходов — и что с этим делать: в чате, в том числе до отправки, и в
   ответах в Telegram и Slack. Владельца и администраторов она предупреждает при 80 % и 100 %
