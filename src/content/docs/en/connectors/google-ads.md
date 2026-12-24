@@ -38,9 +38,6 @@ The Google Ads connector loads your ad account's statistics into Palitra and giv
 access to the account: it can look at campaigns, ads and keywords and, with your approval, change
 them. Ad links are tagged automatically so visits are attributed to the ads that drove them.
 
-The connector is in preview: its marketplace card is marked "Coming soon", and only organizations
-with early access can connect it.
-
 ## Connecting
 
 You need a Google account with access to the Google Ads account, either directly or through a
@@ -53,6 +50,8 @@ to tag links.
 3. **"Auth".** Click "Connect with OAuth" and sign in to Google in the pop-up window. On the
    consent screen, tick the Google Ads permission: the connector cannot be connected without it.
    Your email address is used to show which account is signed in.
+   Google is still verifying Palitra, so it may warn you at sign-in that the app is not verified.
+   To continue, open the advanced options on that screen and go on to Palitra.
 4. **"Select account".** Choose the Google Ads account. Its number, like 123-456-7890, is shown
    next to the name.
 5. **"Permissions".** For each agent tool, choose "Always Allow", "Needs Approval" or "Blocked".
@@ -118,9 +117,11 @@ budgets", "Change keyword bids", "Set campaign locations", "Stop campaign".
 deletion" is on in the guardrails. It is off by default. Removing a negative keyword or a location
 counts as a deletion too.
 
-**Not available yet.** Keyword ideas and forecasts, audience insights, invoices, user access and
-creating client accounts need a higher access level that Google has not granted to Palitra yet.
-These tools are in the list, but Google rejects their requests.
+**Keyword research.** The agent finds new keywords, shows their search volume, competition and
+bids, and forecasts clicks and cost with data from Google's Keyword Planner.
+
+**Not available yet.** Audience insights and reach forecasts need a separate permission from Google
+that Palitra does not have yet. These tools are in the list, but Google rejects their requests.
 
 **Personal data.** The agent does not receive contacts from lead forms, users' names and email
 addresses, or call recordings: Palitra removes them from Google's answers.

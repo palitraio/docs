@@ -33,6 +33,8 @@ sources:
   - palitra-frontend/components/chat/sources/SourceLink.tsx
   - palitra-frontend/components/action-logs/action-log-card.ru.messages.json
   - palitra-backend/src/connectors/adjust/adjust/manifest.yaml
+  - palitra-backend/src/connectors/google/google_ads/manifest.yaml
+  - palitra-backend/src/connectors/google/google_analytics/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_appmetrica/manifest.yaml
   - palitra-frontend/components/billing/promo-code-form.ru.messages.json
   - palitra-frontend/components/chat/chat-actions-menu.ru.messages.json
@@ -82,6 +84,11 @@ sources:
 
 ## 2026.12
 
+- **Google Реклама.** Новый коннектор загружает статистику аккаунта, а агент смотрит и с вашего
+  подтверждения меняет кампании, объявления, ключевые слова и ставки, подбирает ключевые слова.
+  [Подробнее](/connectors/google-ads/)
+- **Google Analytics 4.** Новый коннектор загружает дневные итоги ресурса, а агент строит по нему
+  отчёты. [Подробнее](/connectors/google-analytics/)
 - **Дневной лимит общего счёта Директа.** Агент задаёт его с вашего подтверждения.
   Снять лимит он может, только если в ограничениях коннектора не заданы максимальный дневной бюджет
   и лимит изменения бюджета; по умолчанию заданы оба.

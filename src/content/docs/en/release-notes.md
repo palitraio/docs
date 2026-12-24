@@ -33,6 +33,8 @@ sources:
   - palitra-frontend/components/chat/sources/SourceLink.tsx
   - palitra-frontend/components/action-logs/action-log-card.en.messages.json
   - palitra-backend/src/connectors/adjust/adjust/manifest.yaml
+  - palitra-backend/src/connectors/google/google_ads/manifest.yaml
+  - palitra-backend/src/connectors/google/google_analytics/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_appmetrica/manifest.yaml
   - palitra-frontend/components/billing/promo-code-form.en.messages.json
   - palitra-frontend/components/chat/chat-actions-menu.en.messages.json
@@ -81,6 +83,11 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **Google Ads.** The new connector loads your account's statistics, and the agent reads and, with
+  your approval, changes campaigns, ads, keywords and bids, and researches keywords.
+  [Learn more](/connectors/google-ads/)
+- **Google Analytics 4.** The new connector loads a property's daily totals, and the agent builds
+  reports on it. [Learn more](/connectors/google-analytics/)
 - **Yandex Direct shared account daily limit.** The agent sets it with your approval. It
   can remove the limit only if the connector's guardrails have no maximum daily budget and no budget
   change limit; both are set by default.
