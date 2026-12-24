@@ -484,6 +484,15 @@ automatically: by default after 15 minutes in a regular chat and after 24 hours 
 chat. The card shows the time left ("Time left to decide"). When it runs out, the buttons
 disappear and the card says "The time to approve this has run out. Ask the agent to try again."
 
+**Answering with a message.** You can write in the chat instead of pressing a button. Agreement
+("yes", "go ahead") approves the action, and a refusal ("no", "don't") rejects it. If the message
+says anything else, such as a question, a condition or another value ("yes, but make the budget
+3000"), the action is not run, and the agent reads the message and answers. If it isn't clear
+whether you agree, the action is not run either, and the agent asks you. The same happens when
+the message has a file or a mention. Deletions can be approved this way too. Only a message from
+someone who may approve the card decides it: other messages wait until the agent finishes. A
+message that answered a card can't be edited.
+
 **Browser actions.** In the
 [desktop app](/getting-started/desktop-app/#approving-browser-actions) Palitra checks every
 click, choice in a list, form submission and Enter key press. The agent carries out ordinary
