@@ -420,16 +420,15 @@ the call's arguments in one line; secrets are hidden. Project managers, and the 
 owner and admins, can decide.
 
 On the [run page](#the-run-page), and in the editor's logs panel when the run was started there,
-the action has these buttons:
+the action shows its parameters (secrets are hidden) and these buttons:
 
-- "Approve" runs the call as it is;
-- "Edit" lets you change the arguments in "Edited arguments (JSON)", then "Approve edited".
-  `<hidden secret>` values are kept unless you replace them. If the arguments don't fit the action
-  or break its guardrails, the decision isn't accepted and the reason shows under the field;
-- "Reject" doesn't run it.
+- "Approve" runs the call as it is. If the call breaks the action's guardrails, the decision isn't
+  accepted and the reason shows under the comment field;
+- "Reject" doesn't run it. To run the step with other parameters, change it in the editor and run
+  the workflow again.
 
-You can add feedback to the decision. An action may show a "Guardrail Warning". In the in-app
-"Notifications" panel you can approve or reject; to edit the arguments, click "Open run". Telegram
+You can add feedback to the decision: it's kept with the run but doesn't change the parameters. An action may show a "Guardrail Warning". In the in-app
+"Notifications" panel you can approve or reject; to see the parameters, click "Open run". Telegram
 and Slack have "Approve" and "Reject" buttons.
 
 ### What happens next

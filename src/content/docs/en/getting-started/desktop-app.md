@@ -231,7 +231,7 @@ important. The check counts against your organization's AI spending limit.
 
 This holds in every chat, including "Auto" mode, scheduled chats and background tasks. "Auto"
 mode does not approve these actions, and they have no "Allow in this chat" or "Always allow"
-buttons. If nobody answers the card, the action is rejected automatically, like other actions:
+options. If nobody answers the card, the action is rejected automatically, like other actions:
 after 24 hours in a scheduled chat.
 
 An [action card](/chat/#approve-an-agent-action) appears in the chat, for example "Browser:
