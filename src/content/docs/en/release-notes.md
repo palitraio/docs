@@ -80,7 +80,9 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
-- **Yandex Direct shared account daily limit.** The agent sets and removes it with your approval.
+- **Yandex Direct shared account daily limit.** The agent sets it with your approval. It
+  can remove the limit only if the connector's guardrails have no maximum daily budget and no budget
+  change limit; both are set by default.
   When a guardrail stops an action, the agent links to the connector's guardrail settings.
   [Learn more](/connectors/yandex-direct/#guardrails)
 - **Chat says why AI is unavailable.** Palitra names the cause — for example, the trial has ended

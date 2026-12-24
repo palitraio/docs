@@ -203,7 +203,8 @@ The "Guardrails" step sets safety limits for the agent's actions:
   ads or keywords.
 
 The budget change limit and the budget bounds also apply to the shared account's daily limit. The
-agent can't remove that limit while a maximum daily budget or a budget change limit is set.
+agent can't remove that limit while a maximum daily budget or a budget change limit is set. Both
+are set by default: to have the limit removed, clear them first.
 
 When a guardrail stops an action, the agent names it and links to this connector's "Guardrails"
 step.
