@@ -111,6 +111,9 @@ sources:
   - palitra-backend/src/modules/chat/domain/models/approval.py
   - palitra-backend/src/modules/chat/domain/services/scope.py
   - palitra-backend/src/modules/chat/domain/services/title.py
+  - palitra-backend/src/core/redaction.py
+  - palitra-backend/src/modules/chat/application/services/message_service.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/modules/chat/application/dtos/scheduled_task_dtos.py
   - palitra-backend/src/modules/chat/infrastructure/repositories/conversation_repository.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
@@ -194,6 +197,14 @@ visible". Only the chat's author can do this, and it can't be undone.
   answer.
 - A message sent while the agent is still working is "Queued" and goes out after the current
   answer. Cancel it with "Cancel queued message".
+
+### Passwords and tokens
+
+Don't send passwords, access tokens or API keys in the chat: messages are kept in the history and
+go to the model's provider. Palitra recognizes tokens and keys of well-known services by their
+format and replaces them with `[hidden secret]` before saving. It doesn't recognize a password or a
+token of an unfamiliar format. If you have already sent a secret, revoke it in the service that
+issued it and create a new one.
 
 ### Attach files
 
