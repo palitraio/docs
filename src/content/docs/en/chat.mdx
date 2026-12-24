@@ -41,6 +41,8 @@ sources:
   - palitra-frontend/components/chat/call-arguments.en.messages.json
   - palitra-frontend/components/chat/ApprovalReason.tsx
   - palitra-frontend/components/chat/approval-reason.en.messages.json
+  - palitra-frontend/components/chat/ApprovalAiNotice.tsx
+  - palitra-frontend/components/chat/approval-ai-notice.en.messages.json
   - palitra-frontend/components/chat/ApprovalBatchSummary.tsx
   - palitra-frontend/components/chat/approval-batch-summary.en.messages.json
   - palitra-frontend/components/chat/BatchAdsResult.tsx
@@ -156,8 +158,8 @@ What each role can do:
 - "Search" (`⌘K` or `Ctrl+K`) searches chats, workflows and pages.
 
 The dot before a chat's title shows its state: filled means the chat has something new for you,
-pulsing means the agent is working right now, hollow means nothing new. A ghost icon marks an
-incognito chat.
+pulsing means the agent is working right now, amber means the agent has stopped and waits for an
+action to be approved, hollow means nothing new. A ghost icon marks an incognito chat.
 
 ## Start a new chat
 
@@ -486,6 +488,9 @@ are the exception described below. If nobody answers a card, the action is rejec
 automatically: by default after 5 minutes in a regular chat and after 24 hours in a scheduled
 chat.
 
+If the AI budget is spent, or AI is unavailable for another reason, the card says so: the agent
+can't continue, and the action won't run even if you approve it.
+
 **Browser actions.** In the
 [desktop app](/getting-started/desktop-app/#approving-browser-actions) Palitra checks every
 click, choice in a list, form submission and Enter key press. The agent carries out ordinary
@@ -667,8 +672,8 @@ The agent can set up such a task too: ask in chat, for example, "start the campa
 9:00". The agent proposes the task as an action card; by approving it you also consent to the
 actions it will perform without confirmation.
 
-Instead of a switch, a one-off task has a status: "Waiting", "Running", "Done", "Failed",
-"Missed" or "Cancelled". If the task doesn't start within 15 minutes of the set time, it becomes
+Instead of a switch, a one-off task has a status: "Waiting", "Running", "Waiting for approval",
+"Done", "Failed", "Missed" or "Cancelled". If the task doesn't start within 15 minutes of the set time, it becomes
 "Missed" and won't run. Palitra tells the task's author about this, about a task that failed to
 start or failed partway, and about a task waiting for an action to be approved — see
 [Notifications](/project-settings/notifications/).
