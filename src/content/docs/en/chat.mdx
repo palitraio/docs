@@ -196,7 +196,10 @@ visible". Only the chat's author can do this, and it can't be undone.
 - While the agent answers, the send button turns into "Stop (Esc)". The Esc key also stops the
   answer.
 - A message sent while the agent is still working is "Queued" and goes out after the current
-  answer. Cancel it with "Cancel queued message".
+  answer. Cancel it with "Cancel queued message". Several messages you send in a row this way get
+  one answer that covers them all. A skill command, or a message sent with a different model, is
+  answered separately. It works the same in Telegram and Slack: the one answer comes under your
+  last message.
 
 ### Passwords and tokens
 
