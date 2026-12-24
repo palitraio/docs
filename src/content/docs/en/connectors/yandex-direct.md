@@ -112,8 +112,8 @@ does not ask for a login and connects the account you signed in with.
 ## What the agent can do
 
 With Yandex.Direct connected, the project gets the agent skills `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`,
-`optimize-keywords`, `analyze-search-queries`, `clean-negative-keywords`, `clean-placements` and
-`optimize-targeting`. See [Skills](/skills/).
+`optimize-keywords`, `analyze-search-queries`, `clean-negative-keywords`, `clean-placements`,
+`analyze-ad-assets` and `optimize-targeting`. See [Skills](/skills/).
 
 The agent works with Yandex.Direct through tools. You see the list and the permissions on the
 "Permissions" step.
