@@ -656,6 +656,12 @@ can't be changed after the task is created.
 An empty required field shows "This field is required". If the model list says "Couldn’t load
 models — the task will use the default model.", the task still saves.
 
+The agent can create a repeating task too: ask in chat, for example, "send me a campaign report
+every day at 10:00". The agent proposes the task as an action card and creates it once you
+approve. Actions that need approval wait for a person in every run. If the job has several steps,
+conditions, or should send its result somewhere, the agent offers a [workflow](/workflows/) with a
+schedule instead.
+
 ### One-off task
 
 A one-off task runs once at a set moment, for example "turn the campaign on tomorrow at 9:00".
@@ -671,10 +677,6 @@ A one-off task runs once at a set moment, for example "turn the campaign on tomo
 The agent can set up such a task too: ask in chat, for example, "start the campaign tomorrow at
 9:00". The agent proposes the task as an action card; by approving it you also consent to the
 actions it will perform without confirmation.
-
-For something repeated, such as "send me a report every day at 10:00", the agent offers a
-[workflow](/workflows/) with a schedule instead. You can also create a repeating task yourself in
-the "Create scheduled task" window.
 
 Instead of a switch, a one-off task has a status: "Waiting", "Running", "Waiting for approval",
 "Done", "Failed", "Missed" or "Cancelled". If the task doesn't start within 15 minutes of the set time, it becomes
