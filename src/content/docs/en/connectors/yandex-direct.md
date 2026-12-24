@@ -12,6 +12,7 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/_campaign_fields.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/_ad_batch.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/set_account_daily_budget.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/update_ads.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/search_audience_interests.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/add_retargeting_list.py
@@ -121,9 +122,13 @@ The agent works with Yandex.Direct through tools. You see the list and the permi
 **Reading.** Always allowed by default. For example: "List campaigns", "List ads", "List
 keywords", "Account balance", "Forecast budget", "Keyword suggestions", "Custom report".
 
-**Changes.** Need your approval by default. For example: "Set bid", "Set campaign budget", "Stop
-campaign", "Start campaign", "Create campaign", "Create ads", "Update ads", "Add negative keywords", "Archive
+**Changes.** Need your approval by default. For example: "Set bid", "Set campaign budget", "Set
+account daily limit", "Stop campaign", "Start campaign", "Create campaign", "Create ads", "Update ads", "Add negative keywords", "Archive
 campaign".
+
+**Shared account limit.** The agent sets or removes the shared account's daily limit;
+Yandex.Direct allows at most three changes a day. The shared account's weekly limit can be
+changed only in the Yandex.Direct interface.
 
 **Deletion.** Tools such as "Delete campaign" or "Delete ad" work only if "Allow deletion" is
 on in the guardrails. Deletion is off by default.
@@ -196,6 +201,13 @@ The "Guardrails" step sets safety limits for the agent's actions:
 - "Minimum data threshold" — the agent will not change items that have too little data;
 - "Maximum paused ratio" — the agent will not pause more than this share of active campaigns,
   ads or keywords.
+
+The budget change limit and the budget bounds also apply to the shared account's daily limit. The
+agent can't remove that limit while a maximum daily budget or a budget change limit is set. Both
+are set by default: to have the limit removed, clear them first.
+
+When a guardrail stops an action, the agent names it and links to this connector's "Guardrails"
+step.
 
 ## Auto-tagging
 

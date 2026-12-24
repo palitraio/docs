@@ -81,6 +81,11 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **Yandex Direct shared account daily limit.** The agent sets it with your approval. It
+  can remove the limit only if the connector's guardrails have no maximum daily budget and no budget
+  change limit; both are set by default.
+  When a guardrail stops an action, the agent links to the connector's guardrail settings.
+  [Learn more](/connectors/yandex-direct/#guardrails)
 - **Best headlines and combinations in Yandex Direct.** The Direct API gives no statistics by
   headline, text, image or video. The `analyze-ad-assets` skill explains how to export them from
   the Report Wizard and compares the variants in the file you attach to the chat.
