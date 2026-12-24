@@ -5,6 +5,7 @@ editions: [saas, byoc]
 sources:
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_negative_keywords.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_placements.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/analyze_ad_assets.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/optimize_targeting.py
   - palitra-backend/src/connectors/vk/vk_ads/skills/clean-negative-keywords.md
   - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
@@ -85,6 +86,10 @@ so some of the latest ones may not be available yet.
   change limit; both are set by default.
   When a guardrail stops an action, the agent links to the connector's guardrail settings.
   [Learn more](/connectors/yandex-direct/#guardrails)
+- **Best headlines and combinations in Yandex Direct.** The Direct API gives no statistics by
+  headline, text, image or video. The `analyze-ad-assets` skill explains how to export them from
+  the Report Wizard and compares the variants in the file you attach to the chat.
+  [Learn more](/skills/)
 - **Chat says why AI is unavailable.** Palitra names the cause — for example, the trial has ended
   or the spending limit is reached — and what to do about it: in the chat, also before you send,
   and in Telegram and Slack replies. The owner and admins are warned at 80% and 100% of the trial's
