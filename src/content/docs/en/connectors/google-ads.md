@@ -39,8 +39,7 @@ access to the account: it can look at campaigns, ads and keywords and, with your
 them. Ad links are tagged automatically so visits are attributed to the ads that drove them.
 
 The connector is in preview: its marketplace card is marked "Coming soon", and only organizations
-with early access can connect it. Google has not opened production Google Ads accounts to Palitra
-yet: until it approves access, only test accounts can be connected.
+with early access can connect it.
 
 ## Connecting
 
@@ -177,8 +176,7 @@ If something is wrong with the connector, an icon appears on its card in the "Co
 Hover over it to see what happened and what to do.
 
 **The account you need is not in the list.** Palitra shows only active client accounts this Google
-account has access to. Check the access in Google Ads or sign in with another account. While the
-connector is in preview, production accounts are not in the list.
+account has access to. Check the access in Google Ads or sign in with another account.
 
 **Google did not grant access to Google Ads.** The Google Ads permission was not ticked on the
 consent screen. Authorize again and tick it.
