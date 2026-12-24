@@ -638,10 +638,11 @@ mean (see [Chat](/chat/#tables-artifacts-and-workflows-)).
   client connected to Palitra over MCP with access to workflows works the same way.
 - **The agent doesn't see secrets.** Webhook passwords and tokens, a request's authorization, and
   request headers and query parameters that carry keys or tokens (`Authorization`, `X-Api-Key`,
-  `api_key` and the like) are hidden from it: it keeps the saved ones and asks you for new ones.
+  `api_key` and the like) are hidden from it: it keeps the saved ones, and you enter new ones
+  yourself in the workflow editor, not in the chat.
   Run history hides such headers from the agent too. When a request moves to another address
-  (another site, scheme or port), its saved authorization does not follow it: the agent asks you
-  for it again. The agent sees a header with an ordinary name, so keep
+  (another site, scheme or port), its saved authorization does not follow it: enter it
+  again in the editor. The agent sees a header with an ordinary name, so keep
   keys in Authentication or in a header named for what it is, such as `Authorization`.
 - **A new workflow is saved switched off.** Turn it on in the app or ask the agent to.
 - **Changing a workflow replaces its whole scheme.** If someone else edited the workflow in the

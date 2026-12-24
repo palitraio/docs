@@ -111,6 +111,9 @@ sources:
   - palitra-backend/src/modules/chat/domain/models/approval.py
   - palitra-backend/src/modules/chat/domain/services/scope.py
   - palitra-backend/src/modules/chat/domain/services/title.py
+  - palitra-backend/src/core/redaction.py
+  - palitra-backend/src/modules/chat/application/services/message_service.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/modules/chat/application/dtos/scheduled_task_dtos.py
   - palitra-backend/src/modules/chat/infrastructure/repositories/conversation_repository.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
@@ -194,6 +197,13 @@ import Screenshot from "@/components/Screenshot.astro";
   и клавишей Esc.
 - Если отправить сообщение, пока агент ещё работает, оно встанет «В очереди» и уйдёт после
   текущего ответа. Отменить его можно кнопкой «Отменить сообщение из очереди».
+
+### Пароли и токены
+
+Не присылайте в чат пароли, токены доступа и API-ключи: сообщения хранятся в истории и уходят
+поставщику модели. Токены и ключи известных сервисов Палитра узнаёт по формату и до сохранения
+заменяет на `[hidden secret]`. Пароль или токен незнакомого формата она не распознает. Если вы уже
+отправили секрет, отзовите его в сервисе, где он выпущен, и создайте новый.
 
 ### Прикрепить файлы
 
