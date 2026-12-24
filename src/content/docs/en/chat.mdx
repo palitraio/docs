@@ -36,6 +36,9 @@ sources:
   - palitra-frontend/components/chat/chat-composer.en.messages.json
   - palitra-frontend/components/chat/command-reference.en.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/ApproveButton.tsx
+  - palitra-frontend/components/chat/CallArguments.tsx
+  - palitra-frontend/components/chat/call-arguments.en.messages.json
   - palitra-frontend/components/chat/ApprovalReason.tsx
   - palitra-frontend/components/chat/approval-reason.en.messages.json
   - palitra-frontend/components/chat/ApprovalBatchSummary.tsx
@@ -422,30 +425,30 @@ step, in the language of your profile. Where the app has a button, the reply has
 
 When the agent needs to change something in an ad account and the approval mode doesn't let it
 do so on its own, an action card appears in the chat. It shows the action's name and its
-parameters; sometimes the agent adds an explanation.
+parameters as a list of names and values; sometimes the agent adds an explanation.
 
 <Screenshot
   id="chat-approval-card"
-  alt="An agent action card with the Approve, Edit, Reject and Respond buttons"
+  alt="An agent action card with the Approve and Reject buttons"
 />
 
 What you can do:
 
-1. Optionally write a note in "Add a note (optional)…": the agent receives it with your decision.
+1. Optionally write a comment in "Add a comment (optional)…": the agent receives it with your
+   decision.
 2. Choose a decision:
-   - "Approve" — run the action as is.
-   - "Edit" — change the parameters (as JSON) and click "Approve edited". Broken JSON shows
-     "Invalid JSON".
-   - "Reject" — don't run the action.
-   - "Respond" — don't run the action; reply to the agent with the text of the note instead.
-     The note is required for this.
+   - "Approve" — run the action as is. The comment doesn't change it: the agent takes it into
+     account in its next steps.
+   - "Reject" — don't run the action. To have the agent redo it, say in the comment what to
+     change, for example "set the budget to 1000".
+3. To be asked less often, click the arrow next to "Approve":
    - "Allow in this chat" — run it and stop asking about this action in the current chat.
    - "Always allow" — run it and stop asking in the whole project. Palitra asks you to confirm:
      "Applies to the whole project, including background tasks. You can revoke it in the
      connector settings."
 
-The last two buttons are not offered for every action. Right after you click, the buttons give
-way to "Approving…", "Rejecting…" or "Passing to the agent…" until the agent goes on. After a
+The arrow is not offered for every action. Right after you click, the buttons give way to
+"Approving…" or "Rejecting…" until the agent goes on. After a
 decision the card is marked "Approved" or "Rejected"; a rejected step stays in the agent's answer. A decision made without asking is labelled "allowed in chat",
 "auto mode" or "allowed when the task was set up".
 
@@ -463,7 +466,7 @@ settings with operations: add, remove or replace the whole list. See
 
 An action that takes entries out of a list always waits for a person's decision, even in "Auto",
 with "Allow in this chat" or with "Always allow". The card says what is removed and how many
-entries there were and will be. For such actions a note sits next to the "Allow…" buttons and in
+entries there were and will be. For such actions a note sits in the menu with the "Allow…" options and in
 the "Always allow" confirmation: "Removing entries from lists (negative keywords, excluded
 sites, callouts and the like) will still be asked about each time."
 
@@ -472,7 +475,7 @@ sites, callouts and the like) will still be asked about each time."
 When the agent creates or changes many Yandex Direct ads at once, it's one action and one card:
 "Create ads" or "Update ads". Instead of the parameters the card shows a summary:
 how many ads in how many ad groups, creatives and images, formats or the fields that change,
-and the first five items ("Show all (+N)"). The full parameters are under "Show all arguments".
+and the first five items ("Show all (+N)"). The full parameters are under "Parameters".
 
 After the run the result shows a line such as "Created 98 of 100 · rejected 1 · unknown 1". Ads
 under "Outcome unknown" may or may not have been written: check them in the account before you
@@ -488,8 +491,8 @@ disappear and the card says "The time to approve this has run out. Ask the agent
 ("yes", "go ahead") approves the action, and a refusal ("no", "don't") rejects it. If the message
 says anything else, such as a question, a condition or another value ("yes, but make the budget
 3000"), the action is not run, and the agent reads the message and answers. If it isn't clear
-whether you agree, the action is not run either, and the agent asks you. The same happens when
-the message has a file or a mention. Deletions can be approved this way too. Only a message from
+whether you agree, the action is not run either, and the agent asks you. A message with a
+file or a mention doesn't approve the action: the agent answers it next. Deletions can be approved this way too. Only a message from
 someone who may approve the card decides it: other messages wait until the agent finishes. A
 message that answered a card can't be edited.
 
@@ -500,7 +503,7 @@ actions at once; important ones, such as spending, deleting, launching, or chang
 budgets, wait for approval in every mode, "Auto" included. Such a card is titled, for example,
 "Browser: click" and shows what the app saw on the page, not the agent's words: the site, the
 element and its name, the form, the text to be typed and the field values. Below that, it says
-why Palitra is asking. The card has only "Approve" and "Reject": no "Edit", "Respond", "Allow in
+why Palitra is asking. The card has only "Approve" and "Reject": no "Allow in
 this chat" or "Always allow". Only the person whose computer the browser is open on can approve
 it. Everyone else sees the card without buttons and the note "Only the owner of the computer
 where the browser is open can approve this". If the page has changed by the time of the action,
