@@ -485,8 +485,27 @@ retry.
 
 A project manager and the organization's owner and admins can approve actions; browser actions
 are the exception described below. If nobody answers a card, the action is rejected
-automatically: by default after 5 minutes in a regular chat and after 24 hours in a scheduled
-chat.
+automatically: by default after 15 minutes in a regular chat and after 24 hours in a scheduled
+chat. The card shows the time left ("Time left to decide"). When it runs out, the buttons
+disappear and the card says "The time to approve this has run out. Ask the agent to try again."
+
+**Answering with a message.** You can write in the chat instead of pressing a button. Agreement
+("yes", "go ahead") approves the action, and a refusal ("no", "don't") rejects it. If the message
+says anything else, such as a question, a condition or another value ("yes, but make the budget
+3000"), the action is not run, and the agent reads the message and answers. If it isn't clear
+whether you agree, the action is not run either, and the agent asks you. The agent also asks if you
+sent the message before the card appeared or right after. Several messages in a row count as one
+answer: "yes" followed by "wait, not that one" doesn't approve the action, unless the action has
+already started. A message with a
+file or a mention doesn't approve the action: the agent answers it next. Deletions can be approved this way too. Only a message from
+someone who may approve the card decides it: other messages wait until the agent finishes. A
+message that answered a card can't be edited or regenerated: do that from the message it was
+about.
+
+**In Telegram and Slack.** If you write to the agent from there, the card comes to the same chat,
+with the action's name, its parameters and buttons to approve or reject it. Press a button or answer
+with a message: the rules are the same as in Palitra. You can also decide in Palitra itself: the card
+in the messenger then shows the result and its buttons disappear.
 
 If the AI budget is spent, or AI is unavailable for another reason, the card says so: the agent
 can't continue, and the action won't run even if you approve it.
@@ -507,6 +526,9 @@ nothing is done.
 Possible errors:
 
 - "Couldn't submit your decision. Please try again."
+- "The time to approve this has run out. Ask the agent to try again."
+- "This action is already decided or no longer waits for an answer. If you still need it, ask the
+  agent to try again." — for example, another approver answered first.
 - "Action approved, but the permission couldn't be remembered for this chat." (or
   "…permanently.") — the action ran, but the agent will ask again next time.
 
