@@ -480,8 +480,9 @@ retry.
 
 A project manager and the organization's owner and admins can approve actions; browser actions
 are the exception described below. If nobody answers a card, the action is rejected
-automatically: by default after 5 minutes in a regular chat and after 24 hours in a scheduled
-chat.
+automatically: by default after 15 minutes in a regular chat and after 24 hours in a scheduled
+chat. The card shows the time left ("Time left to decide"). When it runs out, the buttons
+disappear and the card says "The time to approve this has run out. Ask the agent to try again."
 
 **Browser actions.** In the
 [desktop app](/getting-started/desktop-app/#approving-browser-actions) Palitra checks every
@@ -499,6 +500,9 @@ nothing is done.
 Possible errors:
 
 - "Couldn't submit your decision. Please try again."
+- "The time to approve this has run out. Ask the agent to try again."
+- "This action is already decided or no longer waits for an answer. If you still need it, ask the
+  agent to try again." — for example, another approver answered first.
 - "Action approved, but the permission couldn't be remembered for this chat." (or
   "…permanently.") — the action ran, but the agent will ask again next time.
 
