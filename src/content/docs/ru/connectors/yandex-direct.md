@@ -11,6 +11,7 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
   - palitra-backend/src/connectors/yandex/yandex_direct/_campaign_fields.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/_ad_batch.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/_report_only_campaigns.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/set_account_daily_budget.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/update_ads.py
@@ -246,6 +247,11 @@ sources:
 **«Часть объявлений не удалось разметить ссылкой Палитры.»** Трафик с этих объявлений не
 связывается с конверсиями. Разметьте их вручную по шаблону с шага «Автотегирование» или
 попробуйте позже.
+
+**Кампания есть в отчётах, но агент не может её изменить.** API Директа не отдаёт кампании,
+созданные в Мастере кампаний: Палитра видит их показы, клики и расход, но не настройки. Когда
+агент получает список кампаний, он видит и такие кампании со статистикой за последние 30 дней и
+может назвать их и их расход. Изменить их можно только в интерфейсе Директа.
 
 **Всплывающее окно не открылось.** Браузер заблокировал его. Нажмите на ссылку под кнопкой,
 чтобы открыть страницу авторизации в новой вкладке, или разрешите всплывающие окна для
