@@ -3,6 +3,7 @@ title: Яндекс Директ
 description: Как подключить Яндекс Директ, какие данные загружает Палитра и что умеет агент.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/_limit_checked_tool.py
   - palitra-backend/src/modules/skills/domain/models/availability.py
   - palitra-backend/src/connectors/yandex/vendor_manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
@@ -215,7 +216,10 @@ sources:
 заданы оба: чтобы снять лимит, сначала уберите их.
 
 Когда ограничение останавливает действие, агент называет его и даёт ссылку на шаг «Ограничения»
-этого коннектора.
+этого коннектора. В чате Палитра проверяет ограничения до карточки подтверждения, поэтому обычно
+не просит одобрить то, что всё равно не выполнится. Перед самой отправкой в Директ ограничения
+проверяются ещё раз: одобренное действие может получить отказ, если за это время что-то
+изменилось, исчерпан лимит изменений за 24 часа или Директ не ответил на первую проверку.
 
 ## Автотегирование
 

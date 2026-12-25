@@ -3,6 +3,7 @@ title: Yandex.Direct
 description: How to connect Yandex.Direct, what data Palitra loads, and what the agent can do.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/_limit_checked_tool.py
   - palitra-backend/src/modules/skills/domain/models/availability.py
   - palitra-backend/src/connectors/yandex/vendor_manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
@@ -210,7 +211,10 @@ agent can't remove that limit while a maximum daily budget or a budget change li
 are set by default: to have the limit removed, clear them first.
 
 When a guardrail stops an action, the agent names it and links to this connector's "Guardrails"
-step.
+step. In chat, Palitra checks the guardrails before the approval card, so it usually doesn't ask you
+to approve something that won't run. They are checked again right before the change is sent to
+Direct: an approved action can still be refused if something changed meanwhile, the 24-hour change
+limit is used up, or Direct didn't answer the first check.
 
 ## Auto-tagging
 
