@@ -120,7 +120,7 @@ The agent works with Yandex.Direct through tools. You see the list and the permi
 "Permissions" step.
 
 **Reading.** Always allowed by default. For example: "List campaigns", "List ads", "List
-keywords", "Account balance", "Forecast budget", "Keyword suggestions", "Custom report".
+keywords", "Account balance", "Forecast budget", "Custom report".
 
 **Changes.** Need your approval by default. For example: "Set bid", "Set campaign budget", "Set
 account daily limit", "Stop campaign", "Start campaign", "Create campaign", "Create ads", "Update ads", "Add negative keywords", "Archive
