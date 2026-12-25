@@ -688,6 +688,11 @@ approve. Actions that need approval wait for a person in every run. If you need 
 fixed algorithm that runs the same way every time, or a start on an event, ask for a
 [workflow](/workflows/).
 
+A scheduled run writes its report first. If the prompt asks to check, analyse or suggest, the agent
+changes nothing and lists its recommendations as text: ask in the same chat and it will carry them
+out. For a task to make changes itself, say so plainly, for example "add negative keywords". If
+such an action waits for approval, the part of the report already written comes in the notification.
+
 ### One-off task
 
 A one-off task runs once at a set moment, for example "turn the campaign on tomorrow at 9:00".
