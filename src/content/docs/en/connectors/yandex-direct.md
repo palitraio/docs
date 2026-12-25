@@ -11,6 +11,7 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
   - palitra-backend/src/connectors/yandex/yandex_direct/_campaign_fields.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/_ad_batch.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/_report_only_campaigns.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/set_account_daily_budget.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/update_ads.py
@@ -238,6 +239,12 @@ now" on the connector card or contact support.
 **"Some ads could not be tagged with the Palitra link."** Traffic from those ads is not linked
 to conversions. Tag them by hand with the template from the "Auto-tagging" step, or try again
 later.
+
+**A campaign is in the reports, but the agent cannot change it.** The Yandex.Direct API does not
+return campaigns made in the Campaign Wizard: Palitra sees their impressions, clicks and spend,
+but not their settings. When the agent lists campaigns, it also sees such campaigns with
+statistics in the last 30 days and can name them and their spend. You can change them only in
+the Yandex.Direct interface.
 
 **The pop-up window did not open.** Your browser blocked it. Click the link under the button to
 open the authorization page in a new tab, or allow pop-ups for Palitra.
