@@ -83,6 +83,9 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **Fewer needless questions in "Auto".** Answering "yes" allows what the agent plainly proposed right
+  before it. Yandex Direct actions that break the connector's guardrails are refused before the
+  approval card.
 - **Google Ads.** The new connector loads your account's statistics, and the agent reads and, with
   your approval, changes campaigns, ads, keywords and bids, and researches keywords.
   [Learn more](/connectors/google-ads/)

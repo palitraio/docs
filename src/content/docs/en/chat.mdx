@@ -283,6 +283,10 @@ If you can approve actions, the composer shows "Approval mode" at the bottom lef
 - "Auto" — "The agent carries out changes that match your requests on its own. Deletions,
   including removing entries from lists, are always asked about."
 
+In "Auto", a short "yes" or "go ahead" allows what the agent plainly proposed in the message
+before it: the same objects, the same action and the same scale. If the agent offered several
+options and you didn't pick one, it asks.
+
 A new chat starts in "Auto", or in "Ask" if you began from an example in "Manage". You can switch the mode at any time; it applies to the whole chat.
 In an incognito chat only its author can switch it.
 
@@ -463,6 +467,12 @@ decision the card is marked "Approved" or "Rejected"; a rejected step stays in t
 When an action comes as a card although "Auto" is on, the card says why: for example, the limit
 of automatic approvals for one message is used up, or auto mode isn't sure the action matches
 your request. The reason is shown in Russian. A long reason is collapsed: click "Show all".
+
+When an action in Yandex Direct or Google Ads breaks a connector guardrail, there is usually no
+card: the agent learns of the refusal at once and names the guardrail.
+
+You can ask the agent how to make it stop asking: it says which approvals can be turned off and
+which can't.
 
 ### Removing entries from lists
 
