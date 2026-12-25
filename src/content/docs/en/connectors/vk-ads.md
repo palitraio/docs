@@ -184,7 +184,8 @@ are set, and deletion, archiving and fund transfers are off.
   hint under the last one: "A transfer moves money between the agency cabinet and client
   cabinets."
 - "Minimum data threshold" — the agent will not change the budget or bid of a campaign or ad
-  group that has too little data.
+  group that has too little data. It can always lower a budget or a bid. If the loaded data falls
+  short on impressions, clicks or spend, Palitra checks fresh statistics from VK Ads.
 
 ## Auto-tagging
 

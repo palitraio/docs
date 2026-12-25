@@ -198,7 +198,9 @@ The "Guardrails" step sets safety limits for the agent's actions:
 - "Bid caps" — "Maximum bid" and "Maximum bid modifier": the agent will not set a bid or a bid
   adjustment above these values. No caps are set by default;
 - "Destructive actions" — "Allow archiving" and "Allow deletion";
-- "Minimum data threshold" — the agent will not change items that have too little data;
+- "Minimum data threshold" — the agent will not change items that have too little data. It can
+  always lower a budget or a bid. If the loaded data falls short on impressions, clicks or spend,
+  Palitra checks a fresh report from Direct;
 - "Maximum paused ratio" — the agent will not pause more than this share of active campaigns,
   ads or keywords.
 
