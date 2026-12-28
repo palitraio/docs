@@ -291,7 +291,7 @@ A workflow can write events into the project it belongs to without an API key:
 { "events": [{ "event_name": "purchase", "user_id": "42", "value": 990, "currency": "RUB" }] }
 ```
 
-An event has the same fields as in the [project's webhook](/en/data/webhooks/). If any event is
+An event has the same fields as in the [project's webhook](/data/webhooks/). If any event is
 filled in wrongly, Palitra refuses the whole list. Events can't be sent to another project this way.
 The step doesn't use the webhook key, so rotating the key doesn't affect it. "Execute step"
 sends the events for real; a trial run of the workflow skips the step.
