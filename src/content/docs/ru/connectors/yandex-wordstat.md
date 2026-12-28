@@ -15,6 +15,7 @@ sources:
   - palitra-backend/src/connectors/yandex_wordstat/yandex_wordstat/tools/get_query_dynamics.py
   - palitra-backend/src/connectors/yandex_wordstat/yandex_wordstat/tools/get_regions_distribution.py
   - palitra-backend/src/connectors/_base/errors.py
+  - palitra-backend/src/capabilities/declarations/connectors.py
   - palitra-backend/src/modules/connector_registry/application/services/platform_credential.py
   - palitra-backend/src/modules/connector_registry/application/services/connector_service.py
   - palitra-backend/src/modules/connector_registry/application/services/tool_registry.py
@@ -63,7 +64,9 @@ sources:
 
 - **Ключ Палитры.** Ничего настраивать в Яндексе не нужно. Запросы агента расходуют единицы
   Вордстата из тарифа организации — подробнее ниже. Ключ Палитры есть только в облачной версии
-  Палитры; в установке BYOC подключайте свой ключ.
+  Палитры; в установке BYOC подключайте свой ключ. Подключить Вордстат на ключе Палитры может и
+  агент: попросите его в чате и одобрите карточку. Пользоваться Вордстатом он начнёт со
+  следующего вашего сообщения.
 - **Свой ключ Yandex Cloud.** Запросы идут через ваш ключ и не расходуют единицы тарифа
   организации.
 
