@@ -4,6 +4,8 @@ description: How to build a workflow in the editor, set up triggers and approval
 editions: [saas, byoc]
 sources:
   - palitra-frontend/components/workflow-editor/config-forms/DelayForm.tsx
+  - palitra-frontend/components/workflow-editor/config-forms/HttpRequestForm.tsx
+  - palitra-backend/src/core/ingest_token.py
   - palitra-backend/src/modules/workflow_engine/domain/services/delay_schedule.py
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/layout.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/workflows/(list)/page.tsx
@@ -275,6 +277,24 @@ Some results, such as lists, aren't reused, so such a step runs again. "Connecto
 />
 
 Members who can't edit the workflow see this dialog read-only.
+
+### Send events to this project
+
+A workflow can write events into the project it belongs to without an API key:
+
+1. Add an "HTTP Request" step.
+2. In "Authentication", choose "Palitra: this project's events". The "Method", "URL" and "Query
+   Parameters" fields disappear: Palitra fills in the address and signs the request itself.
+3. Put a list of 1 to 10,000 events in the request body:
+
+```json
+{ "events": [{ "event_name": "purchase", "user_id": "42", "value": 990, "currency": "RUB" }] }
+```
+
+An event has the same fields as in the [project's webhook](/en/data/webhooks/). If any event is
+filled in wrongly, Palitra refuses the whole list. Events can't be sent to another project this way.
+The step doesn't use the webhook key, so rotating the key doesn't affect it. "Execute step"
+sends the events for real; a trial run of the workflow skips the step.
 
 ## Expressions
 
@@ -643,6 +663,8 @@ mean (see [Chat](/chat/#tables-artifacts-and-workflows-)).
   (another site, scheme or port), its saved authorization does not follow it: enter it
   again in the editor. The agent sees a header with an ordinary name, so keep
   keys in Authentication or in a header named for what it is, such as `Authorization`.
+  [Events sent to this project](#send-events-to-this-project) need no key, so the agent sets up
+  such a step in full.
 - **A new workflow is saved switched off.** Turn it on in the app or ask the agent to.
 - **Changing a workflow replaces its whole scheme.** If someone else edited the workflow in the
   meantime, the agent reads it again and shows you the difference before it tries again.
