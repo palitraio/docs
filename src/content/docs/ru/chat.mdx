@@ -12,6 +12,13 @@ sources:
   - palitra-frontend/components/layout/sidebar-chat-lists.tsx
   - palitra-frontend/components/layout/app-sidebar.ru.messages.json
   - palitra-frontend/components/chat/Composer.tsx
+  - palitra-frontend/components/chat/tips/ChatTipPopup.tsx
+  - palitra-frontend/components/chat/tips/ChatTipsButton.tsx
+  - palitra-frontend/components/chat/tips/StartTips.tsx
+  - palitra-frontend/components/chat/tips/use-chat-tips.ts
+  - palitra-frontend/components/chat/tips/chat-tips.ru.messages.json
+  - palitra-frontend/lib/chat/tips/select-tip.ts
+  - palitra-frontend/lib/chat/tips/tip-storage.ts
   - palitra-frontend/components/chat/composer/ComposerToolbar.tsx
   - palitra-frontend/components/chat/composer/ApprovalModeSelector.tsx
   - palitra-frontend/components/chat/composer/attachments.ts
@@ -183,6 +190,9 @@ import Screenshot from "@/components/Screenshot.astro";
 />
 
 Если появится «Не удалось начать беседу. Попробуйте ещё раз.», отправьте сообщение снова.
+
+Под полем ввода есть блок «С чего начать» с основными советами. Чтобы убрать его, нажмите
+«Скрыть советы».
 
 ### Инкогнито-чат
 
@@ -604,6 +614,24 @@ import Screenshot from "@/components/Screenshot.astro";
 
 Если сжимать рано, появится «Сжимать пока нечего — разговор ещё небольшой.»; если агент ещё
 отвечает — «Агент ещё генерирует ответ. Дождитесь завершения и повторите.».
+
+### Советы
+
+Лампочка вверху чата открывает «Советы по работе с Палитрой». Иногда совет появляется под
+лампочкой сам:
+
+- «Новая задача — новый чат» — когда в чате больше 60 сообщений вместе с ответами агента или
+  индикатор «Контекст» дошёл до 65%. Кнопка «Продолжить в новом чате» открывает новый чат, где в
+  поле ввода уже есть просьба прочитать этот: допишите задачу и отправьте. В инкогнито-чате этот
+  совет не появляется.
+- «Устали подтверждать каждое действие?» — когда в чате включён режим «Спрашивать» и за сутки в нём
+  одобрили или отклонили 5 действий или больше. Совет видят только те, кто может одобрять действия.
+  Кнопка «Включить „Авто“» меняет [режим подтверждения](#режим-подтверждения); уже открытую карточку
+  всё равно нужно решить вручную.
+
+За день появляется не больше одного нового совета. Крестик или Esc закрывает совет в этом чате, а
+«Не показывать» отключает его во всех чатах; в списке под лампочкой он остаётся. Выбор запоминается
+в этом браузере: в другом браузере или в десктопном приложении совет может появиться снова.
 
 ### Фоновая работа
 

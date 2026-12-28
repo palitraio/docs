@@ -12,6 +12,13 @@ sources:
   - palitra-frontend/components/layout/sidebar-chat-lists.tsx
   - palitra-frontend/components/layout/app-sidebar.en.messages.json
   - palitra-frontend/components/chat/Composer.tsx
+  - palitra-frontend/components/chat/tips/ChatTipPopup.tsx
+  - palitra-frontend/components/chat/tips/ChatTipsButton.tsx
+  - palitra-frontend/components/chat/tips/StartTips.tsx
+  - palitra-frontend/components/chat/tips/use-chat-tips.ts
+  - palitra-frontend/components/chat/tips/chat-tips.en.messages.json
+  - palitra-frontend/lib/chat/tips/select-tip.ts
+  - palitra-frontend/lib/chat/tips/tip-storage.ts
   - palitra-frontend/components/chat/composer/ComposerToolbar.tsx
   - palitra-frontend/components/chat/composer/ApprovalModeSelector.tsx
   - palitra-frontend/components/chat/composer/attachments.ts
@@ -183,6 +190,9 @@ change it.
 />
 
 If you see "Could not start the conversation. Please try again.", send the message again.
+
+The "Where to start" block under the composer holds the basic tips. To remove it, click
+"Hide tips".
 
 ### Incognito chat
 
@@ -607,6 +617,24 @@ compacted automatically to free up context".
 Compacting too early shows "Nothing to compact yet — the conversation is still small."; while
 the agent is still answering, "The agent is still generating. Wait for it to finish, then compact
 again.".
+
+### Tips
+
+The light bulb at the top of a chat opens "Tips for working with Palitra". Sometimes a tip appears
+under the bulb by itself:
+
+- "New task, new chat" — when the chat has more than 60 messages, the agent's answers included, or
+  the "Context" meter has reached 65%. "Continue in a new chat" opens a new chat with a request to
+  read this one already in the composer: add your task and send it. In an incognito chat this tip
+  doesn't appear.
+- "Tired of confirming every action?" — when the chat is in "Ask" and 5 or more actions were
+  approved or rejected in it within 24 hours. Only people who can approve actions see it. "Turn on
+  Auto" switches the [approval mode](#approval-mode); a card that is already open still needs your
+  decision.
+
+At most one new tip appears a day. The cross or Esc closes a tip in this chat, and "Don't show"
+stops it from appearing in any chat; it stays in the list under the bulb. Your choice is remembered
+in this browser: in another browser or in the desktop app the tip can appear again.
 
 ### Background work
 
