@@ -291,7 +291,7 @@ A new chat starts in "Auto", or in "Ask" if you began from an example in "Manage
 In an incognito chat only its author can switch it.
 
 "Auto" applies in a turn started by a member's message, including when the agent continues the
-turn on its own after the time limit. "Auto" doesn't apply in scheduled runs, turns from a messenger,
+turn on its own after the time or step limit. "Auto" doesn't apply in scheduled runs, turns from a messenger,
 monitors or background tasks.
 
 For one message of yours, "Auto" and "Allow in this chat" approve at most 50 actions (the
@@ -398,9 +398,11 @@ A warning may appear under an answer:
 When the plan is the reason and the cause is known, the warning names it instead: see
 [When AI is unavailable](#when-ai-is-unavailable).
 
-When a turn hits the time limit, the agent may continue on its own: "Continuing automatically:
-the previous turn hit the time limit". The approval mode and the chat's permissions work in the
-continuation the same way as in the turn you started.
+When a turn hits the time or step limit, the agent may continue on its own: "Continuing
+automatically (1 of 2): the previous turn hit the time limit" or "Continuing automatically
+(1 of 2): the previous turn hit the step limit". After the step limit, the agent continues only
+once. The approval mode and the chat's permissions work in the continuation the same way as in the
+turn you started.
 
 ## When AI is unavailable
 
