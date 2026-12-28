@@ -20,6 +20,7 @@ sources:
   - palitra-frontend/components/chat/chat-archive.ru.messages.json
   - palitra-backend/src/modules/chat/domain/archive_limits.py
   - palitra-backend/src/modules/chat/domain/services/archive_unpack.py
+  - palitra-backend/src/modules/chat/domain/services/glb.py
   - palitra-frontend/components/chat/composer/use-client-commands.ts
   - palitra-frontend/components/chat/composer-editor/keymap.ts
   - palitra-frontend/components/chat/composer-editor/input-rules.ts
@@ -222,10 +223,25 @@ import Screenshot from "@/components/Screenshot.astro";
 | ----------- | ----------------------------------- | ----------------------- |
 | Изображения | PNG, JPEG, WebP, GIF                | до 10 МБ                |
 | Документы   | PDF, TXT, CSV, Markdown, DOCX, XLSX | до 25 МБ                |
+| 3D-модели   | GLB (glTF 2.0)                      | до 25 МБ                |
 | Архивы      | ZIP                                 | до 25 МБ, до 100 файлов |
 
 Если файл не загрузился, на его плашке будет причина: «Файл слишком большой», «Неподдерживаемый
 тип» или «Ошибка загрузки».
+
+### 3D-модели
+
+Приложите 3D-модель одним файлом GLB. Палитра прочитает сведения о ней: размеры, число
+треугольников, материалов и текстур, анимации. Агент знает эти сведения, но саму модель не видит.
+
+Если модель не прикрепилась, на её плашке будет причина:
+
+- «Это не файл GLB (glTF 2.0)» — внутри файла другой формат.
+- «Модель повреждена» — файл обрезан или не читается. Экспортируйте его заново.
+- «Модель ссылается на другие файлы — сохраните её одним GLB» — текстуры или геометрия лежат в
+  отдельных файлах.
+- «Модель использует неподдерживаемое расширение: …» — экспортируйте модель без этого
+  расширения. Для `KHR_texture_basisu` сохраните текстуры в PNG, JPEG или WebP вместо KTX2.
 
 ### Архивы ZIP
 
