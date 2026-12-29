@@ -162,8 +162,8 @@ The filters narrow which events count:
 
 "At most once every, minutes" is the pause between runs, from 15 to 10080 minutes (7 days), 60 by
 default. Events that happen during the pause start no run and are not queued. The pause starts at
-a matching event even if no run follows: the check before running didn't pass, or the previous
-scheduled or event run hasn't finished.
+a matching event even if no run follows because the check before running didn't pass. While the
+previous scheduled or event run hasn't finished, an event starts no run and no pause.
 
 The agent gets the event's data together with the prompt, so the prompt can say "explain this
 anomaly". "Run now" has no event: the agent gets the prompt alone.
@@ -188,7 +188,7 @@ answer, the automation isn't saved and the window shows why.
   no notification.
 - The check can't be done (the connector is disconnected, the tool doesn't answer within 30
   seconds) — the run gets the status "Failed" and the author gets the "Automation failed"
-  notification. While runs keep failing, no further notification is sent.
+  notification. While the check keeps failing, no further notification is sent.
 
 ## One-off automations
 
@@ -270,7 +270,7 @@ they arrive in [Notifications](/project-settings/notifications/). The notice lin
 automation's page, or for an approval to the run's chat.
 
 For a repeating or event automation, Palitra tells the author ("Automation failed") when the
-[check before running](#check-before-running) can't be done — once, while runs keep failing.
+[check before running](#check-before-running) can't be done — once, while the check keeps failing.
 Other failed runs of these automations send no personal notification: look in "Run history".
 
 ## Errors and messages
