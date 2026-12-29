@@ -15,6 +15,7 @@ sources:
   - palitra-frontend/components/automations/automation-list.en.messages.json
   - palitra-frontend/components/automations/automation-groups.ts
   - palitra-frontend/components/automations/automation-runs-feed.tsx
+  - palitra-frontend/components/automations/automation-runs.tsx
   - palitra-frontend/components/automations/automation-detail.tsx
   - palitra-frontend/components/automations/automation-detail.en.messages.json
   - palitra-frontend/components/automations/automation-plan-notice.tsx
@@ -147,6 +148,10 @@ under "When to run", pick "On an event", then the "Event":
 | "Connector sync completed" | A connector has loaded its data. A failed sync doesn't start the automation                                                     | "Connector"                       |
 | "Connector health changed" | A connector stops working (for example, its authorization expires) or starts working again                                      | "Connector"                       |
 | "Media plan updated"       | A media plan is created, changed or deleted                                                                                     | none                              |
+
+Sync and health events come only from connectors that load data. Connectors that don't, such as
+MCP ones, never start these automations. While a broken connector stays broken, repeated checks
+start no new runs.
 
 The filters narrow which events count:
 

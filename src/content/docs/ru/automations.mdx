@@ -15,6 +15,7 @@ sources:
   - palitra-frontend/components/automations/automation-list.ru.messages.json
   - palitra-frontend/components/automations/automation-groups.ts
   - palitra-frontend/components/automations/automation-runs-feed.tsx
+  - palitra-frontend/components/automations/automation-runs.tsx
   - palitra-frontend/components/automations/automation-detail.tsx
   - palitra-frontend/components/automations/automation-detail.ru.messages.json
   - palitra-frontend/components/automations/automation-plan-notice.tsx
@@ -153,6 +154,10 @@ sources:
 | «Завершилась синхронизация коннектора» | Коннектор успешно загрузил данные. Неудачная синхронизация автоматизацию не запускает                                           | «Коннектор»                           |
 | «Изменилось состояние коннектора»      | Коннектор перестал работать (например, истекла авторизация) или снова заработал                                                 | «Коннектор»                           |
 | «Изменён медиаплан»                    | Медиаплан создали, изменили или удалили                                                                                         | нет                                   |
+
+События о синхронизации и состоянии приходят только от коннекторов, которые загружают данные.
+Коннекторы без загрузки данных, например MCP, такие автоматизации не запускают. Пока сломанный
+коннектор остаётся сломанным, повторные проверки новых запусков не создают.
 
 Фильтры сужают, какие события подходят:
 
