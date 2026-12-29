@@ -1,6 +1,6 @@
 ---
 title: Automations
-description: Prompts the agent runs on its own, on a schedule or once at a set time — how to create and manage them, approvals, notifications, roles and plans.
+description: Prompts the agent runs on its own, on a schedule, on an event or once at a set time — how to create and manage them, approvals, notifications, roles and plans.
 editions: [saas, byoc]
 sources:
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/automations/(list)/layout.tsx
@@ -39,11 +39,24 @@ sources:
   - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/composition/automations/notice.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+  - palitra-frontend/components/automations/automation-form.ts
+  - palitra-frontend/components/automations/event-trigger-fields.tsx
+  - palitra-frontend/components/automations/precheck-fields.tsx
+  - palitra-frontend/components/automations/run-status-icon.tsx
+  - palitra-frontend/lib/scheduling/describe-event.ts
+  - palitra-frontend/lib/scheduling/describe-event.en.messages.json
+  - palitra-backend/src/modules/automations/application/services/automation_runner_service.py
+  - palitra-backend/src/modules/automations/domain/models/event_trigger.py
+  - palitra-backend/src/modules/automations/domain/services/event_matching.py
+  - palitra-backend/src/composition/automations/precheck.py
+  - palitra-backend/src/composition/automations/wiring.py
+  - palitra-backend/src/core/config.py
 ---
 
 An automation is a prompt the agent runs on its own, without you: on a schedule ("every Monday
-at 9:00") or once at a set time ("start the campaign tomorrow at 9:00"). Each run creates a new
-chat, which you can open to read what the agent did.
+at 9:00"), when something happens in the project ("explain an anomaly as soon as it appears") or
+once at a set time ("start the campaign tomorrow at 9:00"). Each run creates a new chat, which
+you can open to read what the agent did.
 
 Automations are in the "Automations" section of the sidebar, after "Workflows". Shortcut: `⌘U`
 (on Windows and Linux, `Ctrl+U`).
@@ -52,12 +65,12 @@ Automations are in the "Automations" section of the sidebar, after "Workflows". 
 
 Automations are available on the Pro, Scale and Enterprise plans. On Starter you can't create
 automations. If the project has none, the page shows "Automations aren't included in your plan"
-with an upgrade hint. Automations created before a move to Starter don't run: scheduled
-runs are skipped, and a one-off automation that comes due fails, with a notification to the
+with an upgrade hint. Automations created before a move to Starter don't run: scheduled and
+event runs are skipped, and a one-off automation that comes due fails, with a notification to the
 member who created it. The page lists them under a notice that says so. You can still pause,
 cancel and delete them; "Run now", "Resume" and editing are locked until you move to a plan
-that includes automations. A recurring automation you leave active starts running again on
-its schedule after the upgrade.
+that includes automations. A repeating or event automation you leave active starts running
+again after the upgrade.
 
 - A project manager and the organization's owner and admins create, change, pause, run and
   delete automations.
@@ -72,15 +85,16 @@ and a search box, "Search automations…", that looks in names and prompts.
 
 On the "Automations" tab, automations are in groups with a count:
 
-- "Active" — repeating automations that are on, and one-off automations that are waiting or
-  running;
-- "Paused" — repeating automations that are turned off;
+- "Active" — repeating and event automations that are on, and one-off automations that are
+  waiting or running;
+- "Paused" — repeating and event automations that are turned off;
 - "Finished" — one-off automations that are done, failed, missed or cancelled.
 
 A group with nothing in it is not shown. Each row has the "Name", the "Next run" and, for
-managers, the "Last run" with its status — "Running", "Awaiting approval", "Done" or "Failed" —
-and the time. Click a row to open the automation's page. With no automations the page says "No
-automations yet"; if the search finds nothing, "No automations match your search."
+managers, the "Last run" with its status — "Running", "Awaiting approval", "Done", "Failed" or
+"Skipped: condition not met" — and the time. Under the name is the schedule or the event, for
+example "On an anomaly (critical only)"; an event automation has an empty "Next run". Click a row
+to open the automation's page. With no automations the page says "No automations yet"; if the search finds nothing, "No automations match your search."
 
 The "Run history" tab lists the latest runs of all the project's automations, newest first. Click
 "Open chat" to read a run. With no runs you'll see "No runs yet."
@@ -89,9 +103,9 @@ The "Run history" tab lists the latest runs of all the project's automations, ne
 
 Managers have a "Actions for …" menu (⋯) on every row:
 
-- "Run now" — run the automation outside its schedule; you'll see "Run started". Repeating
-  automations only;
-- "Pause" / "Resume" — turn a repeating automation off or back on;
+- "Run now" — run the automation at once, without waiting for its schedule or event; you'll see
+  "Run started". Repeating and event automations only;
+- "Pause" / "Resume" — turn such an automation off or back on;
 - "Delete" — after confirmation, "Are you sure you want to delete “…”? This action cannot be
   undone." Chats created by past runs stay.
 
@@ -104,29 +118,79 @@ Managers have a "Actions for …" menu (⋯) on every row:
    - "Name" — required;
    - "Description" — optional;
    - "Prompt" — required: what the agent should do on each run.
-3. Under "Schedule" pick "Repeat on a schedule" or "Once". The choice can't be changed after the
-   automation is created.
+3. Under "When to run" pick "Repeat on a schedule", "Once" or "On an event". The choice can't be
+   changed after the automation is created.
 4. For a repeating automation pick a "Frequency": "Hourly", "Daily", "Weekly", "Monthly" or
    "Custom (cron)". Daily, weekly (on Mondays) and monthly (on the 1st) runs happen at 9:00 in the
    project's time zone. For "Custom (cron)" enter a "Cron expression", for example `0 9 * * 1` —
    every Monday at 9:00 AM. If the expression doesn't parse, the field shows "Not a valid cron
    expression. Use five fields, e.g. “0 9 \* \* 1”."
-5. Optionally open "More options":
+5. A repeating or event automation can also have a [check before running](#check-before-running).
+6. Optionally open "More options":
    - "Chat title template" — placeholders `{{name}}` and `{{date}}`; leave it empty for the
      default title;
    - "Max tokens" — a limit on the answer;
    - "Model" — the model for this automation.
-6. Click "Save".
+7. Click "Save".
 
 An empty required field shows "This field is required". If the model list says "Couldn’t load
 models — the automation will use the default model.", the automation still saves.
+
+## On an event
+
+An event automation runs when something happens in the project. In the "New automation" window,
+under "When to run", pick "On an event", then the "Event":
+
+| Event                      | When it happens                                                                                                                 | Filter                            |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| "Anomaly detected"         | Palitra notices an unusual change in CPC, CTR, spend or conversions of a channel or campaign, or such an anomaly turns critical | "Campaign ID", "Minimum severity" |
+| "Connector sync completed" | A connector has loaded its data. A failed sync doesn't start the automation                                                     | "Connector"                       |
+| "Connector health changed" | A connector stops working (for example, its authorization expires) or starts working again                                      | "Connector"                       |
+| "Media plan updated"       | A media plan is created, changed or deleted                                                                                     | none                              |
+
+The filters narrow which events count:
+
+- "Connector" — one connector of the project, or "Any connector";
+- "Campaign ID" — only anomalies of this campaign; anomalies of a whole channel don't count then.
+  Leave it empty to take all;
+- "Minimum severity" — "Warning and critical" or "Critical only".
+
+"At most once every, minutes" is the pause between runs, from 15 to 10080 minutes (7 days), 60 by
+default. Events that happen during the pause start no run and are not queued. The pause starts at
+a matching event even if no run follows: the check before running didn't pass, or the previous
+scheduled or event run hasn't finished.
+
+The agent gets the event's data together with the prompt, so the prompt can say "explain this
+anomaly". "Run now" has no event: the agent gets the prompt alone.
+
+## Check before running
+
+The check keeps an automation from running for nothing: before a scheduled or event run Palitra
+calls a read tool and starts the run only if the answer meets your condition. The check uses no
+AI. "Run now" skips it. A one-off automation has no check.
+
+1. Under "Check before running" pick a connector tool. The list shows tools allowed without
+   approval; only a tool that reads data can be saved.
+2. In "Arguments (JSON)" enter the tool's arguments, `{}` if it takes none.
+3. In "Condition (JSON)" describe the condition in the same format as monitor conditions, for
+   example `{"path": "total", "op": "gt", "value": 0}`: the `total` field of the answer is above
+   zero.
+
+When you save, Palitra calls the tool once. If the call fails or the condition doesn't fit the
+answer, the automation isn't saved and the window shows why.
+
+- The condition isn't met — the run gets the status "Skipped: condition not met", with no chat and
+  no notification.
+- The check can't be done (the connector is disconnected, the tool doesn't answer within 30
+  seconds) — the run gets the status "Failed" and the author gets the "Automation failed"
+  notification. While runs keep failing, no further notification is sent.
 
 ## One-off automations
 
 A one-off automation runs once at a set moment, for example "turn the campaign on tomorrow at
 9:00".
 
-1. In the "New automation" window, under "Schedule", pick "Once".
+1. In the "New automation" window, under "When to run", pick "Once".
 2. Set "Date and time" and "Time zone" (the project's time zone by default). The time must be in
    the future and no more than a year ahead. A time the clocks skip can't be chosen.
 3. Optionally tick "Actions without confirmation": up to 20 connector actions that usually need
@@ -149,7 +213,10 @@ card.
   proposes the card "Schedule a recurring automation" with a name, a prompt, a schedule and a
   time zone. Actions that need approval wait for a person in every run. Changing, pausing and
   deleting it stay on the "Automations" page. If you need a fixed algorithm that runs the same
-  way every time, or a start on an event, ask for a [workflow](/workflows/).
+  way every time, or a start on a webhook, ask for a [workflow](/workflows/).
+- **On an event.** Ask, for example, "when a critical anomaly appears, explain the cause". The
+  agent proposes the card "Create an event automation". You can ask for a check before running
+  here and for a repeating automation.
 - **One-off.** Ask, for example, "start the campaign tomorrow at 9:00". The agent proposes the
   card "Schedule a one-off automation". By approving it you also consent to the actions the
   automation will perform without confirmation.
@@ -177,16 +244,17 @@ approval cards.
 
 ## The automation's page
 
-Click an automation to open its page. For a repeating automation the status is "Active" or
-"Paused". The page shows "Description", "Repeats", "Chat title template", "Next run" and
-"Instructions" (the prompt); a one-off automation shows "Runs" with the time zone and the
+Click an automation to open its page. For a repeating or event automation the status is "Active"
+or "Paused". The page shows "Description", "Repeats", "Chat title template", "Next run" and
+"Instructions" (the prompt); an event automation shows "Trigger", with the filter and the pause
+between runs, instead of "Repeats"; a one-off automation shows "Runs" with the time zone and the
 "Actions without confirmation" list with who allowed them and when. The buttons are "Run now",
 "Edit" and "Delete"; "Cancel automation" for a one-off one that is waiting. "All automations"
 goes back to the list.
 
 For managers, "History" lists every run with its date and a status icon: completed, failed,
-running or waiting for approval. Click a run to open its chat. With no runs you'll see "No runs
-yet".
+running, waiting for approval or skipped by the check. Click a run to open its chat; a skipped
+run has no chat. With no runs you'll see "No runs yet".
 
 ## Notifications
 
@@ -195,6 +263,10 @@ to start or failed partway, and one waiting for an action to be approved. The ev
 "Automation missed", "Automation failed" and "Automation awaiting approval"; you choose where
 they arrive in [Notifications](/project-settings/notifications/). The notice links to the
 automation's page, or for an approval to the run's chat.
+
+For a repeating or event automation, Palitra tells the author ("Automation failed") when the
+[check before running](#check-before-running) can't be done — once, while runs keep failing.
+Other failed runs of these automations send no personal notification: look in "Run history".
 
 ## Errors and messages
 

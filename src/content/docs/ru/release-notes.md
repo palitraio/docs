@@ -69,6 +69,10 @@ sources:
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.ru.messages.json
   - palitra-backend/src/gateway/infrastructure/mcp/skills.py
   - palitra-backend/src/composition/messenger/refusal_text.py
+  - palitra-frontend/components/automations/event-trigger-fields.tsx
+  - palitra-frontend/components/automations/precheck-fields.tsx
+  - palitra-backend/src/modules/automations/domain/models/event_trigger.py
+  - palitra-backend/src/modules/automations/application/services/automation_runner_service.py
 ---
 
 Здесь собраны заметные изменения Палитры по месяцам, от новых к старым. Месяц совпадает с
@@ -84,6 +88,12 @@ sources:
 
 ## 2026.12
 
+- **Автоматизации по событию и проверка перед запуском.** Автоматизацию можно запускать, когда
+  обнаружена аномалия, завершилась синхронизация коннектора, изменилось его состояние или изменён
+  медиаплан, — с фильтром и паузой между запусками. Для запусков по расписанию и по событию можно
+  задать проверку: запуск начнётся, только если ответ инструмента удовлетворяет условию. Если
+  проверку выполнить не получилось, автор получит уведомление.
+  [Подробнее](/automations/#по-событию)
 - **Автоматизации.** Задачи по расписанию стали автоматизациями: у них свой раздел
   «Автоматизации» в боковой панели, список активных, приостановленных и завершённых
   автоматизаций, время следующего и последнего запуска и история запусков. Группы «По расписанию»

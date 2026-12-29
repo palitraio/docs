@@ -69,6 +69,10 @@ sources:
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
   - palitra-backend/src/gateway/infrastructure/mcp/skills.py
   - palitra-backend/src/composition/messenger/refusal_text.py
+  - palitra-frontend/components/automations/event-trigger-fields.tsx
+  - palitra-frontend/components/automations/precheck-fields.tsx
+  - palitra-backend/src/modules/automations/domain/models/event_trigger.py
+  - palitra-backend/src/modules/automations/application/services/automation_runner_service.py
 ---
 
 Notable changes to Palitra by month, newest first. The month matches the start of the version
@@ -83,6 +87,11 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **Event automations and a check before running.** An automation can now start when an anomaly is
+  detected, a connector sync completes, a connector's health changes or a media plan is updated,
+  with a filter and a pause between runs. Scheduled and event runs can have a check: the run starts
+  only if a tool's answer meets your condition. If the check can't be done, the author gets a
+  notification. [Learn more](/automations/#on-an-event)
 - **Automations.** Scheduled tasks are now automations, in their own "Automations" section of the
   sidebar, with a list of active, paused and finished automations, the next and last run, and
   a run history. The "Scheduled" group is gone from the chat list. Links to old scheduled chat
