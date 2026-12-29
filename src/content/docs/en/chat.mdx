@@ -27,6 +27,11 @@ sources:
   - palitra-frontend/components/chat/chat-archive.en.messages.json
   - palitra-backend/src/modules/chat/domain/archive_limits.py
   - palitra-backend/src/modules/chat/domain/services/archive_unpack.py
+  - palitra-backend/src/modules/chat/domain/services/glb.py
+  - palitra-backend/src/modules/chat/application/services/model_content_service.py
+  - palitra-frontend/components/chat/model/ModelCard.tsx
+  - palitra-frontend/components/chat/model/ModelViewer.tsx
+  - palitra-frontend/components/chat/model/chat-model.en.messages.json
   - palitra-frontend/components/chat/composer/use-client-commands.ts
   - palitra-frontend/components/chat/composer-editor/keymap.ts
   - palitra-frontend/components/chat/composer-editor/input-rules.ts
@@ -232,10 +237,36 @@ You can attach:
 | --------- | ----------------------------------- | ---------------------------- |
 | Images    | PNG, JPEG, WebP, GIF                | up to 10 MB                  |
 | Documents | PDF, TXT, CSV, Markdown, DOCX, XLSX | up to 25 MB                  |
+| 3D models | GLB (glTF 2.0)                      | up to 25 MB                  |
 | Archives  | ZIP                                 | up to 25 MB, up to 100 files |
 
 If a file fails to upload, its chip shows the reason: "File too large", "Unsupported type" or
 "Upload failed".
+
+### 3D models
+
+Attach a 3D model as one GLB file. Palitra reads its facts: dimensions, the number of triangles,
+materials and textures, animations. The agent knows these facts but doesn't see the model itself.
+
+Click "View in 3D" on the model's card to open it right in the chat. This works before you send the
+message, in a sent message and in the file list of a ZIP archive.
+
+- Drag to turn the model, scroll or pinch to zoom.
+- "Reset view" returns the model to its first position, "Full screen" opens it on the whole screen.
+- "Download" saves the file. It is on the card, so you don't have to open the model.
+- One model is open at a time: opening another one closes the first.
+
+If you see "This browser can't show 3D", WebGL is turned off or not supported in your browser.
+Download the file and open it in another app.
+
+If a model can't be attached, its chip shows the reason:
+
+- "This isn't a GLB file (glTF 2.0)": the file has another format inside.
+- "The model is damaged": the file is cut short or can't be read. Export it again.
+- "The model refers to other files — export it as one GLB": the textures or geometry are in
+  separate files.
+- "The model uses an unsupported extension: …": export the model without this extension. For
+  `KHR_texture_basisu`, save the textures as PNG, JPEG or WebP instead of KTX2.
 
 ### ZIP archives
 

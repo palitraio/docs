@@ -27,6 +27,11 @@ sources:
   - palitra-frontend/components/chat/chat-archive.ru.messages.json
   - palitra-backend/src/modules/chat/domain/archive_limits.py
   - palitra-backend/src/modules/chat/domain/services/archive_unpack.py
+  - palitra-backend/src/modules/chat/domain/services/glb.py
+  - palitra-backend/src/modules/chat/application/services/model_content_service.py
+  - palitra-frontend/components/chat/model/ModelCard.tsx
+  - palitra-frontend/components/chat/model/ModelViewer.tsx
+  - palitra-frontend/components/chat/model/chat-model.en.messages.json
   - palitra-frontend/components/chat/composer/use-client-commands.ts
   - palitra-frontend/components/chat/composer-editor/keymap.ts
   - palitra-frontend/components/chat/composer-editor/input-rules.ts
@@ -231,10 +236,36 @@ import Screenshot from "@/components/Screenshot.astro";
 | ----------- | ----------------------------------- | ----------------------- |
 | Изображения | PNG, JPEG, WebP, GIF                | до 10 МБ                |
 | Документы   | PDF, TXT, CSV, Markdown, DOCX, XLSX | до 25 МБ                |
+| 3D-модели   | GLB (glTF 2.0)                      | до 25 МБ                |
 | Архивы      | ZIP                                 | до 25 МБ, до 100 файлов |
 
 Если файл не загрузился, на его плашке будет причина: «Файл слишком большой», «Неподдерживаемый
 тип» или «Ошибка загрузки».
+
+### 3D-модели
+
+Приложите 3D-модель одним файлом GLB. Палитра прочитает сведения о ней: размеры, число
+треугольников, материалов и текстур, анимации. Агент знает эти сведения, но саму модель не видит.
+
+Нажмите «Посмотреть в 3D» на карточке модели, и она откроется прямо в чате. Это работает до
+отправки сообщения, в отправленном сообщении и в списке файлов ZIP-архива.
+
+- Чтобы повернуть модель, потяните её. Чтобы приблизить, прокрутите колесо или сведите пальцы.
+- «Сбросить вид» возвращает модель в исходное положение, «На весь экран» открывает её на весь экран.
+- «Скачать» сохраняет файл. Кнопка есть на карточке, открывать модель для этого не нужно.
+- Одновременно открыта одна модель: если открыть другую, первая закроется.
+
+Если появилось «Этот браузер не показывает 3D», в браузере выключен или не поддерживается WebGL.
+Скачайте файл и откройте его в другой программе.
+
+Если модель не прикрепилась, на её плашке будет причина:
+
+- «Это не файл GLB (glTF 2.0)» — внутри файла другой формат.
+- «Модель повреждена» — файл обрезан или не читается. Экспортируйте его заново.
+- «Модель ссылается на другие файлы — сохраните её одним GLB» — текстуры или геометрия лежат в
+  отдельных файлах.
+- «Модель использует неподдерживаемое расширение: …» — экспортируйте модель без этого
+  расширения. Для `KHR_texture_basisu` сохраните текстуры в PNG, JPEG или WebP вместо KTX2.
 
 ### Архивы ZIP
 
