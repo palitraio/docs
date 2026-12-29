@@ -122,6 +122,8 @@ so some of the latest ones may not be available yet.
 - **One-off tasks.** A scheduled task can run once at a set time, with actions you allow in
   advance to run without confirmation. If the task is missed, fails or waits for an action to
   be approved, you get a notification. [Learn more](/chat/#one-off-task)
+- **3D models in chat.** Attach a GLB model, on its own or in a ZIP archive, and turn it around right
+  in the chat. [Learn more](/chat/#3d-models)
 - **ZIP archives in chat.** Attach an archive of banners or documents: Palitra unpacks it and the
   agent gets every file. [Learn more](/chat/#zip-archives)
 - **Direct lists are no longer overwritten.** The agent changes negative keywords, excluded sites
