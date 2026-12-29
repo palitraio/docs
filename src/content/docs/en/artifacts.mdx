@@ -46,6 +46,8 @@ sources:
   - palitra-backend/src/modules/artifacts/application/services/artifact_service.py
   - palitra-backend/src/modules/artifacts/application/services/data_service.py
   - palitra-backend/src/modules/artifacts/application/services/artifact_chat_service.py
+  - palitra-backend/src/modules/artifacts/domain/services/limits.py
+  - palitra-frontend/packages/artifact-model-viewer/element.ts
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -86,6 +88,20 @@ campaign launch plan, for example. You don't need to upload them anywhere else.
 
 If the project has no artifacts yet, the section says "No artifacts yet". Click "Ask the agent":
 Palitra opens a new chat with a ready-made request for a simple dashboard from the project data.
+
+### A page with a 3D model
+
+Attach a [3D model](/chat/#3d-models) in GLB format to your message, or several in a ZIP archive,
+and ask the agent to build a page with it: a product landing page, for example. Visitors can turn
+and zoom the model right on the page. You can ask for it to turn by itself.
+
+- Attach a picture of the product too, and ask for it to be shown while the model loads. A visitor
+  whose browser can't show 3D (no WebGL) sees the same picture, and so does everyone if the model
+  fails to open. Without a picture, the model's description takes its place.
+- The agent does not see how the model looks on the page. Open the artifact and check the size and
+  the angle.
+- A page with models can take up to 50 MB. Its other files, like any page without models, can take
+  up to 10 MB. The agent can't shrink a model: save it with lighter textures and attach it again.
 
 ## Find an artifact in the list
 
