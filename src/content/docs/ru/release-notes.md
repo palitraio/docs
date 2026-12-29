@@ -3,6 +3,12 @@ title: Что нового
 description: Заметные изменения Палитры по месяцам, от новых к старым.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_negative_keywords.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_placements.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/analyze_ad_assets.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/optimize_targeting.py
+  - palitra-backend/src/connectors/vk/vk_ads/skills/clean-negative-keywords.md
+  - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
   - deploy/environments/ru/values.yaml
   - palitra-frontend/components/profile/about-system-section.ru.messages.json
   - palitra-frontend/components/profile/about-system-section.tsx
@@ -27,6 +33,8 @@ sources:
   - palitra-frontend/components/chat/sources/SourceLink.tsx
   - palitra-frontend/components/action-logs/action-log-card.ru.messages.json
   - palitra-backend/src/connectors/adjust/adjust/manifest.yaml
+  - palitra-backend/src/connectors/google/google_ads/manifest.yaml
+  - palitra-backend/src/connectors/google/google_analytics/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_appmetrica/manifest.yaml
   - palitra-frontend/components/billing/promo-code-form.ru.messages.json
   - palitra-frontend/components/chat/chat-actions-menu.ru.messages.json
@@ -59,6 +67,8 @@ sources:
   - palitra-frontend/components/automations/automation-dialog.ru.messages.json
   - palitra-frontend/components/automations/allowed-actions-field.ru.messages.json
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.ru.messages.json
+  - palitra-backend/src/gateway/infrastructure/mcp/skills.py
+  - palitra-backend/src/composition/messenger/refusal_text.py
 ---
 
 Здесь собраны заметные изменения Палитры по месяцам, от новых к старым. Месяц совпадает с
@@ -83,12 +93,49 @@ sources:
   (`automations.*`), а аргумент `task_id` — `automation_id`; выданные ранее доступы сохраняются, а
   клиенту, который вошёл за несколько минут до обновления, может понадобиться обновить вход.
   [Подробнее](/automations/)
+- **Меньше лишних вопросов в режиме «Авто».** Ответ «да» разрешает то, что агент прямо предложил
+  перед ним. Действия в Директе, которые нарушают ограничения коннектора, отклоняются до карточки
+  подтверждения.
+- **Google Реклама.** Новый коннектор загружает статистику аккаунта, а агент смотрит и с вашего
+  подтверждения меняет кампании, объявления, ключевые слова и ставки, подбирает ключевые слова.
+  [Подробнее](/connectors/google-ads/)
+- **Google Analytics 4.** Новый коннектор загружает дневные итоги ресурса, а агент строит по нему
+  отчёты. [Подробнее](/connectors/google-analytics/)
+- **Дневной лимит общего счёта Директа.** Агент задаёт его с вашего подтверждения.
+  Снять лимит он может, только если в ограничениях коннектора не заданы максимальный дневной бюджет
+  и лимит изменения бюджета; по умолчанию заданы оба.
+  Когда ограничение останавливает действие, агент даёт ссылку на настройки ограничений
+  коннектора. [Подробнее](/connectors/yandex-direct/#ограничения)
+- **Лучшие заголовки и сочетания в Директе.** API Директа не отдаёт статистику по заголовкам,
+  текстам, изображениям и видео. Навык `analyze-ad-assets` подскажет, как выгрузить её из Мастера
+  отчётов, и сравнит варианты по файлу, который вы приложите к чату. [Подробнее](/skills/)
+- **Чат объясняет, почему ИИ недоступен.** Палитра называет причину — например, закончился пробный
+  период или достигнут лимит расходов — и что с этим делать: в чате, в том числе до отправки, и в
+  ответах в Telegram и Slack. Владельца и администраторов она предупреждает при 80 % и 100 %
+  бюджета ИИ пробного периода. [Подробнее](/chat/#когда-ии-недоступен)
+- **Новые навыки для рекламы.** `clean-negative-keywords` наводит порядок в уже заданных
+  минус-фразах, `clean-placements` исключает площадки Директа, которые тратят без конверсий,
+  `optimize-targeting` разбирает аудитории, гео, пол и возраст и устройства. Навыки появляются
+  в проекте вместе с Яндекс Директом или VK Рекламой. [Подробнее](/skills/)
+- **Навыки во внешних AI-клиентах.** Клиент, подключённый к Палитре по MCP и поддерживающий
+  расширение Skills, может показывать навыки проекта рядом со своими и загружать их, когда этого
+  требует задача. [Подробнее](/skills/#навыки-во-внешних-ai-клиентах)
+- **Воркфлоу сами ждут подтверждения.** Запуск приостанавливается перед действием коннектора,
+  которое требует участия человека, и присылает уведомление. Шаг «Согласование» убран, в том числе
+  из сохранённых воркфлоу: проверьте те, где была ветка отклонения, а запуски, ждавшие на этом
+  шаге, запустите заново. Агент собирает, включает и запускает воркфлоу, а также меняет события
+  (кроме удаления) без карточки подтверждения.
+  [Подробнее](/workflows/#согласование-и-уведомления)
 - **Пакет объявлений за одно подтверждение.** Агент создаёт или меняет много объявлений Яндекс
   Директа одним действием: одна карточка на весь пакет, а в результате видно, сколько объявлений
   записано и какие отклонены. [Подробнее](/connectors/yandex-direct/#много-объявлений-за-одно-подтверждение)
 - **Разовые задачи.** Задачу по расписанию можно запустить один раз в заданное время и заранее
   разрешить ей действия без подтверждения. Если задача пропущена, не выполнена или ждёт
   подтверждения действия, придёт уведомление. [Подробнее](/automations/#разовые-автоматизации)
+- **3D-модели на страницах.** Приложите GLB-модель и попросите агента сделать с ней лендинг:
+  посетители смогут поворачивать товар прямо на странице. [Подробнее](/artifacts/#страница-с-3d-моделью)
+- **3D-модели в чате.** Приложите модель в формате GLB, отдельно или в ZIP-архиве, и поверните её
+  прямо в чате. [Подробнее](/chat/#3d-модели)
 - **ZIP-архивы в чате.** Приложите архив с баннерами или документами: Палитра распакует его, и
   агент получит каждый файл. [Подробнее](/chat/#архивы-zip)
 - **Списки в Директе не перезаписываются.** Минус-фразы, площадки и другие списки агент меняет

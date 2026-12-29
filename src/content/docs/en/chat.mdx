@@ -12,6 +12,13 @@ sources:
   - palitra-frontend/components/layout/app-sidebar.en.messages.json
   - palitra-frontend/components/chat/Composer.tsx
   - palitra-frontend/components/chat/composer/use-client-commands.ts
+  - palitra-frontend/components/chat/tips/ChatTipPopup.tsx
+  - palitra-frontend/components/chat/tips/ChatTipsButton.tsx
+  - palitra-frontend/components/chat/tips/StartTips.tsx
+  - palitra-frontend/components/chat/tips/use-chat-tips.ts
+  - palitra-frontend/components/chat/tips/chat-tips.en.messages.json
+  - palitra-frontend/lib/chat/tips/select-tip.ts
+  - palitra-frontend/lib/chat/tips/tip-storage.ts
   - palitra-frontend/components/chat/composer/ComposerToolbar.tsx
   - palitra-frontend/components/chat/composer/ApprovalModeSelector.tsx
   - palitra-frontend/components/chat/composer/attachments.ts
@@ -20,6 +27,11 @@ sources:
   - palitra-frontend/components/chat/chat-archive.en.messages.json
   - palitra-backend/src/modules/chat/domain/archive_limits.py
   - palitra-backend/src/modules/chat/domain/services/archive_unpack.py
+  - palitra-backend/src/modules/chat/domain/services/glb.py
+  - palitra-backend/src/modules/chat/application/services/model_content_service.py
+  - palitra-frontend/components/chat/model/ModelCard.tsx
+  - palitra-frontend/components/chat/model/ModelViewer.tsx
+  - palitra-frontend/components/chat/model/chat-model.en.messages.json
   - palitra-frontend/components/chat/composer/use-client-commands.ts
   - palitra-frontend/components/chat/composer-editor/keymap.ts
   - palitra-frontend/components/chat/composer-editor/input-rules.ts
@@ -29,7 +41,6 @@ sources:
   - palitra-frontend/components/chat/composer-editor/chips.ts
   - palitra-backend/src/modules/chat/domain/services/mention_context.py
   - palitra-backend/src/modules/chat/application/services/composer_service.py
-  - palitra-backend/src/composition/chat/workflow_change_preview.py
   - palitra-frontend/lib/chat/client-commands.ts
   - palitra-frontend/components/chat/ModelSelector.tsx
   - palitra-backend/src/modules/chat/infrastructure/runtime_tools/generate_image.py
@@ -37,8 +48,13 @@ sources:
   - palitra-frontend/components/chat/chat-composer.en.messages.json
   - palitra-frontend/components/chat/command-reference.en.messages.json
   - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/ApproveButton.tsx
+  - palitra-frontend/components/chat/CallArguments.tsx
+  - palitra-frontend/components/chat/call-arguments.en.messages.json
   - palitra-frontend/components/chat/ApprovalReason.tsx
   - palitra-frontend/components/chat/approval-reason.en.messages.json
+  - palitra-frontend/components/chat/ApprovalAiNotice.tsx
+  - palitra-frontend/components/chat/approval-ai-notice.en.messages.json
   - palitra-frontend/components/chat/ApprovalBatchSummary.tsx
   - palitra-frontend/components/chat/approval-batch-summary.en.messages.json
   - palitra-frontend/components/chat/BatchAdsResult.tsx
@@ -63,6 +79,8 @@ sources:
   - palitra-frontend/components/chat/use-can-approve-tools.ts
   - palitra-frontend/components/chat/use-can-manage-chat.ts
   - palitra-frontend/components/chat/AssistantMessage.tsx
+  - palitra-frontend/components/chat/FallbackModelNote.tsx
+  - palitra-backend/src/modules/chat/application/services/dropped_stream.py
   - palitra-frontend/components/chat/MessageFeedback.tsx
   - palitra-frontend/components/chat/message-feedback.en.messages.json
   - palitra-frontend/components/chat/ArtifactCard.tsx
@@ -95,8 +113,16 @@ sources:
   - palitra-backend/src/modules/chat/domain/models/approval.py
   - palitra-backend/src/modules/chat/domain/services/scope.py
   - palitra-backend/src/modules/chat/domain/services/title.py
+  - palitra-backend/src/core/redaction.py
+  - palitra-backend/src/modules/chat/application/services/message_service.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/modules/chat/infrastructure/repositories/conversation_repository.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+  - palitra-frontend/components/billing/ai-refusal-banner.tsx
+  - palitra-frontend/components/billing/ai-refusal-notice.tsx
+  - palitra-frontend/components/billing/ai-refusal-notice.en.messages.json
+  - palitra-frontend/lib/billing/ai-refusal.ts
+  - palitra-backend/src/composition/messenger/refusal_text.py
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -128,8 +154,8 @@ What each role can do:
 - "Search" (`⌘K` or `Ctrl+K`) searches chats, workflows and pages.
 
 The dot before a chat's title shows its state: filled means the chat has something new for you,
-pulsing means the agent is working right now, hollow means nothing new. A ghost icon marks an
-incognito chat.
+pulsing means the agent is working right now, amber means the agent has stopped and waits for an
+action to be approved, hollow means nothing new. A ghost icon marks an incognito chat.
 
 ## Start a new chat
 
@@ -154,6 +180,8 @@ change it.
 
 If you see "Could not start the conversation. Please try again.", send the message again.
 
+The light bulb in the top right corner opens "Where to start", the basic tips.
+
 ### Incognito chat
 
 To start a chat only you will see, click the ghost icon in the top right corner ("Incognito
@@ -171,7 +199,18 @@ visible". Only the chat's author can do this, and it can't be undone.
 - While the agent answers, the send button turns into "Stop (Esc)". The Esc key also stops the
   answer.
 - A message sent while the agent is still working is "Queued" and goes out after the current
-  answer. Cancel it with "Cancel queued message".
+  answer. Cancel it with "Cancel queued message". Several messages you send in a row this way get
+  one answer that covers them all. A skill command, or a message sent with a different model, is
+  answered separately. It works the same in Telegram and Slack: the one answer comes under your
+  last message.
+
+### Passwords and tokens
+
+Don't send passwords, access tokens or API keys in the chat: messages are kept in the history and
+go to the model's provider. Palitra recognizes tokens and keys of well-known services by their
+format and replaces them with `[hidden secret]` before saving. It doesn't recognize a password or a
+token of an unfamiliar format. If you have already sent a secret, revoke it in the service that
+issued it and create a new one.
 
 ### Attach files
 
@@ -182,10 +221,36 @@ You can attach:
 | --------- | ----------------------------------- | ---------------------------- |
 | Images    | PNG, JPEG, WebP, GIF                | up to 10 MB                  |
 | Documents | PDF, TXT, CSV, Markdown, DOCX, XLSX | up to 25 MB                  |
+| 3D models | GLB (glTF 2.0)                      | up to 25 MB                  |
 | Archives  | ZIP                                 | up to 25 MB, up to 100 files |
 
 If a file fails to upload, its chip shows the reason: "File too large", "Unsupported type" or
 "Upload failed".
+
+### 3D models
+
+Attach a 3D model as one GLB file. Palitra reads its facts: dimensions, the number of triangles,
+materials and textures, animations. The agent knows these facts but doesn't see the model itself.
+
+Click "View in 3D" on the model's card to open it right in the chat. This works before you send the
+message, in a sent message and in the file list of a ZIP archive.
+
+- Drag to turn the model, scroll or pinch to zoom.
+- "Reset view" returns the model to its first position, "Full screen" opens it on the whole screen.
+- "Download" saves the file. It is on the card, so you don't have to open the model.
+- One model is open at a time: opening another one closes the first.
+
+If you see "This browser can't show 3D", WebGL is turned off or not supported in your browser.
+Download the file and open it in another app.
+
+If a model can't be attached, its chip shows the reason:
+
+- "This isn't a GLB file (glTF 2.0)": the file has another format inside.
+- "The model is damaged": the file is cut short or can't be read. Export it again.
+- "The model refers to other files — export it as one GLB": the textures or geometry are in
+  separate files.
+- "The model uses an unsupported extension: …": export the model without this extension. For
+  `KHR_texture_basisu`, save the textures as PNG, JPEG or WebP instead of KTX2.
 
 ### ZIP archives
 
@@ -242,12 +307,19 @@ If you can approve actions, the composer shows "Approval mode" at the bottom lef
 - "Auto" — "The agent carries out changes that match your requests on its own. Deletions,
   including removing entries from lists, are always asked about."
 
+In "Auto", a short "yes" or "go ahead" allows what the agent plainly proposed in the message
+before it: the same objects, the same action and the same scale. If the agent offered several
+options and you didn't pick one, it asks.
+
+Publishing or unpublishing an artifact and connecting a source always need your approval, in
+"Auto" too.
+
 A new chat starts in "Auto", or in "Ask" if you began from an example in "Manage". You can switch the mode at any time; it applies to the whole chat.
 In an incognito chat only its author can switch it.
 
 "Auto" applies in a turn started by a member's message, including when the agent continues the
-turn on its own after the time limit. "Auto" doesn't apply in automation runs, turns from a messenger,
-monitors or background tasks.
+turn on its own after the time or step limit. "Auto" doesn't apply in automation runs, turns
+from a messenger, monitors or background tasks.
 
 For one message of yours, "Auto" and "Allow in this chat" approve at most 50 actions (the
 default). The limit counts the whole message, automatic continuations of the turn included. After
@@ -322,6 +394,21 @@ approval card, it reads "Waiting for approval".
 - For larger tasks the agent keeps a task list: "N tasks · … done, … in progress, … pending".
 - When the agent starts a separate helper, the chat shows a "Subagent: …" block.
 
+Data in Palitra arrives with a delay: Yandex Metrika, for example, is loaded only up to yesterday.
+For today's figures the agent therefore runs a report in the source itself, or names the date the
+data ends on.
+
+### If the model isn't responding
+
+If the selected model still isn't responding after retries, a fallback model finishes the answer
+from the same point. Steps already done don't run again. A note under such an answer names both
+models, for example: "GPT-6.2 Sol isn't responding. The fallback model DeepSeek V4.1 Flash prepared
+this answer." When the names aren't known, it says "The selected model isn't responding. A fallback
+model prepared this answer." Your next message goes to the selected model again.
+
+If the fallback model doesn't answer either, you'll see "No answer: the turn failed. Try sending the
+request again."
+
 ### If an answer is incomplete
 
 A warning may appear under an answer:
@@ -332,40 +419,75 @@ A warning may appear under an answer:
 - "Stopped by you — this is a partial result." — you stopped the answer.
 - "No answer: the turn failed. Try sending the request again."
 - "No answer: your plan does not allow AI right now — the trial ended or the AI spending limit is
-  reached. Check Billing." — see [Billing](/organization/billing/).
+  reached. Check Billing." — Palitra can't name the exact cause, for example under an older
+  answer. See [Billing](/organization/billing/).
 
-When a turn hits the time limit, the agent may continue on its own: "Continuing automatically:
-the previous turn hit the time limit". The approval mode and the chat's permissions work in the
-continuation the same way as in the turn you started.
+When the plan is the reason and the cause is known, the warning names it instead: see
+[When AI is unavailable](#when-ai-is-unavailable).
+
+When a turn hits the time or step limit, the agent may continue on its own: "Continuing
+automatically (1 of 2): the previous turn hit the time limit" or "Continuing automatically
+(1 of 2): the previous turn hit the step limit". After the step limit, the agent continues only
+once. The approval mode and the chat's permissions work in the continuation the same way as in the
+turn you started.
+
+## When AI is unavailable
+
+If the organization's plan doesn't allow the agent to answer, a red banner at the top of every page
+says why. Until the cause is resolved, the composer in chats is locked; text you already typed stays
+in it. You can't edit a sent message or regenerate an answer during that time either. Everything
+unlocks by itself, usually within half a minute. After that, the cause stays only under the messages
+that got no answer.
+
+| What you see                                                  | What the owner can do                  |
+| ------------------------------------------------------------- | -------------------------------------- |
+| "The trial has ended."                                        | "Choose a plan"                        |
+| "The subscription has ended."                                 | "Choose a plan"                        |
+| "No plan is active."                                          | "Choose a plan"                        |
+| "The trial budget is used up."                                | "Choose a plan"                        |
+| "AI credits have run out."                                    | "Top up"                               |
+| "The AI spending limit has been reached."                     | "Change the limit"                     |
+| "The AI spending limit set by your license has been reached." | Contact the dedicated account manager. |
+
+The buttons open the matching window on the [Billing](/organization/billing/) tab. Admins and
+members see "Contact the organization owner." instead. Two cases differ:
+
+- The spending limit: admins get "Change the limit" too, and members see "Contact the
+  organization owner or an admin."
+- The license limit, and every other cause on a contract Enterprise plan except the spending
+  limit: everyone sees "Contact your dedicated account manager to resolve this."
+
+If you write to the agent from Telegram or Slack, the reply ends with the same cause and next
+step, in the language of your profile. Where the app has a button, the reply has a link.
 
 ## Approve an agent action
 
 When the agent needs to change something in an ad account and the approval mode doesn't let it
 do so on its own, an action card appears in the chat. It shows the action's name and its
-parameters; sometimes the agent adds an explanation.
+parameters as a list of names and values; sometimes the agent adds an explanation.
 
 <Screenshot
   id="chat-approval-card"
-  alt="An agent action card with the Approve, Edit, Reject and Respond buttons"
+  alt="An agent action card with the Approve and Reject buttons"
 />
 
 What you can do:
 
-1. Optionally write a note in "Add a note (optional)…": the agent receives it with your decision.
+1. Optionally write a comment in "Add a comment (optional)…": the agent receives it with your
+   decision.
 2. Choose a decision:
-   - "Approve" — run the action as is.
-   - "Edit" — change the parameters (as JSON) and click "Approve edited". Broken JSON shows
-     "Invalid JSON".
-   - "Reject" — don't run the action.
-   - "Respond" — don't run the action; reply to the agent with the text of the note instead.
-     The note is required for this.
+   - "Approve" — run the action as is. The comment doesn't change it: the agent takes it into
+     account in its next steps.
+   - "Reject" — don't run the action. To have the agent redo it, say in the comment what to
+     change, for example "set the budget to 1000".
+3. To be asked less often, click the arrow next to "Approve":
    - "Allow in this chat" — run it and stop asking about this action in the current chat.
    - "Always allow" — run it and stop asking in the whole project. Palitra asks you to confirm:
      "Applies to the whole project, including background tasks. You can revoke it in the
      connector settings."
 
-The last two buttons are not offered for every action. Right after you click, the buttons give
-way to "Approving…", "Rejecting…" or "Passing to the agent…" until the agent goes on. After a
+The arrow is not offered for every action. Right after you click, the buttons give way to
+"Approving…" or "Rejecting…" until the agent goes on. After a
 decision the card is marked "Approved" or "Rejected"; a rejected step stays in the agent's answer. A decision made without asking is labelled "allowed in chat",
 "auto mode" or "allowed when the task was set up".
 
@@ -375,6 +497,12 @@ When an action comes as a card although "Auto" is on, the card says why: for exa
 of automatic approvals for one message is used up, or auto mode isn't sure the action matches
 your request. The reason is shown in Russian. A long reason is collapsed: click "Show all".
 
+When an action in Yandex Direct or Google Ads breaks a connector guardrail, there is usually no
+card: the agent learns of the refusal at once and names the guardrail.
+
+You can ask the agent how to make it stop asking: it says which approvals can be turned off and
+which can't.
+
 ### Removing entries from lists
 
 The agent changes negative keywords, excluded sites, callouts and other Yandex Direct list
@@ -383,16 +511,30 @@ settings with operations: add, remove or replace the whole list. See
 
 An action that takes entries out of a list always waits for a person's decision, even in "Auto",
 with "Allow in this chat" or with "Always allow". The card says what is removed and how many
-entries there were and will be. For such actions a note sits next to the "Allow…" buttons and in
+entries there were and will be. For such actions a note sits in the menu with the "Allow…" options and in
 the "Always allow" confirmation: "Removing entries from lists (negative keywords, excluded
 sites, callouts and the like) will still be asked about each time."
+
+### Changing the bidding strategy again
+
+After a change, a Yandex Direct campaign's strategy learns anew and can't be judged for 7–14 days. So
+changing it again within 7 days always waits for a person's decision, even in "Auto", with "Allow in
+this chat" or with "Always allow". The card says which strategy the campaign moves from and to, and
+when the strategy was last changed. If that date can't be found out, the agent asks too. The first
+change follows the usual permissions.
+
+A change made in the Direct account is taken into account from the next day.
+
+For campaign edits, the note in the "Allow…" menu and in the "Always allow" confirmation covers the
+strategy too: "Changing the bidding strategy again within 7 days and removing entries from lists
+(negative keywords, excluded sites, callouts and the like) will still be asked about each time."
 
 ### A batch of ads
 
 When the agent creates or changes many Yandex Direct ads at once, it's one action and one card:
 "Create ads" or "Update ads". Instead of the parameters the card shows a summary:
 how many ads in how many ad groups, creatives and images, formats or the fields that change,
-and the first five items ("Show all (+N)"). The full parameters are under "Show all arguments".
+and the first five items ("Show all (+N)"). The full parameters are under "Parameters".
 
 After the run the result shows a line such as "Created 98 of 100 · rejected 1 · unknown 1". Ads
 under "Outcome unknown" may or may not have been written: check them in the account before you
@@ -400,8 +542,31 @@ retry.
 
 A project manager and the organization's owner and admins can approve actions; browser actions
 are the exception described below. If nobody answers a card, the action is rejected
-automatically: by default after 5 minutes in a regular chat and after 24 hours in an
-[automation](/automations/) run's chat.
+automatically: by default after 15 minutes in a regular chat and after 24 hours in an
+[automation](/automations/) run's chat. The card shows the time left ("Time left to decide").
+When it runs out, the buttons disappear and the card says "The time to approve this has run out.
+Ask the agent to try again."
+
+**Answering with a message.** You can write in the chat instead of pressing a button. Agreement
+("yes", "go ahead") approves the action, and a refusal ("no", "don't") rejects it. If the message
+says anything else, such as a question, a condition or another value ("yes, but make the budget
+3000"), the action is not run, and the agent reads the message and answers. If it isn't clear
+whether you agree, the action is not run either, and the agent asks you. The agent also asks if you
+sent the message before the card appeared or right after. Several messages in a row count as one
+answer: "yes" followed by "wait, not that one" doesn't approve the action, unless the action has
+already started. A message with a
+file or a mention doesn't approve the action: the agent answers it next. Deletions can be approved this way too. Only a message from
+someone who may approve the card decides it: other messages wait until the agent finishes. A
+message that answered a card can't be edited or regenerated: do that from the message it was
+about.
+
+**In Telegram and Slack.** If you write to the agent from there, the card comes to the same chat,
+with the action's name, its parameters and buttons to approve or reject it. Press a button or answer
+with a message: the rules are the same as in Palitra. You can also decide in Palitra itself: the card
+in the messenger then shows the result and its buttons disappear.
+
+If the AI budget is spent, or AI is unavailable for another reason, the card says so: the agent
+can't continue, and the action won't run even if you approve it.
 
 **Browser actions.** In the
 [desktop app](/getting-started/desktop-app/#approving-browser-actions) Palitra checks every
@@ -410,7 +575,7 @@ actions at once; important ones, such as spending, deleting, launching, or chang
 budgets, wait for approval in every mode, "Auto" included. Such a card is titled, for example,
 "Browser: click" and shows what the app saw on the page, not the agent's words: the site, the
 element and its name, the form, the text to be typed and the field values. Below that, it says
-why Palitra is asking. The card has only "Approve" and "Reject": no "Edit", "Respond", "Allow in
+why Palitra is asking. The card has only "Approve" and "Reject": no "Allow in
 this chat" or "Always allow". Only the person whose computer the browser is open on can approve
 it. Everyone else sees the card without buttons and the note "Only the owner of the computer
 where the browser is open can approve this". If the page has changed by the time of the action,
@@ -419,6 +584,9 @@ nothing is done.
 Possible errors:
 
 - "Couldn't submit your decision. Please try again."
+- "The time to approve this has run out. Ask the agent to try again."
+- "This action is already decided or no longer waits for an answer. If you still need it, ask the
+  agent to try again." — for example, another approver answered first.
 - "Action approved, but the permission couldn't be remembered for this chat." (or
   "…permanently.") — the action ran, but the agent will ask again next time.
 
@@ -478,6 +646,24 @@ compacted automatically to free up context".
 Compacting too early shows "Nothing to compact yet — the conversation is still small."; while
 the agent is still answering, "The agent is still generating. Wait for it to finish, then compact
 again.".
+
+### Tips
+
+When a tip fits the chat, a light bulb appears at the top. It opens "Tips for working with
+Palitra", and sometimes a tip appears under it by itself. There are two tips:
+
+- "New task, new chat" — when the chat has more than 60 messages, the agent's answers included, or
+  the "Context" meter has reached 65%. "Continue in a new chat" opens a new chat with a request to
+  read this one already in the composer: add your task and send it. In an incognito chat this tip
+  doesn't appear.
+- "Tired of confirming every action?" — when the chat is in "Ask" and 5 or more actions were
+  approved or rejected in it within 24 hours. Only people who can approve actions see it. "Turn on
+  Auto" switches the [approval mode](#approval-mode); a card that is already open still needs your
+  decision.
+
+At most one new tip appears a day. The cross or Esc closes a tip in this chat, and "Don't show"
+removes it from every chat, including the list under the bulb. Your choice is remembered in this
+browser: in another browser or in the desktop app the tip can appear again.
 
 ### Background work
 

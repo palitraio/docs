@@ -15,6 +15,7 @@ sources:
   - palitra-backend/src/connectors/yandex_wordstat/yandex_wordstat/tools/get_query_dynamics.py
   - palitra-backend/src/connectors/yandex_wordstat/yandex_wordstat/tools/get_regions_distribution.py
   - palitra-backend/src/connectors/_base/errors.py
+  - palitra-backend/src/capabilities/declarations/connectors.py
   - palitra-backend/src/modules/connector_registry/application/services/platform_credential.py
   - palitra-backend/src/modules/connector_registry/application/services/connector_service.py
   - palitra-backend/src/modules/connector_registry/application/services/tool_registry.py
@@ -63,7 +64,9 @@ The connector can run on Palitra's key or on your own Yandex Cloud key.
 
 - **Palitra's key.** Nothing to set up in Yandex. The agent's requests spend Wordstat units from
   your organization's plan — see below. Palitra's key is available only in the cloud version of
-  Palitra; on a BYOC installation, connect your own key.
+  Palitra; on a BYOC installation, connect your own key. The agent can connect Wordstat on
+  Palitra's key too: ask it in the chat and approve the card. It starts using Wordstat from your
+  next message.
 - **Your own Yandex Cloud key.** Requests go through your key and spend none of your
   organization's plan units.
 

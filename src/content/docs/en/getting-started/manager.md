@@ -99,10 +99,10 @@ When the agent wants to change something in an ad account, it may ask you first.
 the action appears in the chat. You can:
 
 - "Approve" — carry out the action;
-- "Edit" — adjust the action's parameters, then "Approve edited";
-- "Reject" — do not carry it out.
+- "Reject" — do not carry it out. Say in the comment what to change, and the agent redoes the
+  action.
 
-Some actions have two more buttons:
+Some actions have an arrow next to "Approve" with two more options:
 
 - "Allow in this chat" — stop asking about this action in the current chat;
 - "Always allow" — stop asking in the whole project, including background tasks. You can revoke

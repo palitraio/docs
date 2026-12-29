@@ -28,9 +28,7 @@ The Google Analytics 4 (GA4) connector loads daily totals and, through the BigQu
 events of your site or app into Palitra and gives the agent tools to read GA4 reports. One connector works with one GA4
 property.
 
-The connector is in preview: its marketplace card is marked "Coming soon", and only
-organizations with early access can connect it. Events from the BigQuery export are described in
-[BigQuery export](#bigquery-export).
+Events from the BigQuery export are described in [BigQuery export](#bigquery-export).
 
 ## Connecting
 
@@ -43,6 +41,8 @@ You need a Google account with at least the Viewer role on the GA4 property.
    consent screen asks for read access to Google Analytics data and to BigQuery data, plus your
    email address to show which account is signed in. Palitra cannot change anything in Google
    Analytics or BigQuery: only read permissions are requested.
+   Google is still verifying Palitra, so it may warn you at sign-in that the app is not verified.
+   To continue, open the advanced options on that screen and go on to Palitra.
 4. **"Select account".** Choose the GA4 property. The list has every property this Google
    account can read.
 5. **"Permissions".** For each agent tool, choose "Always Allow", "Needs Approval" or

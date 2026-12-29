@@ -15,6 +15,7 @@ sources:
   - palitra-backend/src/connectors/yandex_wordstat/yandex_wordstat/tools/get_query_dynamics.py
   - palitra-backend/src/connectors/yandex_wordstat/yandex_wordstat/tools/get_regions_distribution.py
   - palitra-backend/src/connectors/_base/errors.py
+  - palitra-backend/src/capabilities/declarations/connectors.py
   - palitra-backend/src/modules/connector_registry/application/services/platform_credential.py
   - palitra-backend/src/modules/connector_registry/application/services/connector_service.py
   - palitra-backend/src/modules/connector_registry/application/services/tool_registry.py
@@ -63,7 +64,9 @@ sources:
 
 - **Ключ Палитры.** Ничего настраивать в Яндексе не нужно. Запросы агента расходуют единицы
   Вордстата из тарифа организации — подробнее ниже. Ключ Палитры есть только в облачной версии
-  Палитры; в установке BYOC подключайте свой ключ.
+  Палитры; в установке BYOC подключайте свой ключ. Подключить Вордстат на ключе Палитры может и
+  агент: попросите его в чате и одобрите карточку. Пользоваться Вордстатом он начнёт со
+  следующего вашего сообщения.
 - **Свой ключ Yandex Cloud.** Запросы идут через ваш ключ и не расходуют единицы тарифа
   организации.
 
@@ -184,9 +187,9 @@ Yandex Cloud и замените его: в меню коннектора выб
 нажмите «Подключить другой аккаунт», вставьте новый API-ключ и на шаге «Проверка» нажмите
 «Сохранить». На ключе Палитры напишите в поддержку.»
 
-Если на своём ключе у учётных данных статус «Недействителен — нужен Reconnect», новый ключ можно
+Если на своём ключе у учётных данных статус «Недействителен — нужно переподключить», новый ключ можно
 вставить и на вкладке «Учётные данные» раздела «Коннекторы»: в строке учётных данных Вордстата
-нажмите на три точки, выберите «Reconnect», вставьте новый ключ и нажмите «Сохранить ключ».
+нажмите на три точки, выберите «Переподключить», вставьте новый ключ и нажмите «Сохранить ключ».
 Подробнее — в [обзоре коннекторов](/connectors/overview/#переподключить-учётные-данные). У
 коннектора на ключе Палитры учётных данных в этом списке нет.
 

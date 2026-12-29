@@ -12,7 +12,6 @@ sources:
   - palitra-frontend/components/onboarding/steps/step-org.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-payment.tsx
   - palitra-frontend/components/onboarding/steps/step-payment.en.messages.json
-  - palitra-frontend/components/billing/invoice-request-button.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-project.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-connectors.tsx
   - palitra-frontend/components/onboarding/steps/step-connectors.en.messages.json
@@ -74,9 +73,6 @@ released right away. You pay only once you choose a plan yourself.
 If a trial is not available for your e-mail (for example, an organization with the same
 e-mail domain has had one), the step shows "A trial is not available for your e-mail. Choose a
 plan or enter a promo code." Click "Choose a plan" or "Set up later".
-
-The "Invoice for a company" button is for paying by invoice on the Enterprise plan, see
-[Billing](/organization/billing/#invoice-for-a-company).
 
 If you have a promo code, click "I have a promo code" and enter it. With a first-month discount
 code the step shows "Add a card and pay the first month at a N% discount". Add a card, click "Pay the first month", choose a plan and confirm the payment. See

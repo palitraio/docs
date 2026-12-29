@@ -5,6 +5,7 @@ sidebar:
 description: How to connect ad platforms, analytics and other services, configure and delete connectors, and manage credentials.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/connectors/(list)/layout.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/connectors/(list)/page.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/connectors/(list)/marketplace/page.tsx
@@ -69,6 +70,7 @@ sources:
   - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_metrika/manifest.yaml
+  - palitra-backend/src/connectors/google/google_ads/manifest.yaml
   - palitra-backend/src/connectors/google/google_analytics/manifest.yaml
 ---
 
@@ -113,9 +115,10 @@ on every plan: on a plan without them, the card shows a plan badge and "Connect"
 
 How to connect specific services is covered in separate articles:
 
-- advertising — [Yandex Direct](/connectors/yandex-direct/), [VK Ads](/connectors/vk-ads/);
+- advertising — [Yandex Direct](/connectors/yandex-direct/), [VK Ads](/connectors/vk-ads/),
+  [Google Ads](/connectors/google-ads/);
 - analytics — [Yandex Metrika](/connectors/yandex-metrika/),
-  [Google Analytics 4](/connectors/google-analytics/) (preview);
+  [Google Analytics 4](/connectors/google-analytics/);
 - mobile trackers — [AppMetrica](/connectors/yandex-appmetrica/),
   [AppsFlyer](/connectors/appsflyer/), [Adjust](/connectors/adjust/);
 - call tracking — [CallTouch](/connectors/calltouch/), [UIS](/connectors/uis/);
@@ -198,8 +201,11 @@ This step lists the agent's tools for the service. For each one, choose:
 - "Needs Approval" — the agent asks you first;
 - "Blocked" — the agent can't take the action.
 
-One exception to "Always Allow": in chat, an action that takes entries out of a Yandex Direct
-list, such as negative keywords or excluded sites, still waits for approval. See
+These settings apply in [workflows](/workflows/#approvals-and-notifications) too: a run pauses
+before an action set to "Needs Approval".
+
+One exception to "Always Allow": in chat and in workflows, an action that takes entries out of a
+Yandex Direct list, such as negative keywords or excluded sites, still waits for approval. See
 [Yandex Direct](/connectors/yandex-direct/#lists-of-negative-keywords-excluded-sites-and-callouts).
 
 By default, reading is usually always allowed and changes need approval. How to approve the

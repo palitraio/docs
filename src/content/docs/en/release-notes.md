@@ -3,6 +3,12 @@ title: What's new
 description: Notable changes to Palitra by month, newest first.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_negative_keywords.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_placements.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/analyze_ad_assets.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/optimize_targeting.py
+  - palitra-backend/src/connectors/vk/vk_ads/skills/clean-negative-keywords.md
+  - palitra-backend/src/modules/workflow_engine/infrastructure/langgraph/node_executors/connector_pause.py
   - deploy/environments/ru/values.yaml
   - palitra-frontend/components/profile/about-system-section.en.messages.json
   - palitra-frontend/components/profile/about-system-section.tsx
@@ -27,6 +33,8 @@ sources:
   - palitra-frontend/components/chat/sources/SourceLink.tsx
   - palitra-frontend/components/action-logs/action-log-card.en.messages.json
   - palitra-backend/src/connectors/adjust/adjust/manifest.yaml
+  - palitra-backend/src/connectors/google/google_ads/manifest.yaml
+  - palitra-backend/src/connectors/google/google_analytics/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_appmetrica/manifest.yaml
   - palitra-frontend/components/billing/promo-code-form.en.messages.json
   - palitra-frontend/components/chat/chat-actions-menu.en.messages.json
@@ -59,6 +67,8 @@ sources:
   - palitra-frontend/components/automations/automation-dialog.en.messages.json
   - palitra-frontend/components/automations/allowed-actions-field.en.messages.json
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
+  - palitra-backend/src/gateway/infrastructure/mcp/skills.py
+  - palitra-backend/src/composition/messenger/refusal_text.py
 ---
 
 Notable changes to Palitra by month, newest first. The month matches the start of the version
@@ -81,12 +91,49 @@ so some of the latest ones may not be available yet.
   (`automations.*`) and the argument `task_id` is `automation_id`; access you already granted
   carries over, and a client that signed in minutes before the update may need to refresh its
   sign-in. [Learn more](/automations/)
+- **Fewer needless questions in "Auto".** Answering "yes" allows what the agent plainly proposed right
+  before it. Yandex Direct actions that break the connector's guardrails are refused before the
+  approval card.
+- **Google Ads.** The new connector loads your account's statistics, and the agent reads and, with
+  your approval, changes campaigns, ads, keywords and bids, and researches keywords.
+  [Learn more](/connectors/google-ads/)
+- **Google Analytics 4.** The new connector loads a property's daily totals, and the agent builds
+  reports on it. [Learn more](/connectors/google-analytics/)
+- **Yandex Direct shared account daily limit.** The agent sets it with your approval. It
+  can remove the limit only if the connector's guardrails have no maximum daily budget and no budget
+  change limit; both are set by default.
+  When a guardrail stops an action, the agent links to the connector's guardrail settings.
+  [Learn more](/connectors/yandex-direct/#guardrails)
+- **Best headlines and combinations in Yandex Direct.** The Direct API gives no statistics by
+  headline, text, image or video. The `analyze-ad-assets` skill explains how to export them from
+  the Report Wizard and compares the variants in the file you attach to the chat.
+  [Learn more](/skills/)
+- **Chat says why AI is unavailable.** Palitra names the cause — for example, the trial has ended
+  or the spending limit is reached — and what to do about it: in the chat, also before you send,
+  and in Telegram and Slack replies. The owner and admins are warned at 80% and 100% of the trial's
+  AI budget. [Learn more](/chat/#when-ai-is-unavailable)
+- **New ad skills.** `clean-negative-keywords` tidies the negatives already set,
+  `clean-placements` excludes Yandex Direct placements that spend without conversions, and
+  `optimize-targeting` reviews audiences, geography, gender and age and devices. They come with
+  Yandex.Direct or VK Ads. [Learn more](/skills/)
+- **Skills in external AI clients.** A client connected to Palitra over MCP that supports the MCP
+  Skills extension can show the project's skills among its own and load them when a task calls
+  for it. [Learn more](/skills/#skills-in-external-ai-clients)
+- **Workflows wait for approval on their own.** A run pauses before a connector action that needs
+  a person and sends a notification. The "Approval" step is gone, from saved workflows too: check
+  those that had a "rejected" branch, and run again any run that was waiting at the step. The agent
+  builds, switches on and runs workflows, and changes events (except deleting them), without an
+  approval card. [Learn more](/workflows/#approvals-and-notifications)
 - **A batch of ads with one approval.** The agent creates or changes many Yandex Direct ads in
   one action: one card for the whole batch, and the result shows how many ads were written and
   which were rejected. [Learn more](/connectors/yandex-direct/#many-ads-with-one-approval)
 - **One-off tasks.** A scheduled task can run once at a set time, with actions you allow in
   advance to run without confirmation. If the task is missed, fails or waits for an action to
   be approved, you get a notification. [Learn more](/automations/#one-off-automations)
+- **3D models on pages.** Attach a GLB model and ask the agent for a landing page with it: visitors
+  can turn the product around right on the page. [Learn more](/artifacts/#a-page-with-a-3d-model)
+- **3D models in chat.** Attach a GLB model, on its own or in a ZIP archive, and turn it around right
+  in the chat. [Learn more](/chat/#3d-models)
 - **ZIP archives in chat.** Attach an archive of banners or documents: Palitra unpacks it and the
   agent gets every file. [Learn more](/chat/#zip-archives)
 - **Direct lists are no longer overwritten.** The agent changes negative keywords, excluded sites

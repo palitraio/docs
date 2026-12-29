@@ -3,6 +3,8 @@ title: Yandex.Direct
 description: How to connect Yandex.Direct, what data Palitra loads, and what the agent can do.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/_limit_checked_tool.py
+  - palitra-backend/src/modules/skills/domain/models/availability.py
   - palitra-backend/src/connectors/yandex/vendor_manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_direct/extractor.py
@@ -10,7 +12,9 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
   - palitra-backend/src/connectors/yandex/yandex_direct/_campaign_fields.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/_ad_batch.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/_report_only_campaigns.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/set_account_daily_budget.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/update_ads.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/search_audience_interests.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/add_retargeting_list.py
@@ -110,15 +114,23 @@ does not ask for a login and connects the account you signed in with.
 
 ## What the agent can do
 
+With Yandex.Direct connected, the project gets the agent skills `report-weekly`, `anomaly-detection`, `budget-pacing`, `optimize-campaigns`, `audit-ad-quality`,
+`optimize-keywords`, `analyze-search-queries`, `clean-negative-keywords`, `clean-placements`,
+`analyze-ad-assets` and `optimize-targeting`. See [Skills](/skills/).
+
 The agent works with Yandex.Direct through tools. You see the list and the permissions on the
 "Permissions" step.
 
 **Reading.** Always allowed by default. For example: "List campaigns", "List ads", "List
-keywords", "Account balance", "Forecast budget", "Keyword suggestions", "Custom report".
+keywords", "Account balance", "Forecast budget", "Custom report".
 
-**Changes.** Need your approval by default. For example: "Set bid", "Set campaign budget", "Stop
-campaign", "Start campaign", "Create campaign", "Create ads", "Update ads", "Add negative keywords", "Archive
+**Changes.** Need your approval by default. For example: "Set bid", "Set campaign budget", "Set
+account daily limit", "Stop campaign", "Start campaign", "Create campaign", "Create ads", "Update ads", "Add negative keywords", "Archive
 campaign".
+
+**Shared account limit.** The agent sets or removes the shared account's daily limit;
+Yandex.Direct allows at most three changes a day. The shared account's weekly limit can be
+changed only in the Yandex.Direct interface.
 
 **Deletion.** Tools such as "Delete campaign" or "Delete ad" work only if "Allow deletion" is
 on in the guardrails. Deletion is off by default.
@@ -167,7 +179,8 @@ Before writing, the agent reads the current list and checks Direct's limits, suc
 
 In chat, an action that takes entries out of a list always waits for a person's approval, even
 in "Auto", with "Allow in this chat" or when the tool is set to "Always Allow". The card shows
-what is removed and how many entries there were and will be. See
+what is removed and how many entries there were and will be. In
+[workflows](/workflows/#approvals-and-notifications) such a call also waits for a person. See
 [Chats](/chat/#removing-entries-from-lists).
 
 ### Audience interests
@@ -187,9 +200,21 @@ The "Guardrails" step sets safety limits for the agent's actions:
 - "Bid caps" — "Maximum bid" and "Maximum bid modifier": the agent will not set a bid or a bid
   adjustment above these values. No caps are set by default;
 - "Destructive actions" — "Allow archiving" and "Allow deletion";
-- "Minimum data threshold" — the agent will not change items that have too little data;
+- "Minimum data threshold" — the agent will not change items that have too little data. It can
+  always lower a budget or a bid. If the loaded data falls short on impressions, clicks or spend,
+  Palitra checks a fresh report from Direct;
 - "Maximum paused ratio" — the agent will not pause more than this share of active campaigns,
   ads or keywords.
+
+The budget change limit and the budget bounds also apply to the shared account's daily limit. The
+agent can't remove that limit while a maximum daily budget or a budget change limit is set. Both
+are set by default: to have the limit removed, clear them first.
+
+When a guardrail stops an action, the agent names it and links to this connector's "Guardrails"
+step. In chat, Palitra checks the guardrails before the approval card, so it usually doesn't ask you
+to approve something that won't run. They are checked again right before the change is sent to
+Direct: an approved action can still be refused if something changed meanwhile, the 24-hour change
+limit is used up, or Direct didn't answer the first check.
 
 ## Auto-tagging
 
@@ -220,6 +245,12 @@ now" on the connector card or contact support.
 **"Some ads could not be tagged with the Palitra link."** Traffic from those ads is not linked
 to conversions. Tag them by hand with the template from the "Auto-tagging" step, or try again
 later.
+
+**A campaign is in the reports, but the agent cannot change it.** The Yandex.Direct API does not
+return campaigns made in the Campaign Wizard: Palitra sees their impressions, clicks and spend,
+but not their settings. When the agent lists campaigns, it also sees such campaigns with
+statistics in the last 30 days and can name them and their spend. You can change them only in
+the Yandex.Direct interface.
 
 **The pop-up window did not open.** Your browser blocked it. Click the link under the button to
 open the authorization page in a new tab, or allow pop-ups for Palitra.

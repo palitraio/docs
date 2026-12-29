@@ -3,6 +3,11 @@ title: Skills
 description: What agent skills are, how built-in skills differ from your own, and how to create, import, enable and call a skill in chat.
 editions: [saas, byoc]
 sources:
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_negative_keywords.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/clean_placements.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/analyze_ad_assets.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/optimize_targeting.py
+  - palitra-backend/src/connectors/vk/vk_ads/skills/clean-negative-keywords.md
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/skills/page.tsx
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/skills/skills-page.en.messages.json
   - palitra-frontend/components/skills/resolve-skill-list.ts
@@ -54,9 +59,21 @@ sources:
   - palitra-backend/src/modules/skills/api/skill_import_router.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/seeding.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/workflow_builder.py
+  - palitra-backend/src/modules/skills/domain/models/availability.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
+  - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
   - palitra-backend/src/modules/chat/infrastructure/langgraph/use_skill_tool.py
   - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+  - palitra-frontend/components/skills/script-warnings.tsx
+  - palitra-backend/src/modules/skills/domain/services/script_checks.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/sandbox_sync.py
+  - palitra-backend/src/modules/chat/infrastructure/storage/sandbox_work_store.py
+  - palitra-backend/src/modules/chat/domain/services/skill_history.py
+  - palitra-backend/src/gateway/infrastructure/mcp/skills.py
+  - palitra-backend/src/capabilities/domain/toolsets.py
+  - palitra-frontend/components/oauth/consent-toolset-item.tsx
+  - palitra-frontend/components/billing/addon-catalog.en.messages.json
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -86,11 +103,11 @@ The first skill in the list is selected when the section opens.
 
 The list has three groups:
 
-| Group                 | Label on the card | Where it applies                                                     |
-| --------------------- | ----------------- | -------------------------------------------------------------------- |
-| "Built-in skills"     | "SYSTEM"          | Ship with Palitra and exist in every project. They can't be changed. |
-| "Organization skills" | "ORG"             | Shared by every project in the organization.                         |
-| "Project skills"      | "PROJECT"         | This project only.                                                   |
+| Group                 | Label on the card | Where it applies                             |
+| --------------------- | ----------------- | -------------------------------------------- |
+| "Built-in skills"     | "SYSTEM"          | Ship with Palitra. They can't be changed.    |
+| "Organization skills" | "ORG"             | Shared by every project in the organization. |
+| "Project skills"      | "PROJECT"         | This project only.                           |
 
 When skills in different groups share a name, the agent uses the project skill first, then the
 organization skill, then the built-in one. A skill hidden by an enabled skill of the same name in
@@ -99,18 +116,27 @@ doesn't use it.
 
 Built-in skills:
 
-| Skill                    | What it does                                                                                                                             |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `anomaly-detection`      | Finds unusual jumps in spend, clicks, CTR, CPC, conversions and CPA and explains their likely causes.                                    |
-| `report-weekly`          | Builds a weekly cross-channel summary with charts and a downloadable report.                                                             |
-| `budget-pacing`          | Compares actual spend with the active media plan and flags channels spending faster or slower than planned.                              |
-| `optimize-campaigns`     | Reviews campaign performance and proposes bid and budget changes.                                                                        |
-| `optimize-keywords`      | Reviews keywords and recommends bid, match-type and negative-keyword changes.                                                            |
-| `analyze-search-queries` | Mines search queries for new keywords and negatives.                                                                                     |
-| `audit-ad-quality`       | Checks ads for broken links, missing extensions, spelling errors and landing-page mismatch.                                              |
-| `event-setup`            | Sets up the project's event registry and the connectors' event mapping: studies the data, proposes a plan and applies it once you agree. |
-| `skill-creator`          | Creates or changes a skill right in chat.                                                                                                |
-| `workflow-builder`       | Builds, changes and runs a workflow in chat: drafts numbered steps, saves after your yes, trial run first.                               |
+Advertising skills come with an ad connector: a project has one only while at least one of the
+connectors in the "Available with" column is connected to it. Without such a connector the skill
+is not in the list or in `/`, and the agent doesn't use it. With both Yandex.Direct and VK Ads
+connected, the skill is listed once.
+
+| Skill                     | Available with        | What it does                                                                                                                                                     |
+| ------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `anomaly-detection`       | Yandex.Direct, VK Ads | Finds unusual jumps in spend, clicks, CTR, CPC, conversions and CPA and explains their likely causes.                                                            |
+| `report-weekly`           | Yandex.Direct, VK Ads | Builds a weekly cross-channel summary with charts and a downloadable report.                                                                                     |
+| `budget-pacing`           | Yandex.Direct, VK Ads | Compares actual spend with the active media plan and flags channels spending faster or slower than planned.                                                      |
+| `optimize-campaigns`      | Yandex.Direct, VK Ads | Reviews campaign performance and proposes bid and budget changes.                                                                                                |
+| `optimize-keywords`       | Yandex.Direct         | Reviews keywords and recommends bid, match-type and negative-keyword changes.                                                                                    |
+| `analyze-search-queries`  | Yandex.Direct         | Mines search queries for new keywords and negatives.                                                                                                             |
+| `audit-ad-quality`        | Yandex.Direct, VK Ads | Checks ads for broken links, missing extensions, spelling errors and landing-page mismatch.                                                                      |
+| `clean-negative-keywords` | Yandex.Direct, VK Ads | Tidies the negatives already set: duplicates, conflicts with your own phrases, overly broad negatives. On VK Ads it only shows what to fix.                      |
+| `clean-placements`        | Yandex.Direct         | Finds ad-network placements that spend without conversions and adds them to the exclusions, keeping the ones already excluded.                                   |
+| `analyze-ad-assets`       | Yandex.Direct         | Compares headlines, texts, images, videos and their combinations from a Report Wizard export you attach to the chat. Without a file, it explains how to get one. |
+| `optimize-targeting`      | Yandex.Direct, VK Ads | Reviews results by audience, geography, gender and age and device, and proposes narrowing, widening or bid changes.                                              |
+| `event-setup`             | Every project         | Sets up the project's event registry and the connectors' event mapping: studies the data, proposes a plan and applies it once you agree.                         |
+| `skill-creator`           | Every project         | Creates or changes a skill right in chat.                                                                                                                        |
+| `workflow-builder`        | Every project         | Builds, changes and runs a workflow in chat: drafts numbered steps, saves after your yes, trial run first.                                                       |
 
 ## How the agent uses skills in chat
 
@@ -169,7 +195,8 @@ Click the switch in the card's header, next to the "…" menu. A disabled skill 
 marked "(disabled)", but the agent doesn't load it and `/` doesn't offer it.
 
 A built-in skill is enabled or disabled for the whole organization at once, in every project. The
-organization's owner and admins can do this.
+organization's owner and admins can do this. An advertising skill is switched from a project where
+its connector is connected: other projects don't list it.
 
 ## Create a skill
 
@@ -246,6 +273,46 @@ A file's "…" menu has "Download", "Overwrite" and "Remove". Clicking a text fi
 editor — click "Save" after editing. Built-in skills' files can only be viewed and
 downloaded.
 
+### Script checks on upload
+
+Palitra checks every Python script under "Scripts" when you create a skill, upload, overwrite or
+save a file, and import a package.
+
+- A script that does not parse as Python 3.13 is not saved. The error names the file, the line
+  and the reason, such as `scripts/report.py:3: invalid syntax`. A package with such a script is
+  not imported at all.
+- A script that uses paths the sandbox will not have is saved, and a "Skill scripts: warnings"
+  notification lists the places. For example, the old `/workspace/scripts` or
+  `/workspace/assets` paths, a file under "References", or an absolute path outside
+  `/workspace`.
+- Scripts over 1 MB are not checked. Skills uploaded earlier are not checked again.
+
+## How skill scripts run in chat
+
+When the agent runs Python in a chat, the "Scripts" and "Assets" of every loaded skill are
+copied into the sandbox, into a folder of their own:
+
+```
+/workspace/skills/<skill name>/scripts/
+/workspace/skills/<skill name>/assets/
+```
+
+"References" are not copied into the sandbox: the agent reads them itself. Two skills can
+therefore have files with the same paths without getting in each other's way. In a script,
+find assets relative to the script itself, such as
+`Path(__file__).resolve().parents[1] / "assets"`, not by a fixed path.
+
+What carries over between messages of one chat:
+
+- **Skills.** The five skills loaded most recently in the chat stay available in later
+  messages: there is no need to load them again.
+- **The `/workspace/work/` folder.** The agent keeps intermediate data here. It is saved after
+  each run, as long as it holds at most 500 files and 50 MB, and comes back in the next message.
+  If you edit or regenerate a message, the folder goes back to what it was before that message.
+
+Everything else in the sandbox is gone after the reply. Finished files a script saves to
+`/workspace/artifacts/` appear in the agent's reply.
+
 ## Edit, duplicate and delete a skill
 
 All actions are in the skill card's "…" menu:
@@ -302,6 +369,32 @@ other files become the skill's resources. A package holds up to 50 files and 100
 If the package is malformed, the dialog shows "This package is not valid or is incompatible.
 Please check the file and try again.". If a skill with that name already exists in the chosen
 scope, or the package is too large, you see "Could not import skill".
+
+## Skills in external AI clients
+
+An external AI client connected to Palitra over MCP can show Palitra's skills among its own and
+load one when a task calls for it. Only clients that support the Skills extension of MCP do this:
+check your client's documentation. The connection needs access to "Skills", which you grant on the
+consent screen when you connect the client. The same access also lets the assistant create, edit,
+duplicate and delete skills and their files, as far as your role allows.
+
+Connecting a client over MCP needs the Scale or Enterprise plan, or the "API Access" add-on on Pro.
+
+The list follows the project the assistant is working in, so ask it to select a project first:
+
+- **With a project selected**, the client sees the same enabled skills as the agent in that
+  project's chat, including the advertising skills that come with its ad connectors.
+- **With no project selected**, it sees only the organization's skills and the built-in skills that
+  need no ad connector: `event-setup`, `skill-creator` and `workflow-builder`.
+
+A disabled skill is not listed.
+
+If the list still looks as it did before you switched projects or connected a connector, reconnect
+the client.
+
+Loading a skill changes nothing in Palitra: the client receives the instructions and the attached
+files. What the assistant does next depends on the access you gave the connection. Palitra does not
+run a skill's scripts for an external client.
 
 ## Who can do what
 
