@@ -14,8 +14,6 @@ jobs:
     name: record version
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      contents: write # the v<version> tag, pushed with github.token
     steps:
       - name: Mint deploy-scoped app token
         id: app-token
@@ -46,9 +44,19 @@ jobs:
           echo "$result"
           version=$(jq -r '.version' <<<"$result")
           echo "version=$version" >> "$GITHUB_OUTPUT"
+      # GitHub refuses github.token a tag on a commit whose workflow files are no longer main's,
+      # which happens when the next merge changes them first. Only a token with `workflows` can.
+      - name: Mint tagging app token
+        id: tag-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-workflows: write
       - name: Tag commit
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.tag-token.outputs.token }}
           REPO: ${{ github.repository }}
           VERSION: ${{ steps.record.outputs.version }}
           SHA: ${{ github.sha }}
