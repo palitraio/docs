@@ -76,6 +76,7 @@ export const SIDEBAR = [
   },
   "chat",
   "workflows",
+  "automations",
   "artifacts",
   "banner-sets",
   {

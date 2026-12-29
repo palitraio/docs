@@ -64,8 +64,8 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
   - palitra-backend/src/modules/chat/domain/archive_limits.py
   - palitra-frontend/components/chat/chat-archive.en.messages.json
-  - palitra-frontend/components/scheduling/scheduled-task-dialog.en.messages.json
-  - palitra-frontend/components/scheduling/allowed-actions-field.en.messages.json
+  - palitra-frontend/components/automations/automation-dialog.en.messages.json
+  - palitra-frontend/components/automations/allowed-actions-field.en.messages.json
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
   - palitra-backend/src/gateway/infrastructure/mcp/skills.py
   - palitra-backend/src/composition/messenger/refusal_text.py
@@ -83,6 +83,14 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **Automations.** Scheduled tasks are now automations, in their own "Automations" section of the
+  sidebar, with a list of active, paused and finished automations, the next and last run, and
+  a run history. The "Scheduled" group is gone from the chat list. Links to old scheduled chat
+  pages open the new page. If you connect Palitra to an external MCP client, the tools
+  `platform_scheduled_tasks_*` (`scheduled_tasks.*`) are now `platform_automations_*`
+  (`automations.*`) and the argument `task_id` is `automation_id`; access you already granted
+  carries over, and a client that signed in minutes before the update may need to refresh its
+  sign-in. [Learn more](/automations/)
 - **Fewer needless questions in "Auto".** Answering "yes" allows what the agent plainly proposed right
   before it. Yandex Direct actions that break the connector's guardrails are refused before the
   approval card.
@@ -121,7 +129,7 @@ so some of the latest ones may not be available yet.
   which were rejected. [Learn more](/connectors/yandex-direct/#many-ads-with-one-approval)
 - **One-off tasks.** A scheduled task can run once at a set time, with actions you allow in
   advance to run without confirmation. If the task is missed, fails or waits for an action to
-  be approved, you get a notification. [Learn more](/chat/#one-off-task)
+  be approved, you get a notification. [Learn more](/automations/#one-off-automations)
 - **3D models on pages.** Attach a GLB model and ask the agent for a landing page with it: visitors
   can turn the product around right on the page. [Learn more](/artifacts/#a-page-with-a-3d-model)
 - **3D models in chat.** Attach a GLB model, on its own or in a ZIP archive, and turn it around right
@@ -233,7 +241,7 @@ so some of the latest ones may not be available yet.
 - **Chat with the agent.** The agent answers as it works, reads the project's data and asks for
   approval before changing your ad accounts. [Learn more](/chat/)
 - **Scheduled chats.** The agent can run a task regularly, for example every morning.
-  [Learn more](/chat/#scheduled-chats)
+  [Learn more](/automations/)
 - **Skills.** Instructions and files for recurring tasks that the agent picks up on its own.
   [Learn more](/skills/)
 - **Media plans.** A monthly budget plan by channel that the agent works from.
