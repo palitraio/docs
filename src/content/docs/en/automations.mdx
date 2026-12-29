@@ -190,6 +190,9 @@ answer, the automation isn't saved and the window shows why.
   seconds) — the run gets the status "Failed" and the author gets the "Automation failed"
   notification. While the check keeps failing, no further notification is sent.
 
+While an earlier scheduled or event run is still going or waits for approval, the next one is
+skipped without a check: the tool isn't called and no run is recorded.
+
 ## One-off automations
 
 A one-off automation runs once at a set moment, for example "turn the campaign on tomorrow at
