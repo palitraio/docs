@@ -35,6 +35,8 @@ sources:
   - palitra-backend/src/modules/automations/application/dtos/automation_dtos.py
   - palitra-backend/src/modules/automations/domain/services/once_schedule.py
   - palitra-backend/src/capabilities/declarations/automations.py
+  - palitra-backend/src/capabilities/declarations/titles.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/composition/automations/notice.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
 ---
@@ -131,18 +133,33 @@ A one-off automation runs once at a set moment, for example "turn the campaign o
    approval. When the automation runs, it performs them without asking again.
 4. Click "Save". By saving the automation you consent to the ticked actions.
 
-Instead of a switch, a one-off automation has a status: "Waiting", "Running", "Done", "Failed",
-"Missed" or "Cancelled". If it doesn't start within 15 minutes of the set time, it becomes
-"Missed" and won't run. While it is "Waiting" you can edit it, or cancel it with "Cancel
-automation" on its page; a cancelled automation stays in the list. A one-off automation has no
-"Run now" and no pause.
+Instead of a switch, a one-off automation has a status: "Waiting", "Running", "Waiting for
+approval", "Done", "Failed", "Missed" or "Cancelled". If it doesn't start within 15 minutes of the
+set time, it becomes "Missed" and won't run. While its run waits for an action to be approved, its
+page says "Waiting for approval — answer the agent in the chat from the history." While it is
+"Waiting" you can edit it, or cancel it with "Cancel automation" on its page; a cancelled
+automation stays in the list. A one-off automation has no "Run now" and no pause.
 
-### Create one from chat
+## Create one from chat
 
-The agent can set up a one-off automation too: ask in chat, for example, "start the campaign
-tomorrow at 9:00". The agent proposes the automation as an action card; nothing is created until a
-person approves it. By approving the card you also consent to the actions the automation will
-perform without confirmation.
+The agent can create an automation too. Nothing is created until a person approves its action
+card.
+
+- **Repeating.** Ask, for example, "send me a campaign report every day at 10:00". The agent
+  proposes the card "Schedule a recurring automation" with a name, a prompt, a schedule and a
+  time zone. Actions that need approval wait for a person in every run. Changing, pausing and
+  deleting it stay on the "Automations" page. If you need a fixed algorithm that runs the same
+  way every time, or a start on an event, ask for a [workflow](/workflows/).
+- **One-off.** Ask, for example, "start the campaign tomorrow at 9:00". The agent proposes the
+  card "Schedule a one-off automation". By approving it you also consent to the actions the
+  automation will perform without confirmation.
+
+## What a run does
+
+A run writes its report first. If the prompt asks to check, analyse or suggest, the agent changes
+nothing and lists its recommendations as text: ask in the run's chat and it will carry them out.
+For an automation to make changes itself, say so plainly in the prompt, for example "add negative
+keywords"; you can ask for suggestions as well.
 
 ## Approvals
 
@@ -151,8 +168,8 @@ Nobody watches an automation's chat while it runs, so the agent can't ask you in
 - Actions you ticked under "Actions without confirmation" go through without a question.
 - Any other action that needs approval, and any deletion — removing entries from lists
   included — pauses the run. The run's status becomes "Awaiting approval" and you get a
-  notification. Open the run's chat and approve or decline the card, or answer from the
-  notification; the first answer wins.
+  notification with the part of the report the agent has already written. Open the run's chat
+  and approve or decline the card, or answer from the notification; the first answer wins.
 - If nobody answers within 24 hours, the action is declined and the run goes on without it.
 
 "Auto" mode doesn't apply in automation runs. See [Chats](/chat/#approve-an-agent-action) for
