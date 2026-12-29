@@ -46,6 +46,17 @@ jobs:
           path: ledger
           token: ${{ steps.app-token.outputs.token }}
           persist-credentials: false
+      # GitHub refuses github.token a tag on a commit whose workflow files are no longer main's,
+      # which happens when the next merge changes them first. Only a token with `workflows` can.
+      - name: Mint tagging app token
+        id: tag-token
+        if: github.event_name == 'schedule'
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-workflows: write
       # A merge whose version.yml failed has no ledger line, so the nightly would silently
       # leave it out. Record main's head here, and tag it as version.yml would; `record` is a
       # no-op when the sha is already there. A line created here is a watchdog error below.
@@ -55,6 +66,7 @@ jobs:
         env:
           LEDGER_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_TOKEN: ${{ github.token }}
+          TAG_TOKEN: ${{ steps.tag-token.outputs.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -69,7 +81,7 @@ jobs:
             VERSION=$(jq -r .version <<<"$result")
             # Before the tag: if tagging fails, the watchdog still names the version.
             echo "created=v${VERSION} (${SHA::7})" >> "$GITHUB_OUTPUT"
-            python3 ledger/scripts/version_ledger.py tag \
+            GH_TOKEN="$TAG_TOKEN" python3 ledger/scripts/version_ledger.py tag \
               --repo "$REPO" --version "$VERSION" --sha "$SHA"
           fi
       - name: Decide
