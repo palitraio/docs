@@ -65,10 +65,13 @@ sources:
   - palitra-backend/src/modules/chat/domain/archive_limits.py
   - palitra-frontend/components/chat/chat-archive.en.messages.json
   - palitra-frontend/components/automations/automation-dialog.en.messages.json
-  - palitra-frontend/components/automations/allowed-actions-field.en.messages.json
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
   - palitra-backend/src/gateway/infrastructure/mcp/skills.py
   - palitra-backend/src/composition/messenger/refusal_text.py
+  - palitra-frontend/components/automations/event-trigger-fields.tsx
+  - palitra-frontend/components/automations/precheck-summary.tsx
+  - palitra-backend/src/modules/automations/domain/models/event_trigger.py
+  - palitra-backend/src/modules/automations/application/services/automation_runner_service.py
 ---
 
 Notable changes to Palitra by month, newest first. The month matches the start of the version
@@ -83,6 +86,15 @@ so some of the latest ones may not be available yet.
 
 ## 2026.12
 
+- **Event automations and a check before running.** An automation can now start when an anomaly is
+  detected, a connector sync completes, a connector's health changes or a media plan is updated,
+  with a filter and a pause between runs. Scheduled and event runs can have a check: the run starts
+  only if a tool's answer meets your condition. If the check can't be done, the author gets a
+  notification. [Learn more](/automations/#on-an-event)
+- **A run time for schedules.** "Daily", "Weekdays", "Weekly" and "Monthly" schedules now take a
+  time, and weekly and monthly ones a day of the week or of the month. Before, they always ran at
+  9:00. The automation window now has two columns: the name and prompt on the left, the schedule
+  and the check on the right. [Learn more](/automations/#create-an-automation)
 - **Automations.** Scheduled tasks are now automations, in their own "Automations" section of the
   sidebar, with a list of active, paused and finished automations, the next and last run, and
   a run history. The "Scheduled" group is gone from the chat list. Links to old scheduled chat
