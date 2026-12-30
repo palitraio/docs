@@ -197,16 +197,18 @@ The check is under "Advanced".
 2. Fill in the tool's arguments: each has its own field, required ones are marked `*`. If Palitra
    doesn't know the tool's arguments, an "Arguments (JSON)" field appears instead — enter a JSON
    object there, `{}` if it takes none.
-3. Under "Condition" say what the answer must be: "Field" is the path to a value in the answer,
-   for example `totals[0].cost`, then the comparison and the "Value". The comparisons are
-   "equals", "does not equal", "greater than", "at least", "less than", "at most", "one of", "not
-   one of" (values comma-separated) and "has a value" (no value). A number in "Value" is compared
-   as a number. "Add condition" adds a row; with several rows pick "All conditions" or "Any
-   condition".
+3. Under "Condition" say what the answer must be: "Field" is the path to a value in the answer, for
+   example `totals[0].cost`, then the comparison and the "Value". The comparisons are "equals",
+   "does not equal", "greater than", "at least", "less than", "at most", "one of", "not one of"
+   (values comma-separated) and "has a value" (no value). "Value" is compared as the same type as
+   the tool's answer has at that field after "Check now": `123` stays text where the answer has
+   text. Without a check, `true` and `false` are booleans and numbers are numbers. "Add condition"
+   adds a row; with several rows pick "All conditions" or "Any condition".
 4. Click "Check now": Palitra calls the tool, shows the "Tool answer" and, if the condition is
    filled in, says "The condition holds" or "The condition doesn’t hold". After a check "Field"
    suggests the answer's paths with a sample value. Every check calls the connector's tool and can
-   take up to 30 seconds.
+   take up to 30 seconds. If you change the tool, the arguments or the condition after a check, its
+   verdict goes away until the next check; the answer stays.
 
 You can also write the condition in the monitor condition format: click "Edit as JSON". A
 condition the rows can't show (nested groups, for example) opens as JSON right away and is saved
