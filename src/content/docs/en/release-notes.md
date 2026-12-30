@@ -92,6 +92,10 @@ so some of the latest ones may not be available yet.
   with a filter and a pause between runs. Scheduled and event runs can have a check: the run starts
   only if a tool's answer meets your condition. If the check can't be done, the author gets a
   notification. [Learn more](/automations/#on-an-event)
+- **A run time for schedules.** "Daily", "Weekdays", "Weekly" and "Monthly" schedules now take a
+  time, and weekly and monthly ones a day of the week or of the month. Before, they always ran at
+  9:00. The automation window now has two columns: the name and prompt on the left, the schedule
+  and the check on the right. [Learn more](/automations/#create-an-automation)
 - **Automations.** Scheduled tasks are now automations, in their own "Automations" section of the
   sidebar, with a list of active, paused and finished automations, the next and last run, and
   a run history. The "Scheduled" group is gone from the chat list. Links to old scheduled chat

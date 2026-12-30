@@ -22,6 +22,7 @@ sources:
   - palitra-frontend/components/automations/automation-plan-notice.en.messages.json
   - palitra-backend/src/modules/automations/application/services/once_dispatcher.py
   - palitra-frontend/components/automations/automation-dialog.en.messages.json
+  - palitra-frontend/components/automations/schedule-section.tsx
   - palitra-frontend/components/automations/allowed-actions-field.tsx
   - palitra-frontend/components/automations/allowed-actions-field.en.messages.json
   - palitra-frontend/components/automations/once-schedule-fields.tsx
@@ -115,24 +116,30 @@ Managers have a "Actions for …" menu (⋯) on every row:
 1. Click "New automation". Alternatively, type a prompt in the chat composer and run the
    `/schedule` command (its menu entry reads "Schedule this as a recurring task"): the window
    opens with your text as the prompt.
-2. In the "New automation" window fill in:
-   - "Name" — required;
-   - "Description" — optional;
-   - "Prompt" — required: what the agent should do on each run.
-3. Under "When to run" pick "Repeat on a schedule", "Once" or "On an event". The choice can't be
-   changed after the automation is created.
-4. For a repeating automation pick a "Frequency": "Hourly", "Daily", "Weekly", "Monthly" or
-   "Custom (cron)". Daily, weekly (on Mondays) and monthly (on the 1st) runs happen at 9:00 in the
-   project's time zone. For "Custom (cron)" enter a "Cron expression", for example `0 9 * * 1` —
-   every Monday at 9:00 AM. If the expression doesn't parse, the field shows "Not a valid cron
-   expression. Use five fields, e.g. “0 9 \* \* 1”."
-5. A repeating or event automation can also have a [check before running](#check-before-running).
-6. Optionally open "More options":
+2. On the left of the "New automation" window fill in:
+   - the name — the large field at the top, required;
+   - "Description (optional)" — below the name;
+   - the prompt — required: what the agent should do on each run. Each run opens a new chat that
+     starts with this prompt.
+3. On the right, under "When to run", pick "On a schedule", "On an event" or "Once". The choice
+   can't be changed after the automation is created.
+4. For a scheduled automation pick a "Schedule": "Hourly", "Daily", "Weekdays", "Weekly",
+   "Monthly" or "Custom (cron)".
+   - For "Daily" and "Weekdays" (Monday to Friday) set the "Time"; for "Weekly" also the "Day";
+     for "Monthly" the "Day of month", from 1 to 28. The defaults are 9:00, Monday and the 1st.
+     The time is in the project's time zone, shown under the field. An empty "Time" shows "Enter
+     a time, e.g. 09:00."
+   - "Hourly" runs the automation at the start of every hour.
+   - For "Custom (cron)" enter a "Cron expression", for example `0 9 * * 1` — every Monday at
+     9:00 AM. If the expression doesn't parse, the field shows "Not a valid cron expression. Use
+     five fields, e.g. “0 9 \* \* 1”."
+5. A scheduled or event automation can also have a [check before running](#check-before-running).
+6. Optionally open "Advanced":
    - "Chat title template" — placeholders `{{name}}` and `{{date}}`; leave it empty for the
      default title;
    - "Max tokens" — a limit on the answer;
    - "Model" — the model for this automation.
-7. Click "Save".
+7. Click "Create". From then on the automation runs by itself until you pause it.
 
 An empty required field shows "This field is required". If the model list says "Couldn’t load
 models — the automation will use the default model.", the automation still saves.
@@ -203,7 +210,7 @@ A one-off automation runs once at a set moment, for example "turn the campaign o
    the future and no more than a year ahead. A time the clocks skip can't be chosen.
 3. Optionally tick "Actions without confirmation": up to 20 connector actions that usually need
    approval. When the automation runs, it performs them without asking again.
-4. Click "Save". By saving the automation you consent to the ticked actions.
+4. Click "Create". By saving the automation you consent to the ticked actions.
 
 Instead of a switch, a one-off automation has a status: "Waiting", "Running", "Waiting for
 approval", "Done", "Failed", "Missed" or "Cancelled". If it doesn't start within 15 minutes of the
