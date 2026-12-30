@@ -118,8 +118,6 @@ If you can approve actions, you can choose the "Approval mode" in the input box:
 - "Auto" — the agent carries out changes that match your requests on its own. It always asks
   about deletions, including removing entries from lists.
 
-"Auto" can't be picked on the Starter plan: it is available from the Pro plan.
-
 Browser actions in the
 [desktop app](/getting-started/desktop-app/#approving-browser-actions) work differently. The
 agent carries out ordinary ones at once; important ones (spending, deleting, launching, changing
