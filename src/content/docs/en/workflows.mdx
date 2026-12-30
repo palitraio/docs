@@ -455,15 +455,25 @@ A project manager and the organization's owner and admins set the mode; "Auto" i
 Pro, Scale and Enterprise plans. A new workflow of someone who can turn on "Auto" gets "Auto". On
 a saved workflow the chosen mode applies at once, without "Save".
 
-In "Auto", Palitra checks a call against the workflow's name and steps as last saved in the app,
-and against your messages the agent changed it from. These always wait for a person:
+In "Auto", Palitra checks a call against what people asked for:
+
+- for a workflow saved in the app, its name and steps as of the last save that changed the name or
+  the scheme;
+- for a workflow the agent created, the messages of the chat where you asked for it, until you save
+  such a change in the app;
+- the messages the agent later changed the workflow from are added to this.
+
+For a workflow created before approval modes, there is only its name to check against. Before you
+rely on "Auto", change its name or scheme and click "Save": switching the mode is not enough.
+
+Of the actions that need approval, these always wait for a person:
 
 - deletions and removing entries from lists ("Remove" or "Replace the whole list");
 - [changing the bidding strategy again](/chat/#changing-the-bidding-strategy-again);
 - tools of external MCP servers;
 - actions beyond 50 approved in one run (the default);
-- every action, once whoever turned on "Auto" can no longer approve actions in the project; the
-  project's managers and the organization's owner and admins get a notification.
+- every action that needs approval, once whoever turned on "Auto" can no longer approve actions in
+  the project; the project's managers and the organization's owner and admins get a notification.
 
 When an action still waits for a decision in "Auto", the "Approval required" notification gives
 the reason, in Russian, after the summary of the call's arguments.

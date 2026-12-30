@@ -333,14 +333,15 @@ background tasks, in [automation](/automations/#approvals) runs and in turns fro
 background agent takes the mode of the chat it was launched from and is checked against that
 chat's messages.
 
-These come as a card even in "Auto":
+Of the actions that need approval, these come as a card even in "Auto":
 
 - deletions, including removing entries from lists;
 - [changing the bidding strategy again](#changing-the-bidding-strategy-again);
 - publishing or unpublishing an artifact and connecting a source;
 - tools of external MCP servers;
 - actions in a turn started by a member who can't approve;
-- every action, once whoever turned on "Auto" can no longer approve actions in the project.
+- every action that needs approval, once whoever turned on "Auto" can no longer approve actions in
+  the project.
 
 For one message of yours, "Auto" and "Allow in this chat" approve at most 50 actions (the
 default). The limit counts the whole message, automatic continuations of the turn included. After

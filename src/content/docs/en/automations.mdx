@@ -239,10 +239,10 @@ The agent can create an automation too. Nothing is created until a person approv
 card.
 
 - **Repeating.** Ask, for example, "send me a campaign report every day at 10:00". The agent
-  proposes the card "Schedule a recurring automation" with a name, a prompt, a schedule and a
-  time zone. Actions that need approval wait for a person in every run. Changing, pausing and
-  deleting it stay on the "Automations" page. If you need a fixed algorithm that runs the same
-  way every time, or a start on a webhook, ask for a [workflow](/workflows/).
+  proposes the card "Schedule a recurring automation" with a name, a prompt, a schedule and a time
+  zone. Changing, pausing and deleting it stay on the "Automations" page. If you need a fixed
+  algorithm that runs the same way every time, or a start on a webhook, ask for a
+  [workflow](/workflows/).
 - **On an event.** Ask, for example, "when a critical anomaly appears, explain the cause". The
   agent proposes the card "Create an event automation". You can ask for a check before running
   here and for a repeating automation.
@@ -277,20 +277,19 @@ Nobody watches an automation's chat while it runs, so the agent can't ask you in
 
 - Actions follow the project's tool permissions: blocked ones never run, and ones allowed without
   approval go through without a question.
-- In "Auto", other actions go through without a question when they match the request. Deletions,
-  including removing entries from lists,
-  [changing the bidding strategy again](/chat/#changing-the-bidding-strategy-again) and tools of
-  external MCP servers always wait for a person. "Auto" approves at most 50 actions in a run (the
-  default).
+- In "Auto", other actions go through without a question when they match the request. Of the actions
+  that need approval, deletions, including removing entries from lists, [changing the bidding
+  strategy again](/chat/#changing-the-bidding-strategy-again) and tools of external MCP servers
+  always wait for a person. "Auto" approves at most 50 actions in a run (the default).
 - An action that waits for a person pauses the run. The run's status becomes "Awaiting approval"
   and you get a notification with the part of the report the agent has already written. Open the
   run's chat and approve or decline the card, or answer from the notification; the first answer
   wins.
 - If nobody answers within 24 hours, the action is declined and the run goes on without it.
 
-If whoever turned on "Auto" can no longer approve actions in the project, every action waits for a
-person, and the project's managers and the organization's owner and admins get a notification.
-For "Auto" to work again, someone who can approve has to turn it on. See
+If whoever turned on "Auto" can no longer approve actions in the project, every action that needs
+approval waits for a person, and the project's managers and the organization's owner and admins get
+a notification. For "Auto" to work again, someone who can approve has to turn it on. See
 [Chats](/chat/#approve-an-agent-action) for approval cards.
 
 ## The automation's page

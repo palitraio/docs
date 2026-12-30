@@ -94,7 +94,9 @@ so some of the latest ones may not be available yet.
   for a person. New chats, automations and workflows of someone who can turn on "Auto" get "Auto";
   existing ones get "Ask first", except chats that already had "Auto" on and one-off automations
   with allowed actions, which became "Auto". The "Actions without confirmation" list of one-off
-  automations is gone. [Learn more](/chat/#approval-mode)
+  automations is gone. A chat that already had "Auto" on now also decides on its own when a monitor
+  wakes the agent, in background agents, in messenger turns and in automation runs that are in
+  "Auto". [Learn more](/chat/#approval-mode)
 - **The repeated strategy switch period is configurable.** The Yandex Direct guardrails set after how
   many days a campaign's strategy can be switched again without a person: 1 to 30, 7 by default.
   [Learn more](/connectors/yandex-direct/#guardrails)
