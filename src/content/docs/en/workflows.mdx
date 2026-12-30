@@ -396,7 +396,11 @@ trigger's "Output" panel; reference them as `$event.<field>`.
 
 - "HTTP Method": `GET`, `POST`, `PUT` or `DELETE`.
 - "Path" is part of the webhook's address. The paths `config`, `rotate`, `status`, `events` and
-  `test` are reserved. The path must not match another workflow's webhook path.
+  `test` are reserved. The path must not match another workflow's webhook path. A slash
+  at the start or end is ignored: `/orders` and `orders` are the same path.
+- "Webhook URL" is the full address to give the outside system; copy it with the button next to
+  the field. It appears once you enter a path and save the workflow. If you change the path, save
+  again to get the new address. In the chat, the agent can tell you the address too.
 - "Authentication": "None", "Basic Auth" (username and password) or "Header Auth" (header name
   and value).
 - "Response Code" is the HTTP code the caller gets.
