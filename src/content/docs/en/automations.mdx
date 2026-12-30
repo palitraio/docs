@@ -276,11 +276,12 @@ chat's messages.
 Nobody watches an automation's chat while it runs, so the agent can't ask you in the moment:
 
 - Actions follow the project's tool permissions: blocked ones never run, and ones allowed without
-  approval go through without a question.
-- In "Auto", other actions go through without a question when they match the request. Of the actions
-  that need approval, deletions, including removing entries from lists, [changing the bidding
-  strategy again](/chat/#changing-the-bidding-strategy-again) and tools of external MCP servers
-  always wait for a person. "Auto" approves at most 50 actions in a run (the default).
+  approval go through without a question. Removing entries from lists and [changing the bidding
+  strategy again](/chat/#changing-the-bidding-strategy-again) always wait for a person, even when
+  the tool is allowed without approval.
+- In "Auto", other actions go through without a question when they match the request. Deletions
+  and tools of external MCP servers always wait for a person. "Auto" approves at most 50 actions in
+  a run (the default).
 - An action that waits for a person pauses the run. The run's status becomes "Awaiting approval"
   and you get a notification with the part of the report the agent has already written. Open the
   run's chat and approve or decline the card, or answer from the notification; the first answer

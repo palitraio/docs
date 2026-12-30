@@ -457,14 +457,15 @@ a saved workflow the chosen mode applies at once, without "Save".
 
 In "Auto", Palitra checks a call against what people asked for:
 
-- for a workflow saved in the app, its name and steps as of the last save that changed the name or
-  the scheme;
+- for a workflow saved in the app, its name and steps as of the last save that changed the steps
+  (renaming it, or moving steps on the canvas, keeps what it is checked against);
 - for a workflow the agent created, the messages of the chat where you asked for it, until you save
   such a change in the app;
 - the messages the agent later changed the workflow from are added to this.
 
-For a workflow created before approval modes, there is only its name to check against. Before you
-rely on "Auto", change its name or scheme and click "Save": switching the mode is not enough.
+For a workflow created before approval modes, there is only its name to check against until its
+steps are saved. Before you rely on "Auto", change its steps and click "Save": switching the mode
+or renaming the workflow is not enough.
 
 Of the actions that need approval, these always wait for a person:
 
