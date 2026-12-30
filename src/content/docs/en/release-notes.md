@@ -92,11 +92,12 @@ so some of the latest ones may not be available yet.
 - **Approval modes "Auto" and "Ask first".** Chats, automations and workflows have a mode. In "Auto"
   the agent carries out changes that match people's requests on its own, and deletions always wait
   for a person. The mode is a setting of the chat, automation or workflow, switched by whoever can
-  edit it. New chats, automations and workflows get "Auto"; existing ones get "Ask first", except chats that already had "Auto" on and one-off automations
-  with allowed actions, which became "Auto". The "Actions without confirmation" list of one-off
-  automations is gone. A chat that already had "Auto" on now also decides on its own when a monitor
-  wakes the agent, in background agents and in messenger turns. An automation's runs follow the
-  automation's own mode. [Learn more](/chat/#approval-mode)
+  edit it. New chats, automations and workflows get "Auto"; existing ones get "Ask first", except
+  chats that already had "Auto" on and one-off automations with allowed actions, which became
+  "Auto". The "Actions without confirmation" list of one-off automations is gone. A chat that
+  already had "Auto" on now also decides on its own when a monitor wakes the agent, in background
+  agents and in messenger turns. An automation's runs follow the automation's own mode. [Learn
+  more](/chat/#approval-mode)
 - **The repeated strategy switch period is configurable.** The Yandex Direct guardrails set after how
   many days a campaign's strategy can be switched again without a person: 1 to 30, 7 by default.
   [Learn more](/connectors/yandex-direct/#guardrails)
