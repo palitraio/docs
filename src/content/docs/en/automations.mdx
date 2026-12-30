@@ -268,9 +268,10 @@ Every automation has an "Approval mode", and each run gets it:
 Whoever can change the automation sets the mode; who set it doesn't matter afterwards. A new
 automation gets "Auto", unless you choose otherwise.
 
-In "Auto", Palitra checks an action against the prompt of whoever last saved the name or prompt in
-the app, or, for an automation the agent created and nobody has changed that way since, against the
-chat's messages.
+In "Auto", Palitra checks an action against the prompt of whoever last changed the prompt in the
+app, or, for an automation the agent created and nobody has changed that way since, against the
+message in which a person asked for it. An automation created before approval modes appeared has
+no such request until someone changes its prompt, so in "Auto" its actions wait for a person.
 
 Nobody watches an automation's chat while it runs, so the agent can't ask you in the moment:
 

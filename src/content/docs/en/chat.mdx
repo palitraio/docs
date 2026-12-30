@@ -329,10 +329,10 @@ the agent wrote itself doesn't count as a request. A short "yes" or "go ahead" a
 agent plainly proposed in the message before it: the same objects, the same action and the same
 scale. If the agent offered several options and you didn't pick one, it asks.
 
-"Auto" also applies where you aren't watching the chat: when a monitor wakes the agent, in
-background tasks, in [automation](/automations/#approvals) runs and in turns from a messenger. A
-background agent takes the mode of the chat it was launched from and is checked against that
-chat's messages.
+"Auto" also applies in [automation](/automations/#approvals) runs and in turns from a messenger.
+When a monitor wakes the agent, or a background task acts, nobody has just written a request, so
+their actions come as a card in either mode. A background task takes the mode of the chat it was
+launched from.
 
 Of the actions that need approval, these come as a card even in "Auto":
 
