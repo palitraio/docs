@@ -547,11 +547,15 @@ automatically: by default after 15 minutes in a regular chat and after 24 hours 
 When it runs out, the buttons disappear and the card says "The time to approve this has run out.
 Ask the agent to try again."
 
+In a regular chat, once a card or a browser permission request has gone unanswered, the agent stops
+asking until your next message: it rejects further actions that need you, answers with what it has
+and lists what is left to approve. Actions that need no approval still run.
+
 **Answering with a message.** You can write in the chat instead of pressing a button. Agreement
 ("yes", "go ahead") approves the action, and a refusal ("no", "don't") rejects it. If the message
 says anything else, such as a question, a condition or another value ("yes, but make the budget
-3000"), the action is not run, and the agent reads the message and answers. If it isn't clear
-whether you agree, the action is not run either, and the agent asks you. The agent also asks if you
+3000"), the action is not run, and the agent reads the message and answers it before asking for
+another approval. If it isn't clear whether you agree, the action is not run either, and the agent asks you. The agent also asks if you
 sent the message before the card appeared or right after. Several messages in a row count as one
 answer: "yes" followed by "wait, not that one" doesn't approve the action, unless the action has
 already started. A message with a
