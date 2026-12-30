@@ -451,9 +451,9 @@ The toolbar at the top of the editor has the workflow's "Approval mode":
 - "Ask first" — the run stops before each such action;
 - "Auto" — an action that matches what the workflow is meant to do runs without a pause.
 
-A project manager and the organization's owner and admins set the mode; "Auto" is available on
-every plan. A new workflow of someone who can turn on "Auto" gets "Auto". On a saved workflow the
-chosen mode applies at once, without "Save".
+Whoever can edit the workflow sets the mode; who set it doesn't matter afterwards. "Auto" is
+available on every plan. A new workflow gets "Auto". On a saved workflow the chosen mode applies at
+once, without "Save".
 
 In "Auto", Palitra checks a call against what people asked for:
 
@@ -472,9 +472,7 @@ Of the actions that need approval, these always wait for a person:
 - deletions and removing entries from lists ("Remove" or "Replace the whole list");
 - [changing the bidding strategy again](/chat/#changing-the-bidding-strategy-again);
 - tools of external MCP servers;
-- actions beyond 50 approved in one run (the default);
-- every action that needs approval, once whoever turned on "Auto" can no longer approve actions in
-  the project; the project's managers and the organization's owner and admins get a notification.
+- actions beyond 50 approved in one run (the default).
 
 When an action still waits for a decision in "Auto", the "Approval required" notification gives
 the reason, in Russian, after the summary of the call's arguments.

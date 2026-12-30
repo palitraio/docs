@@ -112,7 +112,7 @@ Some actions have an arrow next to "Approve" with two more options:
 Removing entries from lists, such as negative keywords or excluded sites in Yandex Direct, is
 still asked about every time, even when the action is allowed.
 
-If you can approve actions, you can choose the "Approval mode" in the input box:
+In the input box you choose the "Approval mode"; a new chat starts in "Auto":
 
 - "Ask first" — the agent asks before each change in your accounts;
 - "Auto" — the agent carries out changes that match your requests on its own. It always asks

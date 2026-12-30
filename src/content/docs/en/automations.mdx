@@ -61,7 +61,6 @@ sources:
   - palitra-backend/src/modules/approvals/domain/services/routing.py
   - palitra-backend/src/modules/automations/application/services/approval_mode_policy.py
   - palitra-backend/src/modules/automations/application/services/automation_service.py
-  - palitra-backend/src/composition/automations/setter_notice.py
 ---
 
 An automation is a prompt the agent runs on its own, without you: on a schedule ("every Monday
@@ -266,8 +265,8 @@ Every automation has an "Approval mode", and each run gets it:
 - "Ask first" — the agent asks before each change in your accounts;
 - "Auto" — the agent carries out changes that match what people asked for on its own.
 
-A project manager and the organization's owner and admins set the mode. A new automation of
-someone who can turn on "Auto" gets "Auto", unless they choose otherwise.
+Whoever can change the automation sets the mode; who set it doesn't matter afterwards. A new
+automation gets "Auto", unless you choose otherwise.
 
 In "Auto", Palitra checks an action against the prompt of whoever last saved the name or prompt in
 the app, or, for an automation the agent created and nobody has changed that way since, against the
@@ -288,10 +287,7 @@ Nobody watches an automation's chat while it runs, so the agent can't ask you in
   wins.
 - If nobody answers within 24 hours, the action is declined and the run goes on without it.
 
-If whoever turned on "Auto" can no longer approve actions in the project, every action that needs
-approval waits for a person, and the project's managers and the organization's owner and admins get
-a notification. For "Auto" to work again, someone who can approve has to turn it on. See
-[Chats](/chat/#approve-an-agent-action) for approval cards.
+See [Chats](/chat/#approve-an-agent-action) for approval cards.
 
 ## The automation's page
 
