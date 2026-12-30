@@ -260,7 +260,8 @@ card.
   agent proposes the card "Create an event automation". You can ask for a check before running
   here and for a repeating automation.
 - **One-off.** Ask, for example, "start the campaign tomorrow at 9:00". The agent proposes the
-  card "Schedule a one-off automation".
+  card "Schedule a one-off automation". By approving it you also consent to the actions the
+  automation will perform without confirmation.
 
 ## What a run does
 
@@ -274,8 +275,9 @@ keywords"; you can ask for suggestions as well.
 Nobody watches an automation's chat while it runs, so the agent can't ask you in the moment.
 
 - Actions follow the project's tool permissions: blocked ones never run, and ones allowed without
-  approval go through without a question.
-- Any action that needs approval, and any deletion — removing entries from lists
+  approval go through without a question. So do the actions you consented to by approving a
+  one-off automation's card in chat.
+- Any other action that needs approval, and any deletion — removing entries from lists
   included — pauses the run. The run's status becomes "Awaiting approval" and you get a
   notification with the part of the report the agent has already written. Open the run's chat
   and approve or decline the card, or answer from the notification; the first answer wins.
