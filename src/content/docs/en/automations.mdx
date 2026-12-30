@@ -23,8 +23,6 @@ sources:
   - palitra-backend/src/modules/automations/application/services/once_dispatcher.py
   - palitra-frontend/components/automations/automation-dialog.en.messages.json
   - palitra-frontend/components/automations/schedule-section.tsx
-  - palitra-frontend/components/automations/allowed-actions-field.tsx
-  - palitra-frontend/components/automations/allowed-actions-field.en.messages.json
   - palitra-frontend/components/automations/once-schedule-fields.tsx
   - palitra-frontend/components/automations/once-automation-fields.tsx
   - palitra-frontend/components/automations/once-outcome-badge.en.messages.json
@@ -44,6 +42,14 @@ sources:
   - palitra-frontend/components/automations/automation-form.ts
   - palitra-frontend/components/automations/event-trigger-fields.tsx
   - palitra-frontend/components/automations/precheck-fields.tsx
+  - palitra-frontend/components/automations/advanced-section.tsx
+  - palitra-frontend/components/automations/cooldown-field.tsx
+  - palitra-frontend/components/automations/precheck-arguments-fields.tsx
+  - palitra-frontend/components/automations/precheck-condition-fields.tsx
+  - palitra-frontend/components/automations/precheck-condition.ts
+  - palitra-frontend/components/automations/precheck-trial-result.tsx
+  - palitra-frontend/components/automations/use-precheck-trial.ts
+  - palitra-frontend/lib/reference-data.ts
   - palitra-frontend/components/automations/run-status-icon.tsx
   - palitra-frontend/lib/scheduling/describe-event.ts
   - palitra-frontend/lib/scheduling/describe-event.en.messages.json
@@ -133,13 +139,15 @@ Managers have a "Actions for …" menu (⋯) on every row:
    - For "Custom (cron)" enter a "Cron expression", for example `0 9 * * 1` — every Monday at
      9:00 AM. If the expression doesn't parse, the field shows "Not a valid cron expression. Use
      five fields, e.g. “0 9 \* \* 1”."
-5. A scheduled or event automation can also have a [check before running](#check-before-running).
-6. Optionally open "Advanced":
-   - "Chat title template" — placeholders `{{name}}` and `{{date}}`; leave it empty for the
-     default title;
+5. Optionally open "Advanced":
+   - "At most once every" — for an [event](#on-an-event) automation only;
+   - "Precheck" — for a scheduled or event automation, see
+     [Check before running](#check-before-running);
+   - "Model" — the model for this automation;
    - "Max tokens" — a limit on the answer;
-   - "Model" — the model for this automation.
-7. Click "Create". From then on the automation runs by itself until you pause it.
+   - "Chat title template" — placeholders `{{name}}` and `{{date}}`; leave it empty for the
+     default title.
+6. Click "Create". From then on the automation runs by itself until you pause it.
 
 An empty required field shows "This field is required". If the model list says "Couldn’t load
 models — the automation will use the default model.", the automation still saves.
@@ -149,12 +157,12 @@ models — the automation will use the default model.", the automation still sav
 An event automation runs when something happens in the project. In the "New automation" window,
 under "When to run", pick "On an event", then the "Event":
 
-| Event                      | When it happens                                                                                                                 | Filter                            |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| "Anomaly detected"         | Palitra notices an unusual change in CPC, CTR, spend or conversions of a channel or campaign, or such an anomaly turns critical | "Campaign ID", "Minimum severity" |
-| "Connector sync completed" | A connector has loaded its data. A failed sync doesn't start the automation                                                     | "Connector"                       |
-| "Connector health changed" | A connector stops working (for example, its authorization expires) or starts working again                                      | "Connector"                       |
-| "Media plan updated"       | A media plan is created, changed or deleted                                                                                     | none                              |
+| Event                      | When it happens                                                                                                                 | Filter             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| "Anomaly detected"         | Palitra notices an unusual change in CPC, CTR, spend or conversions of a channel or campaign, or such an anomaly turns critical | "Minimum severity" |
+| "Connector sync completed" | A connector has loaded its data. A failed sync doesn't start the automation                                                     | "Connector"        |
+| "Connector health changed" | A connector stops working (for example, its authorization expires) or starts working again                                      | "Connector"        |
+| "Media plan updated"       | A media plan is created, changed or deleted                                                                                     | none               |
 
 Sync and health events come only from connectors that load data. Connectors that don't, such as
 MCP ones, never start these automations. While a broken connector stays broken, repeated checks
@@ -163,12 +171,13 @@ start no new runs.
 The filters narrow which events count:
 
 - "Connector" — one connector of the project, or "Any connector";
-- "Campaign ID" — only anomalies of this campaign; anomalies of a whole channel don't count then.
-  Leave it empty to take all;
 - "Minimum severity" — "Warning and critical" or "Critical only".
 
-"At most once every, minutes" is the pause between runs, from 15 to 10080 minutes (7 days), 60 by
-default. Events that happen during the pause start no run and are not queued. The pause starts at
+An automation the agent created with a filter on one campaign keeps that filter when it is edited
+in the window.
+
+"At most once every" under "Advanced" goes from 15 min to 7 days, 1 hour by default. If events
+come more often, the extra ones are skipped: they start no run and are not queued. The pause starts at
 a matching event even if no run follows because the check before running didn't pass. While the
 previous scheduled or event run hasn't finished, an event starts no run and no pause.
 
@@ -181,12 +190,30 @@ The check keeps an automation from running for nothing: before a scheduled or ev
 calls a read tool and starts the run only if the answer meets your condition. The check uses no
 AI. "Run now" skips it. A one-off automation has no check.
 
-1. Under "Check before running" pick a connector tool. The list shows tools allowed without
-   approval; only a tool that reads data can be saved.
-2. In "Arguments (JSON)" enter the tool's arguments, `{}` if it takes none.
-3. In "Condition (JSON)" describe the condition in the same format as monitor conditions, for
-   example `{"path": "total", "op": "gt", "value": 0}`: the `total` field of the answer is above
-   zero.
+The check is under "Advanced".
+
+1. Under "Precheck" pick a connector tool. The list shows tools allowed without approval; only a
+   tool that reads data can be saved.
+2. Fill in the tool's arguments: each has its own field, required ones are marked `*`. If Palitra
+   doesn't know the tool's arguments, an "Arguments (JSON)" field appears instead — enter a JSON
+   object there, `{}` if it takes none.
+3. Under "Condition" say what the answer must be: "Field" is the path to a value in the answer,
+   for example `totals[0].cost`, then the comparison and the "Value". The comparisons are
+   "equals", "does not equal", "greater than", "at least", "less than", "at most", "one of", "not
+   one of" (values comma-separated) and "has a value" (no value). A number in "Value" is compared
+   as a number. "Add condition" adds a row; with several rows pick "All conditions" or "Any
+   condition".
+4. Click "Check now": Palitra calls the tool, shows the "Tool answer" and, if the condition is
+   filled in, says "The condition holds" or "The condition doesn’t hold". After a check "Field"
+   suggests the answer's paths with a sample value. Every check calls the connector's tool and can
+   take up to 30 seconds.
+
+You can also write the condition in the monitor condition format: click "Edit as JSON". A
+condition the rows can't show (nested groups, for example) opens as JSON right away and is saved
+unchanged.
+
+A condition row that isn't filled in shows "Fill in the field and the value of each condition."
+on save.
 
 When you save, Palitra calls the tool once. If the call fails or the condition doesn't fit the
 answer, the automation isn't saved and the window shows why.
@@ -206,11 +233,11 @@ A one-off automation runs once at a set moment, for example "turn the campaign o
 9:00".
 
 1. In the "New automation" window, under "When to run", pick "Once".
-2. Set "Date and time" and "Time zone" (the project's time zone by default). The time must be in
-   the future and no more than a year ahead. A time the clocks skip can't be chosen.
-3. Optionally tick "Actions without confirmation": up to 20 connector actions that usually need
-   approval. When the automation runs, it performs them without asking again.
-4. Click "Create". By saving the automation you consent to the ticked actions.
+2. Under "Date and time" click "Date" and pick a day in the calendar, and set the "Time" next to
+   it. Pick the "Time zone" — the project's one by default; its search also takes the English
+   city name or the IANA zone, for example `Moscow` or `Europe/Moscow`. The time must be in the future and no more than a year
+   ahead. A time the clocks skip can't be chosen.
+3. Click "Create".
 
 Instead of a switch, a one-off automation has a status: "Waiting", "Running", "Waiting for
 approval", "Done", "Failed", "Missed" or "Cancelled". If it doesn't start within 15 minutes of the
@@ -233,8 +260,7 @@ card.
   agent proposes the card "Create an event automation". You can ask for a check before running
   here and for a repeating automation.
 - **One-off.** Ask, for example, "start the campaign tomorrow at 9:00". The agent proposes the
-  card "Schedule a one-off automation". By approving it you also consent to the actions the
-  automation will perform without confirmation.
+  card "Schedule a one-off automation".
 
 ## What a run does
 
@@ -247,8 +273,9 @@ keywords"; you can ask for suggestions as well.
 
 Nobody watches an automation's chat while it runs, so the agent can't ask you in the moment.
 
-- Actions you ticked under "Actions without confirmation" go through without a question.
-- Any other action that needs approval, and any deletion — removing entries from lists
+- Actions follow the project's tool permissions: blocked ones never run, and ones allowed without
+  approval go through without a question.
+- Any action that needs approval, and any deletion — removing entries from lists
   included — pauses the run. The run's status becomes "Awaiting approval" and you get a
   notification with the part of the report the agent has already written. Open the run's chat
   and approve or decline the card, or answer from the notification; the first answer wins.
@@ -262,8 +289,9 @@ approval cards.
 Click an automation to open its page. For a repeating or event automation the status is "Active"
 or "Paused". The page shows "Description", "Repeats", "Chat title template", "Next run" and
 "Instructions" (the prompt); an event automation shows "Trigger", with the filter and the pause
-between runs, instead of "Repeats"; a one-off automation shows "Runs" with the time zone and the
-"Actions without confirmation" list with who allowed them and when. The buttons are "Run now",
+between runs, instead of "Repeats"; a one-off automation shows "Runs" with the time zone and, if it
+was earlier allowed actions without approval, the "Actions without confirmation" list with who
+allowed them and when. The buttons are "Run now",
 "Edit" and "Delete"; "Cancel automation" for a one-off one that is waiting. "All automations"
 goes back to the list.
 
@@ -285,14 +313,15 @@ Other failed runs of these automations send no personal notification: look in "R
 
 ## Errors and messages
 
-| Message                                   | What to do                                                     |
-| ----------------------------------------- | -------------------------------------------------------------- |
-| "Couldn’t load automations"               | Click "Retry".                                                 |
-| "Couldn’t run the automation"             | Try "Run now" again.                                           |
-| "Couldn’t update the automation"          | Try pausing or resuming again.                                 |
-| "Couldn’t save the automation"            | Check the fields and click "Save" again.                       |
-| "The automation can no longer be changed" | It already started or was cancelled; the page shows its state. |
-| "Couldn’t load runs"                      | Click "Retry".                                                 |
+| Message                                     | What to do                                                     |
+| ------------------------------------------- | -------------------------------------------------------------- |
+| "Couldn’t load automations"                 | Click "Retry".                                                 |
+| "Couldn’t run the automation"               | Try "Run now" again.                                           |
+| "Couldn’t update the automation"            | Try pausing or resuming again.                                 |
+| "Couldn’t save the automation"              | Check the fields and click "Save" again.                       |
+| "The automation can no longer be changed"   | It already started or was cancelled; the page shows its state. |
+| "Couldn’t load runs"                        | Click "Retry".                                                 |
+| "Couldn’t run the check. Please try again." | Click "Check now" again.                                       |
 
 ## Related articles
 

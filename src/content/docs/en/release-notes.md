@@ -65,7 +65,6 @@ sources:
   - palitra-backend/src/modules/chat/domain/archive_limits.py
   - palitra-frontend/components/chat/chat-archive.en.messages.json
   - palitra-frontend/components/automations/automation-dialog.en.messages.json
-  - palitra-frontend/components/automations/allowed-actions-field.en.messages.json
   - palitra-frontend/components/workflow-editor/config-forms/config-forms.en.messages.json
   - palitra-backend/src/gateway/infrastructure/mcp/skills.py
   - palitra-backend/src/composition/messenger/refusal_text.py
