@@ -5,6 +5,7 @@ editions: [saas, byoc]
 sources:
   - palitra-backend/src/connectors/yandex/vendor_manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_metrika/manifest.yaml
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/connectors/yandex/yandex_metrika/extractor.py
   - palitra-backend/src/connectors/yandex/yandex_metrika/error_mapping.py
   - palitra-frontend/components/onboarding/onboarding-wizard.tsx
@@ -91,6 +92,11 @@ sources:
 - «Список целей» — цели, настроенные в счётчике;
 - «Список сегментов» — сохранённые сегменты счётчика;
 - «Сравнение периодов» — два периода рядом.
+
+Цель может считать не заявки, а нажатия: например, цель на кнопку Telegram срабатывает, даже если
+человек ничего не написал. Прежде чем выбрать цель для стратегии Яндекс Директа, агент читает её
+условие и говорит, что будет считаться конверсией. Если при оплате за конверсии вы заплатите за
+каждое нажатие, он предупредит об этом, предложит цель ближе к заявке и дождётся ответа.
 
 ## Частые проблемы
 

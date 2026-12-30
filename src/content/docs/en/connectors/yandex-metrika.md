@@ -5,6 +5,7 @@ editions: [saas, byoc]
 sources:
   - palitra-backend/src/connectors/yandex/vendor_manifest.yaml
   - palitra-backend/src/connectors/yandex/yandex_metrika/manifest.yaml
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
   - palitra-backend/src/connectors/yandex/yandex_metrika/extractor.py
   - palitra-backend/src/connectors/yandex/yandex_metrika/error_mapping.py
   - palitra-frontend/components/onboarding/onboarding-wizard.tsx
@@ -88,6 +89,11 @@ by default:
 - "List goals" — the goals set up on the counter;
 - "List segments" — the counter's saved segments;
 - "Compare periods" — two date ranges side by side.
+
+A goal may count clicks rather than requests: a goal on a Telegram button, for example, is reached
+even if the person never writes. Before choosing a goal for a Yandex Direct strategy, the agent
+reads its condition and says what will count as a conversion. If paying for conversions means
+paying for every click, it warns you, offers a goal closer to a request and waits for your answer.
 
 ## Common problems
 
