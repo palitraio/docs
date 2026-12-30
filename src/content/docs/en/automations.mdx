@@ -41,14 +41,10 @@ sources:
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
   - palitra-frontend/components/automations/automation-form.ts
   - palitra-frontend/components/automations/event-trigger-fields.tsx
-  - palitra-frontend/components/automations/precheck-fields.tsx
   - palitra-frontend/components/automations/advanced-section.tsx
   - palitra-frontend/components/automations/cooldown-field.tsx
-  - palitra-frontend/components/automations/precheck-arguments-fields.tsx
-  - palitra-frontend/components/automations/precheck-condition-fields.tsx
-  - palitra-frontend/components/automations/precheck-condition.ts
-  - palitra-frontend/components/automations/precheck-trial-result.tsx
-  - palitra-frontend/components/automations/use-precheck-trial.ts
+  - palitra-frontend/components/automations/precheck-summary.tsx
+  - palitra-frontend/components/automations/time-select.tsx
   - palitra-frontend/lib/reference-data.ts
   - palitra-frontend/components/automations/run-status-icon.tsx
   - palitra-frontend/lib/scheduling/describe-event.ts
@@ -133,15 +129,16 @@ Managers have a "Actions for …" menu (⋯) on every row:
    "Monthly" or "Custom (cron)".
    - For "Daily" and "Weekdays" (Monday to Friday) set the "Time"; for "Weekly" also the "Day";
      for "Monthly" the "Day of month", from 1 to 28. The defaults are 9:00, Monday and the 1st.
-     The time is in the project's time zone, shown under the field. An empty "Time" shows "Enter
-     a time, e.g. 09:00."
+     The "Time" is two lists: hours 00 to 23 and minutes in steps of 5. The time is in the
+     project's time zone, named under the field, for example "In the project's time zone:
+     Malaysia (GMT+8)."
    - "Hourly" runs the automation at the start of every hour.
    - For "Custom (cron)" enter a "Cron expression", for example `0 9 * * 1` — every Monday at
      9:00 AM. If the expression doesn't parse, the field shows "Not a valid cron expression. Use
      five fields, e.g. “0 9 \* \* 1”."
 5. Optionally open "Advanced":
    - "At most once every" — for an [event](#on-an-event) automation only;
-   - "Precheck" — for a scheduled or event automation, see
+   - when you edit an automation that has one, its precheck, see
      [Check before running](#check-before-running);
    - "Model" — the model for this automation;
    - "Max tokens" — a limit on the answer;
@@ -190,38 +187,14 @@ The check keeps an automation from running for nothing: before a scheduled or ev
 calls a read tool and starts the run only if the answer meets your condition. The check uses no
 AI. "Run now" skips it. A one-off automation has no check.
 
-The check is under "Advanced".
+To set or change a check, ask the agent in chat when to run, for example "run only if there was
+spend yesterday". The agent proposes a card with the check, and it applies once you approve it
+(see [Create one from chat](#create-one-from-chat)).
 
-1. Under "Precheck" pick a connector tool. The list shows tools allowed without approval; only a
-   tool that reads data can be saved.
-2. Fill in the tool's arguments: each has its own field, required ones are marked `*`. If Palitra
-   doesn't know the tool's arguments, an "Arguments (JSON)" field appears instead — enter a JSON
-   object there, `{}` if it takes none.
-3. Under "Condition" say what the answer must be: "Field" is the path to a value in the answer, for
-   example `totals[0].cost`, then the comparison and the "Value". The comparisons are "equals",
-   "does not equal", "greater than", "at least", "less than", "at most", "one of", "not one of"
-   (values comma-separated) and "has a value" (no value). "Value" is compared as the same type as
-   the tool's answer has at that field after "Check now": `123` stays text where the answer has
-   text. Without a check, `true` and `false` are booleans and numbers are numbers. A comma works as
-   a decimal point: `1,5` is 1.5. A number with thousands separators, such as `1,000` or `10,000`,
-   can't be saved: the condition shows "Write the number without separators, e.g. 1000 or 1.5." A
-   saved condition keeps its value types until you change its row. "Add condition" adds a row; with
-   several rows pick "All conditions" or "Any condition".
-4. Click "Check now": Palitra calls the tool, shows the "Tool answer" and, if the condition is
-   filled in, says "The condition holds" or "The condition doesn’t hold". After a check "Field"
-   suggests the answer's paths with a sample value. Every check calls the connector's tool and can
-   take up to 30 seconds. If you change the tool, the arguments or the condition after a check, its
-   verdict goes away until the next check; the answer stays.
-
-You can also write the condition in the monitor condition format: click "Edit as JSON". A
-condition the rows can't show (nested groups, for example) opens as JSON right away and is saved
-unchanged.
-
-A condition row that isn't filled in shows "Fill in the field and the value of each condition."
-on save.
-
-When you save, Palitra calls the tool once. If the call fails or the condition doesn't fit the
-answer, the automation isn't saved and the window shows why.
+The automation's window shows a check only when you edit the automation: under "Advanced" it reads
+"Precheck: <tool>, condition: <condition>", the condition in words, for example `cost greater
+than 0`. A more complex condition reads "set in chat". To remove the check, click "Remove" — "The
+precheck will be removed when you save." appears — and then "Save".
 
 - The condition isn't met — the run gets the status "Skipped: condition not met", with no chat and
   no notification.
@@ -238,10 +211,11 @@ A one-off automation runs once at a set moment, for example "turn the campaign o
 9:00".
 
 1. In the "New automation" window, under "When to run", pick "Once".
-2. Under "Date and time" click "Date" and pick a day in the calendar, and set the "Time" next to
-   it. Pick the "Time zone" — the project's one by default; its search also takes the English
-   city name or the IANA zone, for example `Moscow` or `Europe/Moscow`. The time must be in the future and no more than a year
-   ahead. A time the clocks skip can't be chosen.
+2. Under "Date and time" click "Date" and pick a day in the calendar, and pick the "Time" below
+   it: hours and minutes in steps of 5. Pick the "Time zone" — the project's one by default; its
+   search also takes the English city name or the IANA zone, for example `Moscow` or
+   `Europe/Moscow`. The time must be in the future and no more than a year ahead. A time the
+   clocks skip can't be chosen.
 3. Click "Create".
 
 Instead of a switch, a one-off automation has a status: "Waiting", "Running", "Waiting for
@@ -320,15 +294,14 @@ Other failed runs of these automations send no personal notification: look in "R
 
 ## Errors and messages
 
-| Message                                     | What to do                                                     |
-| ------------------------------------------- | -------------------------------------------------------------- |
-| "Couldn’t load automations"                 | Click "Retry".                                                 |
-| "Couldn’t run the automation"               | Try "Run now" again.                                           |
-| "Couldn’t update the automation"            | Try pausing or resuming again.                                 |
-| "Couldn’t save the automation"              | Check the fields and click "Save" again.                       |
-| "The automation can no longer be changed"   | It already started or was cancelled; the page shows its state. |
-| "Couldn’t load runs"                        | Click "Retry".                                                 |
-| "Couldn’t run the check. Please try again." | Click "Check now" again.                                       |
+| Message                                   | What to do                                                     |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| "Couldn’t load automations"               | Click "Retry".                                                 |
+| "Couldn’t run the automation"             | Try "Run now" again.                                           |
+| "Couldn’t update the automation"          | Try pausing or resuming again.                                 |
+| "Couldn’t save the automation"            | Check the fields and click "Save" again.                       |
+| "The automation can no longer be changed" | It already started or was cancelled; the page shows its state. |
+| "Couldn’t load runs"                      | Click "Retry".                                                 |
 
 ## Related articles
 

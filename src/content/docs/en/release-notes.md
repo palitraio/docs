@@ -69,7 +69,7 @@ sources:
   - palitra-backend/src/gateway/infrastructure/mcp/skills.py
   - palitra-backend/src/composition/messenger/refusal_text.py
   - palitra-frontend/components/automations/event-trigger-fields.tsx
-  - palitra-frontend/components/automations/precheck-fields.tsx
+  - palitra-frontend/components/automations/precheck-summary.tsx
   - palitra-backend/src/modules/automations/domain/models/event_trigger.py
   - palitra-backend/src/modules/automations/application/services/automation_runner_service.py
 ---
