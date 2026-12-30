@@ -123,6 +123,11 @@ sources:
   - palitra-frontend/components/billing/ai-refusal-notice.en.messages.json
   - palitra-frontend/lib/billing/ai-refusal.ts
   - palitra-backend/src/composition/messenger/refusal_text.py
+  - palitra-frontend/components/approvals/approval-mode-field.tsx
+  - palitra-frontend/components/approvals/use-approval-mode-access.ts
+  - palitra-frontend/components/approvals/approval-mode-field.en.messages.json
+  - palitra-backend/src/modules/approvals/domain/services/routing.py
+  - palitra-backend/src/modules/chat/application/services/approval_mode_policy.py
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -166,7 +171,8 @@ action to be approved, hollow means nothing new. A ghost icon marks an incognito
 3. Click "Send" or press Enter.
 
 "Manage" holds example changes to ad accounts (lower bids, pause campaigns). If you pick one of
-them, the new chat switches to "Ask" instead of "Auto" (the same happens when the chat is opened
+them, the new chat switches to "Ask first" instead of
+"Auto" (the same happens when the chat is opened
 from a `/chat?quick=manage` link). "Automate" holds example [automations](/automations/), such as "Every
 Monday, send me the weekly report in Telegram."
 
@@ -301,30 +307,45 @@ If the button says "Model unavailable", click "Retry loading models".
 
 ### Approval mode
 
-If you can approve actions, the composer shows "Approval mode" at the bottom left:
+At the bottom left of the composer you choose the "Approval mode":
 
-- "Ask" — "The agent asks before each change in your accounts."
+- "Ask first" — "The agent asks before each change in your accounts."
 - "Auto" — "The agent carries out changes that match your requests on its own. Deletions,
   including removing entries from lists, are always asked about."
 
-In "Auto", a short "yes" or "go ahead" allows what the agent plainly proposed in the message
-before it: the same objects, the same action and the same scale. If the agent offered several
-options and you didn't pick one, it asks.
+A project manager and the organization's owner and admins can change the mode; other members see
+it but can't switch it: "Only a project manager or above can change the approval mode." "Auto" is
+available on the Pro, Scale and Enterprise plans. In someone else's incognito chat there is no
+switch.
 
-Publishing or unpublishing an artifact and connecting a source always need your approval, in
-"Auto" too.
+A new chat of someone who can turn on "Auto" starts in "Auto", anyone else's in "Ask first". This
+includes chats started from Telegram and Slack. If you begin from an example in "Manage", it
+starts in "Ask first". You can switch the mode at any time; it applies to the whole chat. A chat
+moved to another project switches to "Ask first".
 
-A new chat starts in "Auto", or in "Ask" if you began from an example in "Manage". You can switch the mode at any time; it applies to the whole chat.
-In an incognito chat only its author can switch it.
+In "Auto", Palitra checks each action against the messages of people who can approve actions; text
+the agent wrote itself doesn't count as a request. A short "yes" or "go ahead" allows what the
+agent plainly proposed in the message before it: the same objects, the same action and the same
+scale. If the agent offered several options and you didn't pick one, it asks.
 
-"Auto" applies in a turn started by a member's message, including when the agent continues the
-turn on its own after the time or step limit. "Auto" doesn't apply in automation runs, turns
-from a messenger, monitors or background tasks.
+"Auto" also applies where you aren't watching the chat: when a monitor wakes the agent, in
+background tasks, in [automation](/automations/#approvals) runs and in turns from a messenger. A
+background agent takes the mode of the chat it was launched from and is checked against that
+chat's messages.
+
+These come as a card even in "Auto":
+
+- deletions, including removing entries from lists;
+- [changing the bidding strategy again](#changing-the-bidding-strategy-again);
+- publishing or unpublishing an artifact and connecting a source;
+- tools of external MCP servers;
+- actions in a turn started by a member who can't approve;
+- every action, once whoever turned on "Auto" can no longer approve actions in the project.
 
 For one message of yours, "Auto" and "Allow in this chat" approve at most 50 actions (the
 default). The limit counts the whole message, automatic continuations of the turn included. After
 that every action comes as a card until you send a new message; then "Auto" approves on its own
-again.
+again. "Allow in this chat" applies only in a turn started by a member's message in Palitra.
 
 ## Commands and triggers
 
@@ -488,8 +509,8 @@ What you can do:
 
 The arrow is not offered for every action. Right after you click, the buttons give way to
 "Approving…" or "Rejecting…" until the agent goes on. After a
-decision the card is marked "Approved" or "Rejected"; a rejected step stays in the agent's answer. A decision made without asking is labelled "allowed in chat",
-"auto mode" or "allowed when the task was set up".
+decision the card is marked "Approved" or "Rejected"; a rejected step stays in the agent's answer. A decision made without asking is labelled "allowed in chat" or
+"auto mode".
 
 ### Why the agent asks
 
@@ -518,15 +539,18 @@ sites, callouts and the like) will still be asked about each time."
 ### Changing the bidding strategy again
 
 After a change, a Yandex Direct campaign's strategy learns anew and can't be judged for 7–14 days. So
-changing it again within 7 days always waits for a person's decision, even in "Auto", with "Allow in
-this chat" or with "Always allow". The card says which strategy the campaign moves from and to, and
+changing it again too soon always waits for a person's decision, even in "Auto", with "Allow in
+this chat" or with "Always allow". The period is 7 days by default; you set it in the
+[connector's guardrails](/connectors/yandex-direct/#guardrails), where you can also lift the
+restriction. The card says which strategy the campaign moves from and to, and
 when the strategy was last changed. If that date can't be found out, the agent asks too. The first
 change follows the usual permissions.
 
 A change made in the Direct account is taken into account from the next day.
 
 For campaign edits, the note in the "Allow…" menu and in the "Always allow" confirmation covers the
-strategy too: "Changing the bidding strategy again within 7 days and removing entries from lists
+strategy too: "Changing the bidding strategy again within the days set in the connector's guardrails (7 unless
+changed) and removing entries from lists
 (negative keywords, excluded sites, callouts and the like) will still be asked about each time."
 
 ### A batch of ads
@@ -660,7 +684,8 @@ Palitra", and sometimes a tip appears under it by itself. There are two tips:
   the "Context" meter has reached 65%. "Continue in a new chat" opens a new chat with a request to
   read this one already in the composer: add your task and send it. In an incognito chat this tip
   doesn't appear.
-- "Tired of confirming every action?" — when the chat is in "Ask" and 5 or more actions were
+- "Tired of confirming every action?" — when the chat is in "Ask first"
+  and 5 or more actions were
   approved or rejected in it within 24 hours. Only people who can approve actions see it. "Turn on
   Auto" switches the [approval mode](#approval-mode); a card that is already open still needs your
   decision.

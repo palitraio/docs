@@ -33,6 +33,7 @@ sources:
   - palitra-backend/src/modules/notifications/infrastructure/channels/slack/pairing.py
   - palitra-backend/src/composition/messenger/routing.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+  - palitra-backend/src/composition/approvals/setter_notice.py
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -139,6 +140,11 @@ Slack или на почту. Уведомления внутри самой П�
 
 События о мониторах, «Компьютер не в сети» и события разовых автоматизаций приходят только вам —
 автору монитора или автоматизации, поэтому для групп их выбрать нельзя.
+
+Если тот, кто включил «Авто» у автоматизации или воркфлоу, больше не может одобрять действия в
+проекте, менеджеры проекта, владелец и администраторы организации получают уведомление об этом. Оно
+приходит по настройкам событий «Автоматизация ждёт подтверждения» и «Воркфлоу ожидает
+подтверждения».
 
 ## Привязать группу Telegram
 

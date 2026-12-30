@@ -33,6 +33,7 @@ sources:
   - palitra-backend/src/modules/notifications/infrastructure/channels/slack/pairing.py
   - palitra-backend/src/composition/messenger/routing.py
   - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+  - palitra-backend/src/composition/approvals/setter_notice.py
 ---
 
 import Screenshot from "@/components/Screenshot.astro";
@@ -135,6 +136,11 @@ The events you can pick:
 
 Monitor events, "Computer offline" and one-off automation events go to you alone, as the author
 of the monitor or automation, so they can't be picked for groups.
+
+If whoever turned on "Auto" for an automation or a workflow can no longer approve actions in the
+project, the project's managers and the organization's owner and admins get a notification about
+it. It follows the settings of the "Automation awaiting approval" and "Workflow awaiting approval"
+events.
 
 ## Bind a Telegram group
 

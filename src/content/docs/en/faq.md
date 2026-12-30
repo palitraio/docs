@@ -17,6 +17,7 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/_list_ops.py
   - palitra-frontend/app/[locale]/(app)/chat/page.tsx
   - palitra-frontend/app/[locale]/(app)/chat/[chatId]/page.tsx
+  - palitra-frontend/components/approvals/approval-mode-field.en.messages.json
 ---
 
 ## Can I skip steps in the setup wizard?
@@ -36,7 +37,7 @@ No: the agent changes your ad accounts only when you ask. If you can approve act
 opens in "Auto" mode, and the agent carries out changes that match your requests on its own. It
 always asks about deletions, including removing entries from lists, and deleting campaigns, ad
 groups and ads is off in the connector's guardrails anyway. To have the agent ask before every
-change, choose "Ask" in the "Approval mode" menu of the chat input. The agent adds negative keywords and
+change, choose "Ask first" in the "Approval mode" menu of the chat input. The agent adds negative keywords and
 excluded sites to the current list and doesn't overwrite it unless you explicitly ask to replace
 the whole list. See [For project managers](/getting-started/manager/).
 
