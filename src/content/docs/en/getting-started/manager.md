@@ -28,6 +28,7 @@ sources:
   - palitra-frontend/components/onboarding/tour/tour-provider.tsx
   - palitra-frontend/components/onboarding/getting-started-card.en.messages.json
   - palitra-frontend/components/onboarding/tour/tour.en.messages.json
+  - palitra-frontend/components/approvals/approval-mode-field.en.messages.json
 ---
 
 This article is for people who run a project: they talk to the agent, connect ad accounts and
@@ -111,9 +112,9 @@ Some actions have an arrow next to "Approve" with two more options:
 Removing entries from lists, such as negative keywords or excluded sites in Yandex Direct, is
 still asked about every time, even when the action is allowed.
 
-If you can approve actions, you can choose the "Approval mode" in the input box:
+In the input box you choose the "Approval mode"; a new chat starts in "Auto":
 
-- "Ask" — the agent asks before each change in your accounts;
+- "Ask first" — the agent asks before each change in your accounts;
 - "Auto" — the agent carries out changes that match your requests on its own. It always asks
   about deletions, including removing entries from lists.
 

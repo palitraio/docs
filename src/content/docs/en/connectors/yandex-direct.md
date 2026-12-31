@@ -45,6 +45,7 @@ sources:
   - palitra-frontend/components/connectors/use-connector-copy.en.messages.json
   - palitra-frontend/lib/connectors/tool-title.ts
   - palitra-frontend/components/connectors/credentials-list.en.messages.json
+  - palitra-backend/src/connectors/_base/guardrails.py
 ---
 
 The Yandex.Direct connector loads your campaign statistics into Palitra and gives the agent
@@ -204,7 +205,11 @@ The "Guardrails" step sets safety limits for the agent's actions:
   always lower a budget or a bid. If the loaded data falls short on impressions, clicks or spend,
   Palitra checks a fresh report from Direct;
 - "Maximum paused ratio" — the agent will not pause more than this share of active campaigns,
-  ads or keywords.
+  ads or keywords;
+- "Strategy changes" — the field "Switch the strategy again without a person only after N days",
+  from 1 to 30, 7 by default. Changing a campaign's strategy again sooner waits for a person in
+  every [approval mode](/chat/#approval-mode). An empty field lifts the restriction: the wizard's
+  last step shows it as "any time".
 
 The budget change limit and the budget bounds also apply to the shared account's daily limit. The
 agent can't remove that limit while a maximum daily budget or a budget change limit is set. Both
