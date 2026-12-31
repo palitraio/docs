@@ -206,7 +206,8 @@ The "Guardrails" step sets safety limits for the agent's actions:
   always lower a budget or a bid. If the loaded data falls short on impressions, clicks or spend,
   Palitra checks a fresh report from Direct;
 - "Maximum paused ratio" — the agent will not pause more than this share of active campaigns,
-  ads or keywords;
+  ads or keywords within 24 hours. Those paused earlier do not count, and several pauses in a row add
+  up. The agent never pauses the last running campaign, whatever the value;
 - "Strategy changes" — the field "Switch the strategy again without a person only after N days",
   from 1 to 30, 7 by default. Changing a campaign's strategy again sooner waits for a person in
   every [approval mode](/chat/#approval-mode). An empty field lifts the restriction: the wizard's

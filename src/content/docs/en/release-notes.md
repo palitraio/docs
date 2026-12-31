@@ -101,6 +101,9 @@ so some of the latest ones may not be available yet.
 - **The repeated strategy switch period is configurable.** The Yandex Direct guardrails set after how
   many days a campaign's strategy can be switched again without a person: 1 to 30, 7 by default.
   [Learn more](/connectors/yandex-direct/#guardrails)
+- **Campaigns paused long ago no longer block new pauses.** The Yandex Direct guardrail "Maximum
+  paused ratio" now counts only what Palitra paused within the last 24 hours, not every paused
+  campaign, ad and keyword. [Learn more](/connectors/yandex-direct/#guardrails)
 - **Event automations and a check before running.** An automation can now start when an anomaly is
   detected, a connector sync completes, a connector's health changes or a media plan is updated,
   with a filter and a pause between runs. Scheduled and event runs can have a check: the run starts
