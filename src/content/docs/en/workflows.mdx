@@ -57,6 +57,7 @@ sources:
   - palitra-backend/src/composition/chat/workflow_catalog.py
   - palitra-frontend/components/workflow-editor/config-forms/EventTriggerForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/WebhookTriggerForm.tsx
+  - palitra-backend/src/modules/workflow_engine/application/services/webhook_respond_service.py
   - palitra-frontend/components/workflow-editor/config-forms/SubWorkflowTriggerForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/NotificationForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/ConnectorActionForm.tsx
@@ -413,7 +414,11 @@ trigger's "Output" panel; reference them as `$event.<field>`.
 - "Authentication": "None", "Basic Auth" (username and password) or "Header Auth" (header name
   and value).
 - "Response Code" is the HTTP code the caller gets.
-- "Respond": "Immediately" or "When Last Node Finishes".
+- "Respond": "Immediately" or "When Last Node Finishes". In the second case the caller gets the
+  last step's output as JSON: one item as an object, several items as a list, and an empty list
+  if the step returned nothing. This lets you answer a Telegram bot right in the webhook: end the
+  workflow with a step that returns one item with the fields `method` (for example,
+  `sendMessage`), `chat_id` and `text`.
 
 The production webhook URL only receives events while the workflow is enabled. To test the
 webhook before enabling it, click "Listen for test event": Palitra shows a test address ("Copy
