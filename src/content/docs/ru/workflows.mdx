@@ -57,6 +57,7 @@ sources:
   - palitra-backend/src/composition/chat/workflow_catalog.py
   - palitra-frontend/components/workflow-editor/config-forms/EventTriggerForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/WebhookTriggerForm.tsx
+  - palitra-backend/src/modules/workflow_engine/application/services/webhook_respond_service.py
   - palitra-frontend/components/workflow-editor/config-forms/SubWorkflowTriggerForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/NotificationForm.tsx
   - palitra-frontend/components/workflow-editor/config-forms/ConnectorActionForm.tsx
@@ -414,7 +415,11 @@ import Screenshot from "@/components/Screenshot.astro";
 - «Аутентификация» — «Нет», «Basic Auth» (имя пользователя и пароль) или «Header Auth» (имя и
   значение заголовка).
 - «Код ответа» — HTTP-код, который получит вызывающая система.
-- «Отвечать» — «Сразу» или «После завершения последнего узла».
+- «Отвечать» — «Сразу» или «После завершения последнего узла». Во втором случае вызывающая
+  система получит выход последнего шага в JSON: один элемент — объектом, несколько — списком, а
+  если шаг ничего не вернул — пустой список. Так можно ответить Telegram-боту прямо в вебхуке:
+  последний шаг должен вернуть один элемент с полями `method` (например, `sendMessage`), `chat_id`
+  и `text`.
 
 Продакшн-адрес вебхука принимает события только пока воркфлоу включён. Чтобы проверить вебхук
 до включения, нажмите «Слушать тестовое событие»: Палитра покажет тестовый адрес («Скопировать
