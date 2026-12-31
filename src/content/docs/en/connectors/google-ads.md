@@ -131,7 +131,8 @@ addresses, or call recordings: Palitra removes them from Google's answers.
 The "Guardrails" step sets safe limits for the agent's actions. Amounts are in the account's
 currency:
 
-- "Change limits": how much one action can change a budget, a bid and a bid modifier. Palitra adds up
+- "Change limits": how much one action can change a budget, a bid and a bid modifier:
+  from 0 to 1000%, and an empty field removes the limit. Palitra adds up
   the changes made through it in the last 24 hours, so several small steps cannot get around the limit;
 - "Budget bounds": the minimum and maximum daily budget;
 - "Bid caps": "Maximum bid" and "Maximum bid modifier";

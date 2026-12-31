@@ -175,7 +175,8 @@ are set, and deletion, archiving and fund transfers are off.
 
 - "Change limits" — "Max budget change per action" and "Max bid change per action" for
   campaigns and ad groups. The change is measured from the current value in the cabinet, and
-  several changes to the same item within 24 hours add up.
+  several changes to the same item within 24 hours add up. A limit is from 0 to 1000%, and an
+  empty field removes it.
 - "Budget bounds" — the minimum and maximum daily budget. With a maximum daily budget set, the
   agent cannot remove the daily budget limit.
 - "Bid caps" — "Maximum bid": the agent will not set a bid above this value, including when it

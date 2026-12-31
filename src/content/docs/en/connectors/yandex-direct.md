@@ -196,7 +196,8 @@ card.
 
 The "Guardrails" step sets safety limits for the agent's actions:
 
-- "Change limits" — how much one action can change a budget, a bid or a bid adjustment;
+- "Change limits" — how much one action can change a budget, a bid or a bid adjustment:
+  from 0 to 1000%, and an empty field removes the limit;
 - "Budget bounds" — the minimum and maximum daily budget;
 - "Bid caps" — "Maximum bid" and "Maximum bid modifier": the agent will not set a bid or a bid
   adjustment above these values. No caps are set by default;
