@@ -15,6 +15,7 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/_report_only_campaigns.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/set_account_daily_budget.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/set_budget.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/update_ads.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/search_audience_interests.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/add_retargeting_list.py
@@ -201,7 +202,10 @@ sources:
 На шаге «Ограничения» задаются безопасные пределы для действий агента:
 
 - «Лимиты изменений» — насколько одно действие может менять бюджет, ставку и корректировку
-  ставки: от 0 до 1000%, пустое поле снимает лимит;
+  ставки: от 0 до 1000%, пустое поле снимает лимит. Изменения одного значения за 24 часа
+  складываются. Если агент меняет бюджеты нескольких кампаний, те, что выходят за лимит, останутся
+  прежними, а остальные изменятся. Агент назовёт допустимый сейчас бюджет и время, с которого
+  изменение уложится в лимит;
 - «Границы бюджета» — минимальный и максимальный дневной бюджет;
 - «Потолки ставок» — «Максимальная ставка» и «Максимальная корректировка ставки»: агент не
   поставит ставку или корректировку ставки выше этих значений. По умолчанию потолки не заданы;
