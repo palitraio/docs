@@ -75,6 +75,7 @@ export const SIDEBAR = [
     ],
   },
   "chat",
+  "bots",
   "workflows",
   "automations",
   "artifacts",

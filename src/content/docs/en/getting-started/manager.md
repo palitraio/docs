@@ -79,6 +79,7 @@ The organization's owner and admins can change any project, just like a manager.
 You pick a project in the list at the top of the sidebar. Below it are the project's sections:
 
 - "Chats"
+- "Bots"
 - "Artifacts"
 - "Workflows"
 - "Connectors"

@@ -132,9 +132,16 @@ The events you can pick:
 - "Automation failed": a one-off automation couldn't start, or its run failed partway
 - "Automation awaiting approval": a one-off automation's run is waiting for someone to approve an
   action in its chat; the notice links to that chat and carries what the agent has written so far
+- "A bot asked a question", "A bot posted": a [bot](/bots/) asks its owner something or sends a
+  report; the notice links to the chat
+- "A bot was turned off": a bot stopped running because its owner is no longer a project manager;
+  project managers receive it
 
-Monitor events, "Computer offline" and one-off automation events go to you alone, as the author
-of the monitor or automation, so they can't be picked for groups.
+A bot's owner also gets "Automation awaiting approval" and "Automation failed" about the bot's
+runs.
+
+Monitor events, "Computer offline", automation events and bot events go only to the people they
+concern, so they can't be picked for groups.
 
 ## Bind a Telegram group
 
@@ -162,7 +169,7 @@ routing."
 
 ### Choose events for a group
 
-A group's card lists "Events posted to this group". Monitor events, one-off automation events and
+A group's card lists "Events posted to this group". Monitor events, automation events, bot events and
 "Computer offline" are not on it: they are personal and never reach a group.
 
 1. Tick the events you want.
