@@ -15,6 +15,7 @@ sources:
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/_report_only_campaigns.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/create_ads.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/set_account_daily_budget.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/set_budget.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/update_ads.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/search_audience_interests.py
   - palitra-backend/src/connectors/yandex/yandex_direct/tools/add_retargeting_list.py
@@ -197,7 +198,10 @@ card.
 The "Guardrails" step sets safety limits for the agent's actions:
 
 - "Change limits" — how much one action can change a budget, a bid or a bid adjustment:
-  from 0 to 1000%, and an empty field removes the limit;
+  from 0 to 1000%, and an empty field removes the limit. Changes to the same value within 24 hours
+  add up. When the agent changes the budgets of several campaigns, those over the limit keep their
+  budget and the others are changed. The agent names the budget allowed now and the time from which
+  the change fits the limit;
 - "Budget bounds" — the minimum and maximum daily budget;
 - "Bid caps" — "Maximum bid" and "Maximum bid modifier": the agent will not set a bid or a bid
   adjustment above these values. No caps are set by default;
