@@ -54,6 +54,7 @@ sources:
   - palitra-backend/src/modules/automations/domain/services/event_matching.py
   - palitra-backend/src/composition/automations/precheck.py
   - palitra-backend/src/composition/automations/wiring.py
+  - palitra-backend/src/modules/automations/application/services/stuck_run_sweeper.py
   - palitra-backend/src/core/config.py
   - palitra-frontend/components/approvals/approval-mode-field.tsx
   - palitra-frontend/components/approvals/use-approval-mode-access.ts
@@ -61,6 +62,8 @@ sources:
   - palitra-backend/src/modules/approvals/domain/services/routing.py
   - palitra-backend/src/modules/automations/application/services/approval_mode_policy.py
   - palitra-backend/src/modules/automations/application/services/automation_service.py
+  - palitra-frontend/components/bots/bot-automations-tab.tsx
+  - palitra-frontend/components/automations/results-to-field.tsx
 ---
 
 An automation is a prompt the agent runs on its own, without you: on a schedule ("every Monday
@@ -70,6 +73,9 @@ you can open to read what the agent did.
 
 Automations are in the "Automations" section of the sidebar, after "Workflows". Shortcut: `⌘U`
 (on Windows and Linux, `Ctrl+U`).
+
+An automation can belong to a [bot](/bots/): its runs then go as the bot, see
+[Bot automations](#bot-automations).
 
 ## Plans and roles
 
@@ -251,6 +257,21 @@ card.
 An automation created from a chat takes that chat's mode. In "Auto" its actions are checked against
 the messages of the chat where you asked for it, not against the prompt the agent wrote.
 
+## Bot automations
+
+On a bot's page, the "Automations" tab lists what starts the bot; managers add one with "New
+automation". It differs from an ordinary automation:
+
+- it runs on a schedule or an event, not once;
+- it has no approval mode of its own: the bot's mode applies;
+- "Where to write" chooses the chat of a run: "New chat" (the default) or "The bot's latest chat",
+  where a run waits its turn;
+- on a schedule a bot runs at most once an hour. A more frequent schedule is refused: "A bot runs
+  at most once an hour. Pick a less frequent schedule."
+
+The plan must include both [bots](/bots/) and automations. Notifications about a bot's runs go to
+the bot's owner.
+
 ## What a run does
 
 A run writes its report first. If the prompt asks to check, analyse or suggest, the agent changes
@@ -302,7 +323,8 @@ goes back to the list.
 
 For managers, "History" lists every run with its date and a status icon: completed, failed,
 running, waiting for approval or skipped by the check. Click a run to open its chat; a skipped
-run has no chat. With no runs you'll see "No runs yet".
+run has no chat. With no runs you'll see "No runs yet". A run that stopped without finishing
+(nothing works in its chat any more) is marked failed about two hours after it started.
 
 ## Notifications
 

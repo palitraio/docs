@@ -1,0 +1,197 @@
+---
+title: Bots
+description: Agents with a standing job. How to create a bot, what it does on its own, where it waits for you, memory, approvals, roles and plans.
+editions: [saas, byoc]
+sources:
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/bots/(list)/layout.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/bots/(list)/page.tsx
+  - palitra-frontend/app/[locale]/(app)/projects/[projectId]/bots/[botId]/page.tsx
+  - palitra-frontend/components/bots/bots-list-shell.tsx
+  - palitra-frontend/components/bots/bots-page.en.messages.json
+  - palitra-frontend/components/bots/bot-list.tsx
+  - palitra-frontend/components/bots/bot-form-dialog.tsx
+  - palitra-frontend/components/bots/bot-fields.tsx
+  - palitra-frontend/components/bots/bot-form.en.messages.json
+  - palitra-frontend/components/bots/bot-detail.tsx
+  - palitra-frontend/components/bots/bot-detail.en.messages.json
+  - palitra-frontend/components/bots/bot-settings.tsx
+  - palitra-frontend/components/bots/bot-chats-tab.tsx
+  - palitra-frontend/components/bots/bot-automations-tab.tsx
+  - palitra-frontend/components/bots/bot-runs-tab.tsx
+  - palitra-frontend/components/bots/bot-memory-tab.tsx
+  - palitra-frontend/components/bots/needs-you-list.tsx
+  - palitra-frontend/components/bots/needs-you-item.tsx
+  - palitra-frontend/components/bots/needs-you.en.messages.json
+  - palitra-frontend/components/chat/BotRunRow.tsx
+  - palitra-frontend/components/layout/AppSidebar.tsx
+  - palitra-frontend/components/layout/app-sidebar.en.messages.json
+  - palitra-backend/src/modules/bots/api/bot_router.py
+  - palitra-backend/src/modules/bots/domain/services/authz.py
+  - palitra-backend/src/modules/bots/application/services/bot_service.py
+  - palitra-backend/src/modules/bots/application/services/bot_memory_service.py
+  - palitra-backend/src/modules/chat/application/services/background_agent_service.py
+  - palitra-backend/src/modules/bots/application/services/needs_you_service.py
+  - palitra-backend/src/modules/bots/application/services/question_service.py
+  - palitra-backend/src/modules/bots/application/services/bot_activity_service.py
+  - palitra-backend/src/capabilities/declarations/bots.py
+  - palitra-backend/src/capabilities/declarations/_support.py
+  - palitra-backend/src/composition/bots/notice.py
+  - palitra-backend/src/composition/bots/runs.py
+  - palitra-backend/src/modules/chat/domain/services/bot_prompt.py
+  - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+  - palitra-backend/src/core/config.py
+---
+
+A bot is an agent with a standing job in a project: it has a purpose, instructions, memory, a
+schedule and its own chats. It looks at your ad accounts on its own, asks you when a decision is
+needed and sends reports. Every project member sees the project's bots.
+
+The "Bots" section is in the sidebar right below "Chats". Shortcut: `⌘O` (on Windows and Linux,
+`Ctrl+O`). The number next to the section name is how much is waiting on you in all: changes you
+can approve and open questions from bots.
+
+## Plans and roles
+
+Bots are available on the Pro, Scale and Enterprise plans. A project can have up to 5 bots on Pro,
+20 on Scale and any number on Enterprise; Starter has no bots. The trial runs on Scale, so bots
+work during it.
+
+| Action                                                     | Who can                                       |
+| ---------------------------------------------------------- | --------------------------------------------- |
+| See bots, their chats, runs, memory and "Needs you"        | every project member                          |
+| Open a new chat with a bot and answer its question         | every project member                          |
+| Approve or reject a change                                 | whoever can approve actions in chat           |
+| Create, edit, enable and delete a bot, run it, edit memory | project manager, organization owner and admin |
+
+If the plan no longer includes bots, they don't run; you can view and delete them, and they work
+again after you move to a plan that includes them. If a project has more bots than the plan
+allows, the bots created last are turned off at their next run. Bots are not deleted.
+
+## Create a bot
+
+1. Open "Bots" and click "New bot".
+2. Fill in "Name" and "Who it is and what it does", and optionally "Avatar", "Model" and the
+   ["Approval mode"](#approvals).
+3. Click "Create". The bot's page opens; add its schedule and events there.
+
+When the plan's limit is reached, the "New bot" button is disabled and the text under it says how
+many bots a project may have.
+
+## Bot settings
+
+On the "Settings" tab a manager changes:
+
+- "Who it is" — avatar, name, purpose and instructions;
+- "Role" — "Watches", "Does" and "Reports";
+- "Access" — skills and [connectors](#the-bots-connectors);
+- "Running" — model, "Owner", approval mode and the "Bot is on" switch.
+
+### The owner
+
+The owner is the person the bot runs as: changes and AI spend are recorded on them, and they get
+the bot's notifications. At first that is whoever created the bot. Only a project manager, or the
+organization's owner or admin, can own a bot.
+
+If the owner stops being a manager or their account is deleted, the bot is turned off at its next
+run and the project's managers get the "A bot was turned off" notification. Until a new owner is
+set the bot can't be turned on: pick an "Owner" and turn the bot on.
+
+### The bot's connectors
+
+With nothing selected under "Connectors", the bot may use all of the project's connectors. With
+some selected, the bot's chats can't call the tools of the others: not directly, not in the
+background, and not through monitors or workflows. Nor can such a chat create an automation: its
+runs would not be limited to the bot's connectors. A bot's automations are created on its page,
+in the "Automations" tab. This does not restrict reading the data loaded into the project
+(analytics and data queries), the list of connectors and their uploads, or the event registry.
+
+## Runs
+
+A run is an ordinary agent turn in one of the bot's chats. It starts from:
+
+- the bot's automations, on a schedule or an event, see
+  [Bot automations](/automations/#bot-automations);
+- "Run now" on the bot's page: the bot gets the task to do its work now. While the previous such
+  run is still going, a new one doesn't start: "Its previous run is still going."
+
+At the start of a run the bot reads its instructions and memory and sees what is already waiting
+for a person and what people rejected in the last 30 days, with their notes, so it doesn't
+propose it again without a new reason. In the chat a run begins with a "Bot run" row: click it to
+see the task the bot got.
+
+The "Runs" tab lists runs with their status ("Running", "Awaiting approval", "Done",
+"Skipped: condition not met", "Failed"), how they started ("On schedule", "On event", "By hand"),
+their cost and a link to the chat.
+
+## Chats
+
+The "Chats" tab has all of the bot's chats; run chats are marked with how the bot was started.
+"New chat" opens a conversation with the bot: it answers with its instructions, memory and
+connectors.
+
+## Approvals
+
+Every bot has an approval mode:
+
+- "Ask first" — every change in your accounts waits for a person to approve it;
+- "Auto" — the bot carries out, on its own, changes that match its purpose and instructions as a
+  person saved them, and what people wrote in the run's chat. The bot's memory grants nothing.
+
+A run is in "Auto" only when both the bot and the run's chat are. Only a project manager or above
+can turn "Auto" on; members below manager always work in "Ask first". Deletions and other actions
+that always wait for a person wait here too, and connector guardrails apply in both modes.
+
+A change that waits for a person pauses the run. If nobody decides within a day, it is rejected
+and the run goes on without it.
+
+## Needs you
+
+The "Needs you" tab is on the "Bots" page (all the project's bots, with a bot filter) and on each
+bot's page. It holds:
+
+- changes waiting for approval: what will change, when it was prepared and when it rejects itself.
+  Click "Approve" or "Reject"; for a deletion Palitra asks again. If you may not decide, it says
+  "A project manager decides this.";
+- questions from bots: click "Answer" and write in the chat. The next message any project member
+  writes in that chat is the answer.
+
+A chat holds one open question: a new question replaces the earlier one.
+
+## Memory
+
+Memory is the bot's notes: it rewrites them itself as it runs and reads them as notes, not
+instructions. On the "Memory" tab a manager can correct the text and click "Save memory". Memory
+is at most 8000 characters.
+
+From a bot's chat, memory also changes only at a manager's request. "Change history" lists every
+version and who wrote it: "The bot", "The bot, from a chat" or "By hand". "Roll back" saves an
+older version as a new one.
+
+## Reports and notifications
+
+A bot can send its owner a report or ask a question. From a bot's chat it does so only at a
+manager's request, as with memory. The "A bot asked a question" and "A bot posted" notifications
+open the chat; "A bot was turned off" opens the bot's page. The owner is
+also told about a bot run that waits for approval or failed: that notification opens the run's chat,
+or the bot's page when the run has no chat. Choose where they arrive in
+[Notifications](/project-settings/notifications/).
+
+## Cost
+
+The list shows each bot's AI cost over 30 days, for its chats, run chats and the background
+agents started from them, in US dollars. A background agent started from a bot's chat also uses
+only the bot's connectors. The
+cost of a deleted chat drops out of the total. In "Runs", a run that wrote into the bot's shared
+chat shows "—" instead of an amount.
+
+## Delete a bot
+
+On the bot's page click the trash icon and confirm. The bot, its automations and its memory
+history are deleted; its chats stay in the project as ordinary chats, without the bot's
+connector limits, and no longer count toward any bot's cost.
+
+## Related articles
+
+- [Automations](/automations/)
+- [Chats](/chat/)
+- [Notifications](/project-settings/notifications/)
