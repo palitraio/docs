@@ -29,6 +29,7 @@ sources:
   - palitra-backend/src/modules/bots/domain/services/authz.py
   - palitra-backend/src/modules/bots/application/services/bot_service.py
   - palitra-backend/src/modules/bots/application/services/bot_memory_service.py
+  - palitra-backend/src/modules/chat/application/services/background_agent_service.py
   - palitra-backend/src/modules/bots/application/services/needs_you_service.py
   - palitra-backend/src/modules/bots/application/services/question_service.py
   - palitra-backend/src/modules/bots/application/services/bot_activity_service.py
@@ -167,22 +168,26 @@ older version as a new one.
 
 ## Reports and notifications
 
-A bot can send its owner a report or ask a question. The "A bot asked a question" and "A bot
-posted" notifications open the chat; "A bot was turned off" opens the bot's page. The owner is
+A bot can send its owner a report or ask a question. From a bot's chat it does so only at a
+manager's request, as with memory. The "A bot asked a question" and "A bot posted" notifications
+open the chat; "A bot was turned off" opens the bot's page. The owner is
 also told about a bot run that waits for approval or failed: that notification opens the run's chat,
 or the bot's page when the run has no chat. Choose where they arrive in
 [Notifications](/project-settings/notifications/).
 
 ## Cost
 
-The list shows each bot's AI cost over 30 days, for its chats and run chats, in US dollars. The
+The list shows each bot's AI cost over 30 days, for its chats, run chats and the background
+agents started from them, in US dollars. A background agent started from a bot's chat also uses
+only the bot's connectors. The
 cost of a deleted chat drops out of the total. In "Runs", a run that wrote into the bot's shared
 chat shows "—" instead of an amount.
 
 ## Delete a bot
 
 On the bot's page click the trash icon and confirm. The bot, its automations and its memory
-history are deleted; its chats stay in the project.
+history are deleted; its chats stay in the project as ordinary chats, without the bot's
+connector limits, and no longer count toward any bot's cost.
 
 ## Related articles
 

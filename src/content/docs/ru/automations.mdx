@@ -54,6 +54,7 @@ sources:
   - palitra-backend/src/modules/automations/domain/services/event_matching.py
   - palitra-backend/src/composition/automations/precheck.py
   - palitra-backend/src/composition/automations/wiring.py
+  - palitra-backend/src/modules/automations/application/services/stuck_run_sweeper.py
   - palitra-backend/src/core/config.py
   - palitra-frontend/components/approvals/approval-mode-field.tsx
   - palitra-frontend/components/approvals/use-approval-mode-access.ts
@@ -336,7 +337,8 @@ sources:
 Менеджерам в разделе «История» видны все запуски с датой и значком статуса: выполнен, ошибка, идёт,
 ждёт одобрения или пропущен проверкой. Нажмите на запуск, чтобы открыть его чат; у пропущенного
 запуска чата нет. Если запусков ещё не было — «Запусков
-ещё не было».
+ещё не было». Запуск, который остановился, не закончив работу (в его чате больше ничего не
+выполняется), отмечается ошибкой примерно через два часа после начала.
 
 ## Уведомления
 

@@ -54,6 +54,7 @@ sources:
   - palitra-backend/src/modules/automations/domain/services/event_matching.py
   - palitra-backend/src/composition/automations/precheck.py
   - palitra-backend/src/composition/automations/wiring.py
+  - palitra-backend/src/modules/automations/application/services/stuck_run_sweeper.py
   - palitra-backend/src/core/config.py
   - palitra-frontend/components/approvals/approval-mode-field.tsx
   - palitra-frontend/components/approvals/use-approval-mode-access.ts
@@ -322,7 +323,8 @@ goes back to the list.
 
 For managers, "History" lists every run with its date and a status icon: completed, failed,
 running, waiting for approval or skipped by the check. Click a run to open its chat; a skipped
-run has no chat. With no runs you'll see "No runs yet".
+run has no chat. With no runs you'll see "No runs yet". A run that stopped without finishing
+(nothing works in its chat any more) is marked failed about two hours after it started.
 
 ## Notifications
 
