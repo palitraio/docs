@@ -306,6 +306,22 @@ filled in wrongly, Palitra refuses the whole list. Events can't be sent to anoth
 The step doesn't use the webhook key, so rotating the key doesn't affect it. "Execute step"
 sends the events for real; a trial run of the workflow skips the step.
 
+### Send a file
+
+Some services accept data only as a file: Yandex Metrica takes offline conversions this way. An
+"HTTP Request" step sends the file:
+
+1. Choose the `POST` method and enter the address.
+2. In "Body Content Type", choose "Form Data".
+3. Fill in "File name", such as `conversions.csv`, and "File content": text or an expression, such
+   as `{{ $json.csv }}` when the previous step returned the file's text in the `csv` field.
+4. If the service needs other fields too, list them in "Form fields (JSON)":
+   `{"comment": "January"}`.
+
+"File type" can stay blank: Palitra works it out from the name. Change "File field name" only if the
+service expects something other than `file`. Don't add a `Content-Type` header: Palitra sets it
+itself. If the file's content turns out empty, the step fails and sends nothing.
+
 ## Expressions
 
 An expression fills a field with data the workflow has by this step. It goes inside double curly
