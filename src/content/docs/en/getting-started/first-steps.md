@@ -20,6 +20,9 @@ sources:
   - palitra-frontend/components/onboarding/steps/step-attribution.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-media-plan.tsx
   - palitra-frontend/components/onboarding/steps/step-media-plan.en.messages.json
+  - palitra-frontend/components/onboarding/steps/step-first-bot.tsx
+  - palitra-frontend/components/onboarding/steps/step-first-bot.en.messages.json
+  - palitra-frontend/components/onboarding/use-first-bots.ts
   - palitra-frontend/components/onboarding/steps/step-invite.en.messages.json
   - palitra-frontend/components/onboarding/steps/step-done.tsx
   - palitra-frontend/components/onboarding/steps/step-done.en.messages.json
@@ -156,6 +159,20 @@ and KPI targets per channel.
 
 The columns Palitra expects in the file are listed under the upload area.
 
+## Your first bot
+
+The "Your first bot" step appears when the plan includes [bots](/bots/), the trial included. It
+offers ready-made bots for what you connected:
+
+- "Budget controller" if an ad platform is connected: every day it compares spend with the media
+  plan;
+- "Anomaly watch" if Yandex.Metrika is connected too: it investigates sharp changes in metrics.
+
+Click "Turn on" next to the bot you want. Palitra creates it from its [template](/bots/#templates)
+and runs it at once; the button turns into "Turning on…", then "Turned on". With no ad platform
+connected, the step says "Bots need an ad platform". You can skip the step and create a bot later
+in "Bots".
+
 ## Team
 
 On the "Invite your team" step:
@@ -170,7 +187,11 @@ settings.
 ## Done
 
 On the last step, Palitra carries out everything you chose and reports on each item:
-"Organization created", "Project created", "Connectors configured" and so on.
+"Organization created", "Project created", "Connectors configured" and so on. For a bot you
+turned on it says "The bot is already watching your accounts; its report will appear in the bot's
+chat" and how its first run goes, for example "“Budget controller”: report is ready". If the first
+run failed, it says "The bot “…” is created, but its first run failed": you can run it from the
+bot's page.
 
 If an item failed, the heading changes to "Almost there". The item shows an explanation and, if
 trying again can help, a "Retry" button. You can set up failed items later in project settings.

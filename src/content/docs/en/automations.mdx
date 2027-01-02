@@ -22,6 +22,11 @@ sources:
   - palitra-frontend/components/automations/automation-plan-notice.en.messages.json
   - palitra-backend/src/modules/automations/application/services/once_dispatcher.py
   - palitra-frontend/components/automations/automation-dialog.en.messages.json
+  - palitra-frontend/components/automations/automation-template-menu.tsx
+  - palitra-frontend/components/automations/automation-template-menu.en.messages.json
+  - palitra-frontend/components/connectors/missing-connectors.en.messages.json
+  - palitra-backend/src/modules/automations/infrastructure/starter_templates/catalog.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/automation_builder.py
   - palitra-frontend/components/automations/schedule-section.tsx
   - palitra-frontend/components/automations/once-schedule-fields.tsx
   - palitra-frontend/components/automations/once-automation-fields.tsx
@@ -159,6 +164,28 @@ Managers have a "Actions for …" menu (⋯) on every row:
      default title.
 6. Click "Create". From then on the automation runs by itself until you pause it.
 
+To skip writing the prompt from scratch, click "Use template" in the window's header and pick a
+[template](#templates). It fills in the name, the prompt and when to run; the time zone, model and
+approval mode stay as they were. Change anything before "Create".
+
+### Templates
+
+Templates are grouped by topic. Each shows its name and a line on what it does.
+
+| Group            | Template                   | When it runs                    | Needs                   |
+| ---------------- | -------------------------- | ------------------------------- | ----------------------- |
+| "Budget"         | "Yesterday's spend"        | every day at 9:00               | —                       |
+| "Anomalies"      | "Anomaly review"           | when an anomaly is found        | —                       |
+| "Anomalies"      | "Fresh data check"         | after a connector sync          | —                       |
+| "Search queries" | "Weekly search queries"    | Mondays at 10:00                | Yandex Direct           |
+| "Search queries" | "Negative keyword cleanup" | the 1st of every month at 10:00 | Yandex Direct or VK Ads |
+| "Ads"            | "Ad audit"                 | Wednesdays at 11:00             | Yandex Direct or VK Ads |
+| "Reports"        | "Weekly report"            | Mondays at 9:00                 | —                       |
+
+Templates only report and propose changes. A template missing a connector is unavailable, and
+instead of its description it says what to connect, for example "Connect Yandex Direct". The same
+choice is in a bot's new automation window.
+
 An empty required field shows "This field is required". If the model list says "Couldn’t load
 models — the automation will use the default model.", the automation still saves.
 
@@ -240,7 +267,9 @@ automation stays in the list. A one-off automation has no "Run now" and no pause
 
 ## Create one from chat
 
-The agent can create an automation too. Nothing is created until a person approves its action
+The agent can create an automation too. It follows the built-in `automation-builder` skill: it
+asks what to do, when and where the result should go, looks at the [templates](#templates), shows
+a draft and, after your yes, proposes a card. Nothing is created until a person approves its action
 card.
 
 - **Repeating.** Ask, for example, "send me a campaign report every day at 10:00". The agent
@@ -256,6 +285,12 @@ card.
 
 An automation created from a chat takes that chat's mode. In "Auto" its actions are checked against
 the messages of the chat where you asked for it, not against the prompt the agent wrote.
+
+The agent can also create a repeating or event automation for a [bot](/bots/): ask, for example,
+"have the budget bot also check spend on Fridays". It is then a [bot
+automation](#bot-automations): it runs in the bot's approval mode, and its runs write to a new
+chat or the bot's chat. In the chat of a bot with selected connectors, only that bot's own
+automations can be created.
 
 ## Bot automations
 

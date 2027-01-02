@@ -29,6 +29,9 @@ sources:
   - palitra-frontend/components/workflows/workflow-run-status-badge.en.messages.json
   - palitra-frontend/components/workflow-editor/NodePalette.tsx
   - palitra-frontend/components/workflow-editor/NodePalette.en.messages.json
+  - palitra-frontend/components/workflow-editor/use-workflow-sync.ts
+  - palitra-frontend/components/workflow-editor/workflow-changed-banner.en.messages.json
+  - palitra-frontend/lib/workflow/merge-workflow.ts
   - palitra-frontend/components/workflow-editor/ConfigDialog.tsx
   - palitra-frontend/components/workflow-editor/ConfigDialogSettingsTab.tsx
   - palitra-frontend/components/workflow-editor/ConfigDialog.en.messages.json
@@ -306,6 +309,22 @@ filled in wrongly, Palitra refuses the whole list. Events can't be sent to anoth
 The step doesn't use the webhook key, so rotating the key doesn't affect it. "Execute step"
 sends the events for real; a trial run of the workflow skips the step.
 
+### Send a file
+
+Some services accept data only as a file: Yandex Metrica takes offline conversions this way. An
+"HTTP Request" step sends the file:
+
+1. Choose the `POST` method and enter the address.
+2. In "Body Content Type", choose "Form Data".
+3. Fill in "File name", such as `conversions.csv`, and "File content": text or an expression, such
+   as `{{ $json.csv }}` when the previous step returned the file's text in the `csv` field.
+4. If the service needs other fields too, list them in "Form fields (JSON)":
+   `{"comment": "January"}`.
+
+"File type" can stay blank: Palitra works it out from the name. Change "File field name" only if the
+service expects something other than `file`. Don't add a `Content-Type` header: Palitra sets it
+itself. If the file's content turns out empty, the step fails and sends nothing.
+
 ## Expressions
 
 An expression fills a field with data the workflow has by this step. It goes inside double curly
@@ -564,6 +583,22 @@ save, run or test it: Palitra shows a message and highlights the step.
 Click "Save". The button is active only when there are unsaved changes and the workflow has a
 name. If you leave the page with unsaved changes, Palitra asks "You have unsaved changes. Leave
 without saving?"; choose "Leave without saving" or "Cancel".
+
+### If the workflow changes while it is open
+
+The chat agent, a colleague or you in another tab can change the workflow. The open editor notices
+this by itself, usually within seconds:
+
+- If you have no unsaved changes, the new version appears on the canvas.
+- If you have some, the canvas stays as it is and a message appears above it: "This workflow was
+  changed while you were editing". Click "Load new version" and your edits are carried over to it.
+  Then check the workflow and click "Save".
+
+Until the new version is loaded, the workflow can't be saved, so nobody's changes are lost. If you
+and someone else changed the same field of a step, your value is kept and Palitra names those steps
+so that you can check them.
+
+### Checks before saving
 
 Palitra checks the graph before saving. If something is wrong, you get a message and the
 offending step or connection is highlighted on the canvas. Common messages:
