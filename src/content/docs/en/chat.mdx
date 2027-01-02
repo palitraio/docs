@@ -5,6 +5,10 @@ editions: [saas, byoc]
 sources:
   - palitra-frontend/app/[locale]/(app)/chat/page.tsx
   - palitra-frontend/app/[locale]/(app)/chat/[chatId]/page.tsx
+  - palitra-frontend/components/chat/tips/BotTip.tsx
+  - palitra-frontend/components/chat/BotProposalCard.tsx
+  - palitra-frontend/components/chat/bot-proposal-card.en.messages.json
+  - palitra-frontend/components/layout/sidebar-bots-section.tsx
   - palitra-frontend/app/[locale]/(app)/chat/chat-page.en.messages.json
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/chats/page.tsx
   - palitra-frontend/components/layout/AppSidebar.tsx
@@ -156,6 +160,8 @@ What each role can do:
 - "Chats" in the project's section list opens the page with all the project's chats and search.
   Shortcut: `⌘E` (on Windows and Linux, `Ctrl+E`).
 - Below the sections, the sidebar shows the "Pinned" and "Recents" groups with your latest chats.
+  When a [bot](/bots/#bots-in-the-sidebar) waits on your decision or answer, a "Bots" group
+  appears above them: its row opens the chat where the bot waits.
 - "Search" (`⌘K` or `Ctrl+K`) searches chats, workflows and pages.
 
 The dot before a chat's title shows its state: filled means the chat has something new for you,
@@ -187,6 +193,9 @@ change it.
 If you see "Could not start the conversation. Please try again.", send the message again.
 
 The light bulb in the top right corner opens "Where to start", the basic tips.
+
+A manager of a project that has a working ad account and no bots yet sees "Hand this to a bot"
+under the composer: it opens the choice of [bot templates](/bots/#templates).
 
 ### Incognito chat
 
@@ -532,6 +541,14 @@ The arrow is not offered for every action. Right after you click, the buttons gi
 "Approving…" or "Rejecting…" until the agent goes on. After a
 decision the card is marked "Approved" or "Rejected"; a rejected step stays in the agent's answer. A decision made without asking is labelled "allowed in chat" or
 "auto mode".
+
+A card for a new [bot](/bots/#a-bot-from-chat) or a change of a bot works differently: it shows
+the bot's purpose, automations and connectors, or each field's old and new value, and its buttons
+are "Create", "Edit" and "Reject", or "Apply" and "Reject". Only a project manager or above decides
+it, and only in the chat, in "Auto" too. "Create" and "Edit" appear only once the bot's template
+is read, otherwise only "Reject" is left. From Telegram or Slack such a card arrives without
+buttons, with a link to the chat in the app, where it is decided. The new bot takes this chat's
+approval mode, which the card shows: "Approval mode: …".
 
 ### Why the agent asks
 

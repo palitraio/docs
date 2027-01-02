@@ -28,6 +28,9 @@ sources:
   - palitra-frontend/components/onboarding/tour/tour-provider.tsx
   - palitra-frontend/components/onboarding/getting-started-card.en.messages.json
   - palitra-frontend/components/onboarding/tour/tour.en.messages.json
+  - palitra-frontend/components/onboarding/tour/tour-steps.ts
+  - palitra-frontend/lib/onboarding/checklist.ts
+  - palitra-frontend/components/layout/mobile-nav.tsx
   - palitra-frontend/components/approvals/approval-mode-field.en.messages.json
 ---
 
@@ -37,12 +40,13 @@ set up the project.
 ## Getting started
 
 At the bottom of the sidebar there is a "Getting started" card with a count of finished steps,
-for example "3/7". Click the title to expand the list of steps. The steps tick themselves from the
+for example "3/8". Click the title to expand the list of steps. The steps tick themselves from the
 project's data:
 
 - "Connect an ad account"
 - "Ask the agent about your campaigns"
 - "Manage your ads right from the chat"
+- "Turn on your first bot"
 - "Tell the agent about your project"
 - "Set up an automation"
 - "Get reports in Telegram"
@@ -53,13 +57,18 @@ step "Manage your ads right from the chat" needs an account with edit access: "C
 account with edit access". When every step is done the card says "Done! You've mastered the basics
 of Palitra" and does not come back once closed.
 
+The step "Turn on your first bot" opens the choice of [bot templates](/bots/#templates) and is
+ticked once a bot of the project completes a run successfully, and stays ticked whatever later
+runs do. It shows to those who may create bots, when
+the plan includes bots.
+
 The cross in the card's corner ("Hide") removes it earlier. To bring it back, click your name at the bottom of the sidebar
 and choose "Getting started".
 
 The expanded card also has "Take the interface tour (1 min)". The tour opens with a "Welcome to
-Palitra" screen — a short summary of what Palitra does — and then points at up to seven places in
+Palitra" screen — a short summary of what Palitra does — and then points at up to eight places in
 the interface: the composer, the ready-made scenarios under it, the approval mode, connectors,
-skills, workflows and the action log. Use the arrows to
+skills, bots, workflows and the action log. Use the arrows to
 move between steps; "Skip" closes the tour and the last step has "Done". The mobile version has no
 tour.
 
@@ -80,13 +89,16 @@ You pick a project in the list at the top of the sidebar. Below it are the proje
 
 - "Chats"
 - "Bots"
-- "Artifacts"
+- "Automations"
 - "Workflows"
+- "Artifacts"
+- "Media Plans"
+- "Action Logs"
 - "Connectors"
 - "Data"
 - "Skills"
-- "Media Plans"
-- "Action Logs"
+
+The mobile menu has no "Artifacts".
 
 ## Chat with the agent
 
