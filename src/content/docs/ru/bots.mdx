@@ -47,7 +47,7 @@ sources:
   - palitra-backend/src/modules/bots/application/services/question_service.py
   - palitra-backend/src/modules/bots/application/services/bot_activity_service.py
   - palitra-backend/src/modules/bots/application/services/bot_template_service.py
-  - palitra-backend/src/modules/bots/infrastructure/starter_templates/catalog.py
+  - palitra-backend/src/modules/bots/domain/starter_templates/catalog.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/bot_builder.py
   - palitra-backend/src/capabilities/domain/toolsets.py
   - palitra-backend/src/capabilities/declarations/bots.py
@@ -161,8 +161,8 @@ Linux — `Ctrl+O`). Число рядом с названием раздела 
 Решить такую карточку можно только в чате, где видно, что будет создано: в уведомлениях и во
 вкладке «Нужно ваше участие» вместо кнопок написано «Откройте чат, чтобы посмотреть бота и
 решить». Если разговор идёт в Telegram или Slack, карточка приходит туда без кнопок, со ссылкой
-на этот чат в приложении Палитры: бота проверяют и решают там, а ответ «да» в мессенджере его не
-создаёт. В чате бота с выбранными [коннекторами](#коннекторы-бота) предложить нового бота или
+на этот чат в приложении Палитры: бота проверяют и решают там. Ответ «да» в мессенджере его не
+создаёт: в ответ придёт та же ссылка, а карточка останется открытой. В чате бота с выбранными [коннекторами](#коннекторы-бота) предложить нового бота или
 изменение бота нельзя: бот, созданный там, мог бы выйти за эти коннекторы.
 
 Включить и выключить бота, сменить владельца и удалить бота можно только на его странице.

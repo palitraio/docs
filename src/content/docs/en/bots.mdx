@@ -47,7 +47,7 @@ sources:
   - palitra-backend/src/modules/bots/application/services/question_service.py
   - palitra-backend/src/modules/bots/application/services/bot_activity_service.py
   - palitra-backend/src/modules/bots/application/services/bot_template_service.py
-  - palitra-backend/src/modules/bots/infrastructure/starter_templates/catalog.py
+  - palitra-backend/src/modules/bots/domain/starter_templates/catalog.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/bot_builder.py
   - palitra-backend/src/capabilities/domain/toolsets.py
   - palitra-backend/src/capabilities/declarations/bots.py
@@ -162,9 +162,9 @@ chat.
 Such a card is decided only in the chat, where you see what will be created: in notifications and
 on the "Needs you" tab it says "Open the chat to see the bot and decide" instead of buttons. When the
 conversation is in Telegram or Slack, the card arrives there without buttons and with a link to
-the chat in the Palitra app: the bot is reviewed and decided there, and a "yes" typed in the
-messenger does not create it. In the
-chat of a bot with selected [connectors](#the-bots-connectors), a new bot or a change of a bot
+the chat in the Palitra app: the bot is reviewed and decided there. A "yes" typed in the
+messenger does not create it: the reply is that same link, and the card stays open. In the chat
+of a bot with selected [connectors](#the-bots-connectors), a new bot or a change of a bot
 can't be proposed: a bot made there could reach beyond those connectors.
 
 Turning a bot on or off, changing its owner and deleting it happen only on its page.

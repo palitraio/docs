@@ -187,9 +187,9 @@ settings.
 ## Done
 
 On the last step, Palitra carries out everything you chose and reports on each item:
-"Organization created", "Project created", "Connectors configured" and so on. For a bot you
-turned on it says "The bot is already watching your accounts; its report will appear in the bot's
-chat" and how its first run goes, for example "“Budget controller”: report is ready". If the first
+"Organization created", "Project created", "Connectors configured" and so on. For each bot you
+turned on it says "The bot “…” is already watching your accounts; its report will appear in the
+bot's chat" and how its first run goes, for example "Report is ready". If the first
 run failed, it says "The bot “…” is created, but its first run failed": you can run it from the
 bot's page.
 
