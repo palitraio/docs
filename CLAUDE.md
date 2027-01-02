@@ -41,6 +41,15 @@ docs.ru.palitra.io) and English (`en/`, docs.palitra.io), each built with `SITE_
 alternates. English is `false` until docs.palitra.io answers 200: the Russian build then links
 nowhere to it. Flip `en.published` to `true` to restore the switch and alternates.
 
+## Release notes
+
+- A pull request that documents a change users will notice also adds an entry to
+  `release-notes.md` in both locales. The app's "What's new" page shows only these entries;
+  nothing generates them from releases.
+- Entries go at the top of the section for the month the change reaches production
+  (`## YEAR.MM`). The first entry of a month adds the section, in both locales at once.
+- Skip fixes users would not notice. Keep an entry to a few sentences and link to the article.
+
 ## Stability
 
 - Slugs and heading anchors are stable: others link to them. When one must change, add a
