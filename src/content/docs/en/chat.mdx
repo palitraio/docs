@@ -5,6 +5,7 @@ editions: [saas, byoc]
 sources:
   - palitra-frontend/app/[locale]/(app)/chat/page.tsx
   - palitra-frontend/app/[locale]/(app)/chat/[chatId]/page.tsx
+  - palitra-frontend/components/chat/OlderMessagesRow.tsx
   - palitra-frontend/app/[locale]/(app)/chat/chat-page.en.messages.json
   - palitra-frontend/app/[locale]/(app)/projects/[projectId]/chats/page.tsx
   - palitra-frontend/components/layout/AppSidebar.tsx
@@ -652,8 +653,8 @@ saved you'll see "This chat has no saved permissions.".
   as "Palitra — set · 160×600". "Open full chat" on that page brings you back here. See
   [Artifacts](/artifacts/) for more.
 - **Files.** The "Files" button in the chat header opens "Files generated in this
-  conversation.": you can "View" or "Download" each. A manager can send a suitable file to the
-  project context with "Add to project context".
+  conversation.": the files of the whole chat, each of which you can "View" or "Download". A
+  manager can send a suitable file to the project context with "Add to project context".
 
 ## Working with messages
 
@@ -668,6 +669,14 @@ Hover over a message to see its buttons:
 
 You can't edit or regenerate while the agent is answering: "Wait for the current response to
 finish".
+
+### Earlier messages
+
+A chat opens with its latest messages. Scroll up, and the earlier ones load by themselves, up to
+the first message of the chat. If you see "Couldn't load earlier messages.", click "Try again".
+
+Your browser's page search (`⌘F` or `Ctrl+F`) finds only the messages that have already loaded. To
+search the whole conversation, download it with "Export to Markdown" in the "Share" menu.
 
 ### Follow up on part of an answer
 
@@ -748,7 +757,8 @@ Hover over a chat in the list or the sidebar and click "⋮":
 - "Delete" (D) — after confirmation the chat is removed for good.
 
 In an open chat the same actions are in the menu next to the title. The "Share" button in the
-header offers "Copy link" and "Export to Markdown", which downloads the conversation as a file.
+header offers "Copy link" and "Export to Markdown", which downloads the whole conversation as a
+file, including the messages that have not loaded on the page yet.
 
 If a chat link opens "You don't have access to this conversation", the chat is in a project you
 are not a member of. Ask someone on that project to add you.
@@ -759,6 +769,7 @@ are not a member of. Ask someone on that project to add you.
 | ---------------------------------------------------------- | ---------------------------------------- |
 | "Live connection lost"                                     | Click "Reconnect".                       |
 | "Couldn't load this conversation"                          | Check your connection and click "Retry". |
+| "Couldn't load earlier messages."                          | Click "Try again" above the messages.    |
 | "Couldn't send your message. Please try again."            | Send the message again.                  |
 | "Something went wrong while responding. Please try again." | Send the request again.                  |
 | "Couldn't load chats"                                      | Click "Retry" on the "Chats" page.       |
