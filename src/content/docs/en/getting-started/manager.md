@@ -58,7 +58,8 @@ account with edit access". When every step is done the card says "Done! You've m
 of Palitra" and does not come back once closed.
 
 The step "Turn on your first bot" opens the choice of [bot templates](/bots/#templates) and is
-ticked once any of the project's bots finishes a run. It shows to those who may create bots, when
+ticked once a bot of the project completes a run successfully, and stays ticked whatever later
+runs do. It shows to those who may create bots, when
 the plan includes bots.
 
 The cross in the card's corner ("Hide") removes it earlier. To bring it back, click your name at the bottom of the sidebar
