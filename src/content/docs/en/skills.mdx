@@ -59,6 +59,8 @@ sources:
   - palitra-backend/src/modules/skills/api/skill_import_router.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/seeding.py
   - palitra-backend/src/modules/skills/infrastructure/starter_skills/workflow_builder.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/bot_builder.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/automation_builder.py
   - palitra-backend/src/modules/skills/domain/models/availability.py
   - palitra-backend/src/connectors/yandex/yandex_direct/manifest.yaml
   - palitra-backend/src/connectors/vk/vk_ads/manifest.yaml
@@ -137,6 +139,8 @@ connected, the skill is listed once.
 | `event-setup`             | Every project         | Sets up the project's event registry and the connectors' event mapping: studies the data, proposes a plan and applies it once you agree.                         |
 | `skill-creator`           | Every project         | Creates or changes a skill right in chat.                                                                                                                        |
 | `workflow-builder`        | Every project         | Builds, changes and runs a workflow in chat: drafts numbered steps, saves after your yes, trial run first.                                                       |
+| `bot-builder`             | Every project         | Creates or changes a [bot](/bots/#a-bot-from-chat) in chat: asks about the job, offers a template, shows a draft and, after your yes, puts it on a card.         |
+| `automation-builder`      | Every project         | Creates an [automation](/automations/#create-one-from-chat) in chat: on a schedule, on an event or once, after your yes.                                         |
 
 ## How the agent uses skills in chat
 
@@ -385,7 +389,8 @@ The list follows the project the assistant is working in, so ask it to select a 
 - **With a project selected**, the client sees the same enabled skills as the agent in that
   project's chat, including the advertising skills that come with its ad connectors.
 - **With no project selected**, it sees only the organization's skills and the built-in skills that
-  need no ad connector: `event-setup`, `skill-creator` and `workflow-builder`.
+  need no ad connector: `event-setup`, `skill-creator`, `workflow-builder`, `bot-builder` and
+  `automation-builder`.
 
 A disabled skill is not listed.
 

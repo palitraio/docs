@@ -9,7 +9,10 @@ sources:
   - palitra-frontend/components/bots/bots-list-shell.tsx
   - palitra-frontend/components/bots/bots-page.en.messages.json
   - palitra-frontend/components/bots/bot-list.tsx
+  - palitra-frontend/components/bots/bot-template-gallery.tsx
+  - palitra-frontend/components/bots/bot-template-gallery.en.messages.json
   - palitra-frontend/components/bots/bot-form-dialog.tsx
+  - palitra-frontend/components/bots/bot-avatar-picker.tsx
   - palitra-frontend/components/bots/bot-fields.tsx
   - palitra-frontend/components/bots/bot-form.en.messages.json
   - palitra-frontend/components/bots/bot-detail.tsx
@@ -23,8 +26,18 @@ sources:
   - palitra-frontend/components/bots/needs-you-item.tsx
   - palitra-frontend/components/bots/needs-you.en.messages.json
   - palitra-frontend/components/chat/BotRunRow.tsx
+  - palitra-frontend/components/chat/ApprovalCard.tsx
+  - palitra-frontend/components/chat/BotProposalCard.tsx
+  - palitra-frontend/components/chat/bot-proposal-card.en.messages.json
+  - palitra-frontend/components/chat/tips/BotTip.tsx
+  - palitra-frontend/components/chat/tips/chat-tips.en.messages.json
+  - palitra-frontend/components/notifications/CompactApprovalCard.tsx
+  - palitra-frontend/components/notifications/compact-approval-card.en.messages.json
   - palitra-frontend/components/layout/AppSidebar.tsx
   - palitra-frontend/components/layout/app-sidebar.en.messages.json
+  - palitra-frontend/components/layout/sidebar-bots-section.tsx
+  - palitra-frontend/components/layout/sidebar-bots.en.messages.json
+  - palitra-frontend/components/layout/mobile-nav.tsx
   - palitra-backend/src/modules/bots/api/bot_router.py
   - palitra-backend/src/modules/bots/domain/services/authz.py
   - palitra-backend/src/modules/bots/application/services/bot_service.py
@@ -33,6 +46,10 @@ sources:
   - palitra-backend/src/modules/bots/application/services/needs_you_service.py
   - palitra-backend/src/modules/bots/application/services/question_service.py
   - palitra-backend/src/modules/bots/application/services/bot_activity_service.py
+  - palitra-backend/src/modules/bots/application/services/bot_template_service.py
+  - palitra-backend/src/modules/bots/infrastructure/starter_templates/catalog.py
+  - palitra-backend/src/modules/skills/infrastructure/starter_skills/bot_builder.py
+  - palitra-backend/src/capabilities/domain/toolsets.py
   - palitra-backend/src/capabilities/declarations/bots.py
   - palitra-backend/src/capabilities/declarations/_support.py
   - palitra-backend/src/composition/bots/notice.py
@@ -48,7 +65,8 @@ needed and sends reports. Every project member sees the project's bots.
 
 The "Bots" section is in the sidebar right below "Chats". Shortcut: `⌘O` (on Windows and Linux,
 `Ctrl+O`). The number next to the section name is how much is waiting on you in all: changes you
-can approve and open questions from bots.
+can approve and open questions from bots. What exactly waits shows in the
+["Bots" group](#bots-in-the-sidebar) above the chat lists.
 
 ## Plans and roles
 
@@ -69,19 +87,88 @@ allows, the bots created last are turned off at their next run. Bots are not del
 
 ## Create a bot
 
-1. Open "Bots" and click "New bot".
-2. Fill in "Name" and "Who it is and what it does", and optionally "Avatar", "Model" and the
-   ["Approval mode"](#approvals).
-3. Click "Create". The bot's page opens; add its schedule and events there.
+1. Open "Bots" and click "New bot". A choice opens: [template](#templates) cards and "From
+   scratch".
+2. Pick a template or "From scratch". The "New bot" window opens.
+3. Check or fill in:
+   - the picture, the large tile at the top left; click it for "Change avatar": one of the emoji
+     or "No picture";
+   - "Name";
+   - "Who it is and what it does", one field. The first line is what the bot is for (up to 300
+     characters); then its standing rules: what to check, what not to do, how to report (up to
+     8000 characters). If the field is empty, it says "Write who it is and what it does";
+   - "Model" and the ["Approval mode"](#approvals).
+4. Click "Create" or press `⌘↵` (on Windows and Linux, `Ctrl↵`). The bot's page opens.
+
+"Template" at the bottom of the window goes back to the template choice. The bot's skills,
+connectors and owner are set later, on its "Settings" tab. Its schedule and events are on the
+"Automations" tab of its page; a bot made from a template already has them.
 
 When the plan's limit is reached, the "New bot" button is disabled and the text under it says how
-many bots a project may have.
+many bots a project may have. While a project has no bots, a manager sees the first three
+templates right on the "Bots" page. In a new chat, under the composer, a manager sees "Hand this
+to a bot" while the project has a working ad account and no bot: it opens the same template
+choice.
+
+### Templates
+
+A template is a ready-made bot: purpose, rules, skills and the automation that runs it. The
+"New bot" window opens filled in, and under the text "Comes with the bot:" lists the automations
+created with it. Change anything before "Create"; once created, the bot has no tie to the
+template.
+
+| Template                         | What it does                                                                               | When it runs             | Needs                    |
+| -------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------ | ------------------------ |
+| "Budget controller"              | Compares spend with the media plan and warns early about channels pacing over or under it  | every day at 9:00        | Yandex Direct or VK Ads  |
+| "Anomaly watch"                  | Investigates sharp changes in ad and conversion metrics and explains their cause           | when an anomaly is found | Yandex Direct or VK Ads  |
+| "Search query cleaner"           | Sorts Yandex Direct search queries and tidies negative keywords                            | Mondays at 10:00         | Yandex Direct            |
+| "Bid and keyword optimizer"      | Prepares bid and budget changes, from weak keywords and campaigns to the ones that convert | weekdays at 10:00        | Yandex Direct            |
+| "Ad quality audit"               | Finds broken links, missing extensions, typos and ads that do not match their landing page | Wednesdays at 11:00      | Yandex Direct or VK Ads  |
+| "Direct ↔ VK budget rebalancing" | Proposes how to split the budget between Yandex Direct and VK Ads                          | Mondays at 9:00          | Yandex Direct and VK Ads |
+
+Times are in the project's time zone. Template reports arrive in the bot's chat; "Anomaly watch"
+opens a chat for each anomaly it investigates. Templates only report and propose changes: they
+change your accounts only through the bot's [approval mode](#approvals).
+
+A template missing a connector is unavailable: its card says what to connect, for example
+"Connect Yandex Direct". If the skills it needs are off in the project, it says "Its skills are off
+in this project".
+
+## A bot from chat
+
+You can create and change a bot just by asking the agent: "check the search queries every week",
+"make sure the budget doesn't run out", "create a bot from the audit template". The agent follows
+the built-in `bot-builder` skill: it asks what to watch, how often to run and where to report,
+offers a fitting template and checks for a similar bot. Then it shows a draft in plain words and,
+after your yes, puts it on a card in the chat.
+
+- **A new bot.** The card shows the name, purpose, "Watches", "Does", "Reports", "Automations" (or
+  "None: it runs by hand and from its chat") and "Connectors". Buttons: "Create"; "Edit", which
+  opens the "New bot" window with the card's text, whose "Create" creates the bot with your
+  edits; and "Reject".
+- **A change of a bot.** The card shows each field's old and new value. Buttons: "Apply" and
+  "Reject". A bot's automations are not changed this way: do that on its page.
+
+A bot is created or changed only when a person clicks a button on the card, in "Auto" too. A
+project manager, or the organization's owner or admin, decides; others see "A project manager
+decides". Whoever clicks "Create" becomes the bot's owner.
+
+Such a card is decided only in the chat, where you see what will be created: in notifications and
+on the "Needs you" tab it says "Open the chat to see the bot and decide" instead of buttons. In the
+chat of a bot with selected [connectors](#the-bots-connectors), a new bot or a change of a bot
+can't be proposed: a bot made there could reach beyond those connectors.
+
+Turning a bot on or off, changing its owner and deleting it happen only on its page.
+
+You can add an automation to a bot from chat too, see
+[Create one from chat](/automations/#create-one-from-chat).
 
 ## Bot settings
 
 On the "Settings" tab a manager changes:
 
-- "Who it is" — avatar, name, purpose and instructions;
+- "Who it is" — avatar, name and "Who it is and what it does": the first line is the purpose,
+  the rest the instructions;
 - "Role" — "Watches", "Does" and "Reports";
 - "Access" — skills and [connectors](#the-bots-connectors);
 - "Running" — model, "Owner", approval mode and the "Bot is on" switch.
@@ -144,18 +231,33 @@ that always wait for a person wait here too, and connector guardrails apply in b
 A change that waits for a person pauses the run. If nobody decides within a day, it is rejected
 and the run goes on without it.
 
+## Bots in the sidebar
+
+When a bot waits on you, a "Bots" group appears above the sidebar's "Pinned" and "Recents"
+groups: a row for each such bot with a number, how much it waits on. It counts changes you can
+approve and open questions. The row opens the chat where the bot has waited longest. When nothing
+waits, the group is not there. On mobile the same group is in the menu.
+
 ## Needs you
 
-The "Needs you" tab is on the "Bots" page (all the project's bots, with a bot filter) and on each
-bot's page. It holds:
+The "Needs you" tab is on each bot's page. It holds:
 
 - changes waiting for approval: what will change, when it was prepared and when it rejects itself.
   Click "Approve" or "Reject"; for a deletion Palitra asks again. If you may not decide, it says
-  "A project manager decides this.";
+  "A project manager decides this.". A card for a new bot or a change of a bot is decided in the
+  chat: here it has only "Open chat";
 - questions from bots: click "Answer" and write in the chat. The next message any project member
   writes in that chat is the answer.
 
 A chat holds one open question: a new question replaces the earlier one.
+
+## Bots in external AI clients
+
+An external AI client connected to Palitra over MCP can read the project's bots: their settings,
+memory, last and next run, what they wait on you for, and the bot templates. The connection needs
+the "Bots" access, given on the consent screen. A client connected earlier gets it only when you
+connect it again. Creating and changing bots, answering their questions and deciding changes
+happen only in Palitra.
 
 ## Memory
 
