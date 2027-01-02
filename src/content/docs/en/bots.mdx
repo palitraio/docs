@@ -145,7 +145,9 @@ after your yes, puts it on a card in the chat.
 - **A new bot.** The card shows the name, purpose, "Watches", "Does", "Reports", "Automations" (or
   "None: it runs by hand and from its chat") and "Connectors". Buttons: "Create"; "Edit", which
   opens the "New bot" window with the card's text, whose "Create" creates the bot with your
-  edits; and "Reject".
+  edits; and "Reject". For a bot proposed from a template, "Create" and "Edit" appear only once
+  the template is read; if it can't be read, the card says "Couldn't read the template" and
+  offers only "Reject".
 - **A change of a bot.** The card shows each field's old and new value. Buttons: "Apply" and
   "Reject". A bot's automations are not changed this way: do that on its page.
 
@@ -153,8 +155,15 @@ A bot is created or changed only when a person clicks a button on the card, in "
 project manager, or the organization's owner or admin, decides; others see "A project manager
 decides". Whoever clicks "Create" becomes the bot's owner.
 
+A new bot takes the [approval mode](#approvals) of the chat it was proposed in, and the card names
+it: "Approval mode: Auto" or "Ask first". The "Edit" window has no mode: it always comes from the
+chat.
+
 Such a card is decided only in the chat, where you see what will be created: in notifications and
-on the "Needs you" tab it says "Open the chat to see the bot and decide" instead of buttons. In the
+on the "Needs you" tab it says "Open the chat to see the bot and decide" instead of buttons. When the
+conversation is in Telegram or Slack, the card arrives there without buttons and with a link to
+the chat in the Palitra app: the bot is reviewed and decided there, and a "yes" typed in the
+messenger does not create it. In the
 chat of a bot with selected [connectors](#the-bots-connectors), a new bot or a change of a bot
 can't be proposed: a bot made there could reach beyond those connectors.
 

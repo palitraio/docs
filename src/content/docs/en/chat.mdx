@@ -539,7 +539,10 @@ decision the card is marked "Approved" or "Rejected"; a rejected step stays in t
 A card for a new [bot](/bots/#a-bot-from-chat) or a change of a bot works differently: it shows
 the bot's purpose, automations and connectors, or each field's old and new value, and its buttons
 are "Create", "Edit" and "Reject", or "Apply" and "Reject". Only a project manager or above decides
-it, and only in the chat, in "Auto" too.
+it, and only in the chat, in "Auto" too. "Create" and "Edit" appear only once the bot's template
+is read, otherwise only "Reject" is left. From Telegram or Slack such a card arrives without
+buttons, with a link to the chat in the app, where it is decided. The new bot takes this chat's
+approval mode, which the card shows: "Approval mode: …".
 
 ### Why the agent asks
 
