@@ -75,6 +75,13 @@ sources:
   - palitra-frontend/components/approvals/approval-mode-field.en.messages.json
   - palitra-backend/src/modules/approvals/domain/services/routing.py
   - palitra-backend/src/connectors/_base/guardrails.py
+  - palitra-frontend/components/bots/bots-page.en.messages.json
+  - palitra-frontend/components/bots/bot-detail.en.messages.json
+  - palitra-frontend/components/bots/needs-you.en.messages.json
+  - palitra-frontend/components/billing/invoices-card.en.messages.json
+  - palitra-backend/src/modules/billing/domain/models/feature_matrix.py
+  - palitra-backend/src/connectors/yandex/yandex_direct/tools/set_budget.py
+  - palitra-backend/src/modules/chat/infrastructure/langgraph/prompts.py
 ---
 
 Notable changes to Palitra by month, newest first. The month matches the start of the version
@@ -86,6 +93,30 @@ in your profile under "About this system". The month of your version is marked "
 
 If Palitra runs on your company's servers, changes reach you when your installation is updated,
 so some of the latest ones may not be available yet.
+
+## 2027.01
+
+- **Bots.** A bot is an agent with a standing job in a project, with its own instructions, memory,
+  automations and chats. It works on a schedule, on an event or when you click "Run now", asks
+  questions and sends reports. Changes waiting for approval and the bots' questions are gathered on
+  the "Needs you" tab. Bots are available on the Pro, Scale and Enterprise plans.
+  [Learn more](/bots/)
+- **Payment receipts.** In the "Invoices" section, "Download receipt" opens the receipt for a
+  payment. The button appears once the payment provider has issued the receipt, and it replaces the
+  invoice PDF download. [Learn more](/organization/billing/#invoices)
+- **Yandex Direct budgets change within the limit.** When the agent changes the budgets of several
+  campaigns, those over the limit keep their budget and the others are changed. The agent names the
+  budget allowed now and the time from which the change fits the limit.
+  [Learn more](/connectors/yandex-direct/#guardrails)
+- **The agent doesn't make up contacts.** It puts a bot's username, a messenger link, a phone
+  number, an address or a counter ID on a page or in an ad only if you gave it or the project's data
+  has it. Otherwise it asks you before publishing.
+  [Learn more](/chat/#how-the-agent-works-on-an-answer)
+- **Refusals by other services and restricted advertising.** If another service refuses work because
+  of its content, the agent tells you the reason and doesn't send the same work in other words.
+  Before advertising medicines, medical or financial services, dietary supplements or alcohol, it
+  warns you of the risks and asks about the documents you need.
+  [Learn more](/chat/#how-the-agent-works-on-an-answer)
 
 ## 2026.12
 
