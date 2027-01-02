@@ -95,6 +95,11 @@ even if the person never writes. Before choosing a goal for a Yandex Direct stra
 reads its condition and says what will count as a conversion. If paying for conversions means
 paying for every click, it warns you, offers a goal closer to a request and waits for your answer.
 
+The agent also looks at how many times the goal was reached in the last 7 and 30 days. A strategy
+that optimises or pays for conversions needs about 10 conversions a week. If there are clearly fewer,
+the agent shows you the figures before the launch, offers another goal or payment for clicks, and
+waits for your answer.
+
 ## Common problems
 
 If something is wrong with the connector, an icon appears on its card in the "Connectors"
