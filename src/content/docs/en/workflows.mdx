@@ -611,6 +611,10 @@ offending step or connection is highlighted on the canvas. Common messages:
 - "Sticky notes can't be connected — remove the edge on the note."
 - "A connection points to a node that no longer exists — delete it and reconnect."
 - "Reserved webhook path": change the webhook's "Path".
+- "A Telegram bot token can only be sent to https://api.telegram.org." The highlighted "HTTP Request"
+  step sends the bot's token to another address, such as a proxy or a relay. Whoever runs it could
+  read the bot's messages and control it. Use `https://api.telegram.org/bot<token>/<method>`. If the
+  token has already gone to someone else's address, issue a new one in @BotFather.
 - "Choose a supported event type for the Event trigger."
 - "A Schedule trigger has no schedule. Open the node and pick a frequency." and "A Schedule
   trigger has a cron expression the scheduler cannot use. Open the node and fix it." Open the
